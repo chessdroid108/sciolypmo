@@ -127,6 +127,7 @@ def main() -> None:
     parser.add_argument("--endcap-clearance", type=float, default=0.25, help="Terminal endcap diametral clearance in mm")
     parser.add_argument("--mandrel-springback", type=float, default=0.90, help="190-Helix mandrel diameter scale (e.g. 0.90)")
     parser.add_argument("--all-queues", action="store_true", help="Also regenerate & slice Queue A (PRINT_FIRST) and OPTIONAL")
+    parser.add_argument("--include-expansion", action="store_true", help="Also rebuild OD-dependent E01-E04 National expansion collars")
     parser.add_argument("--skip-slice", action="store_true", help="Skip Bambu Studio CLI slicing (CAD + QA only)")
     parser.add_argument("--prod-dir", type=Path, default=PROD_DIR)
     parser.add_argument("--export-dir", type=Path, default=EXPORT_DIR)
@@ -382,6 +383,14 @@ def main() -> None:
     print(f"Queue B (PRINT_AFTER_MEASUREMENT, Tue):     {summary_b['plate_count']} plates | {summary_b['total_hours']:.2f} hr ({summary_b['total_minutes']:.1f} min) | {summary_b['total_filament_g']:.2f} g")
     print(f"Critical Path Total (Queue A + Queue B):    {final_report['required_critical_path_total']['plate_count']} plates | {final_report['required_critical_path_total']['total_hours']:.2f} hr | {final_report['required_critical_path_total']['total_filament_g']:.2f} g")
     print(f"Optional (SKIPPED for Wed assembly):        {summary_opt['plate_count']} plates | {summary_opt['total_hours']:.2f} hr | {summary_opt['total_filament_g']:.2f} g")
+    if args.include_expansion:
+        subprocess.run(
+            [py, "cad/neon/build_national_expansion.py", "--backbone-od", str(args.backbone_od), "--clip-clearance", str(args.clip_clearance)],
+            check=True,
+        )
+        if not args.skip_slice and sp.BAMBU_BIN.exists():
+            subprocess.run([py, "scripts/neon/slice_national_expansion.py", "--backbone-od", str(args.backbone_od)], check=True)
+
     print(f"Full-fixture clearance @ {args.backbone_od} mm OD: +{ff['min_full_fixture_gap_at_configured_od_mm']} mm | Direct +Z lift clear: {ff['direct_vertical_lift_all_20_installed']['clear_at_configured_od']}")
 
 
