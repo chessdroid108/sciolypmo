@@ -1,0 +1,13 @@
+from,to,target_CA_mm,accept_pm_mm,notes
+TRP153,VAL252,23.4,5.0,N-to-C terminus closure (check with NC 23.4 gauge)
+THR187,GLN196,65.9,5.0,190-Helix axial span (check with H190 65.9 gauge + right-handed check)
+TRP153,ASP190,74.7,5.0,N-terminus to 190-Helix center
+TRP153,CYS220,106.2,8.0,N-terminus to 220-Loop CYS220
+ASP190,CYS220,72.3,5.0,Sialic-acid binding pocket width (check with PKT 72.3 gauge)
+CYS205,CYS220,152.6,8.0,Trimer disulfide cysteines span (check with CYS 152.6 gauge)
+LEU164,ILE169,89.8,5.0,Beta strand J1 span
+GLU175,HIS184,154.6,8.0,Longest beta strand (G3/H3) span
+ARG229,VAL237,136.4,8.0,Beta strand H4 span
+LYS242,ALA247,88.7,5.0,Beta strand J2 span
+ILE169,CYS220,195.9,8.0,Beta hairpin to 220-loop diagonal
+GLU175,CYS220,191.6,8.0,Overall long-axis diagonal across fold

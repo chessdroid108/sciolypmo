@@ -1,5 +1,8 @@
 {
   "configured_backbone_od_mm": 10.0,
+  "saddle_clearance_mm": 0.4,
+  "mandrel_springback_factor": 0.9,
+  "od_tag": "OD10mm",
   "z_lift_above_baseboard_mm": 15.0,
   "baseboard_thickness_mm": 7.0,
   "split_x_mm": 116.0,
@@ -7,6 +10,7 @@
   "station_count": 20,
   "lower_layer_towers": [
     "T05 (R187 @ 690mm)",
+    "T07 (R198 @ 910mm)",
     "T08 (R200 @ 950mm)",
     "T09 (R205 @ 1050mm)",
     "T10 (R209 @ 1130mm)",
@@ -22,8 +26,7 @@
     "T03 (R174 @ 430mm)",
     "T04 (R181 @ 570mm)",
     "T06 (R191 @ 770mm)",
-    "T07 (R196 @ 870mm)",
-    "T14 (R224 @ 1430mm)",
+    "T14 (R223 @ 1410mm)",
     "T15 (R228 @ 1510mm)",
     "T16 (R232 @ 1590mm)",
     "T17 (R236 @ 1670mm)",
@@ -110,15 +113,15 @@
     },
     {
       "id": 7,
-      "residue": 196,
-      "res_name": "GLN",
-      "ss_code": "H",
-      "stock_mark_mm": 870.0,
-      "x": 194.3751,
-      "y": 22.3958,
-      "z_lifted": 67.9647,
-      "azimuth_deg": -67.09,
-      "layer": "upper"
+      "residue": 198,
+      "res_name": "ALA",
+      "ss_code": "C",
+      "stock_mark_mm": 910.0,
+      "x": 197.4919,
+      "y": 35.7863,
+      "z_lifted": 36.6575,
+      "azimuth_deg": 108.07,
+      "layer": "lower"
     },
     {
       "id": 8,
@@ -194,14 +197,14 @@
     },
     {
       "id": 14,
-      "residue": 224,
-      "res_name": "ARG",
+      "residue": 223,
+      "res_name": "VAL",
       "ss_code": "C",
-      "stock_mark_mm": 1430.0,
-      "x": 199.7429,
-      "y": 148.2869,
-      "z_lifted": 109.1098,
-      "azimuth_deg": -49.83,
+      "stock_mark_mm": 1410.0,
+      "x": 202.3737,
+      "y": 151.4077,
+      "z_lifted": 89.5785,
+      "azimuth_deg": 170.25,
       "layer": "upper"
     },
     {
@@ -287,8 +290,8 @@
       "z_ca_lifted_mm": 97.45,
       "min_xy_to_other_backbone_mm": 14.53,
       "nearest_other_res": 161.0,
-      "surface_gap_vs_10mm_od_mm": 5.53,
-      "surface_gap_vs_12_5mm_od_mm": 4.28,
+      "shaft_gap_vs_10mm_od_mm": 5.53,
+      "shaft_gap_vs_12_5mm_od_mm": 4.28,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -300,8 +303,8 @@
       "z_ca_lifted_mm": 63.27,
       "min_xy_to_other_backbone_mm": 18.4,
       "nearest_other_res": 246.0,
-      "surface_gap_vs_10mm_od_mm": 9.4,
-      "surface_gap_vs_12_5mm_od_mm": 8.15,
+      "shaft_gap_vs_10mm_od_mm": 9.4,
+      "shaft_gap_vs_12_5mm_od_mm": 8.15,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -313,8 +316,8 @@
       "z_ca_lifted_mm": 91.23,
       "min_xy_to_other_backbone_mm": 15.48,
       "nearest_other_res": 238.4,
-      "surface_gap_vs_10mm_od_mm": 6.48,
-      "surface_gap_vs_12_5mm_od_mm": 5.23,
+      "shaft_gap_vs_10mm_od_mm": 6.48,
+      "shaft_gap_vs_12_5mm_od_mm": 5.23,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -326,8 +329,8 @@
       "z_ca_lifted_mm": 74.86,
       "min_xy_to_other_backbone_mm": 19.79,
       "nearest_other_res": 213.0,
-      "surface_gap_vs_10mm_od_mm": 10.79,
-      "surface_gap_vs_12_5mm_od_mm": 9.54,
+      "shaft_gap_vs_10mm_od_mm": 10.79,
+      "shaft_gap_vs_12_5mm_od_mm": 9.54,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -339,8 +342,8 @@
       "z_ca_lifted_mm": 53.82,
       "min_xy_to_other_backbone_mm": 23.75,
       "nearest_other_res": 217.4,
-      "surface_gap_vs_10mm_od_mm": 14.75,
-      "surface_gap_vs_12_5mm_od_mm": 13.5,
+      "shaft_gap_vs_10mm_od_mm": 14.75,
+      "shaft_gap_vs_12_5mm_od_mm": 13.5,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -352,21 +355,21 @@
       "z_ca_lifted_mm": 62.27,
       "min_xy_to_other_backbone_mm": 19.94,
       "nearest_other_res": 188.0,
-      "surface_gap_vs_10mm_od_mm": 10.94,
-      "surface_gap_vs_12_5mm_od_mm": 9.69,
+      "shaft_gap_vs_10mm_od_mm": 10.94,
+      "shaft_gap_vs_12_5mm_od_mm": 9.69,
       "collision_free_at_12_5mm_od": true
     },
     {
       "tower_id": "T07",
-      "residue": 196,
-      "stock_mark_mm": 870.0,
-      "x_mm": 194.38,
-      "y_mm": 22.4,
-      "z_ca_lifted_mm": 67.96,
-      "min_xy_to_other_backbone_mm": 14.17,
-      "nearest_other_res": 198.3,
-      "surface_gap_vs_10mm_od_mm": 5.17,
-      "surface_gap_vs_12_5mm_od_mm": 3.92,
+      "residue": 198,
+      "stock_mark_mm": 910.0,
+      "x_mm": 197.49,
+      "y_mm": 35.79,
+      "z_ca_lifted_mm": 36.66,
+      "min_xy_to_other_backbone_mm": 38.35,
+      "nearest_other_res": 200.3,
+      "shaft_gap_vs_10mm_od_mm": 29.35,
+      "shaft_gap_vs_12_5mm_od_mm": 28.1,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -378,8 +381,8 @@
       "z_ca_lifted_mm": 32.64,
       "min_xy_to_other_backbone_mm": 32.93,
       "nearest_other_res": 214.1,
-      "surface_gap_vs_10mm_od_mm": 23.93,
-      "surface_gap_vs_12_5mm_od_mm": 22.68,
+      "shaft_gap_vs_10mm_od_mm": 23.93,
+      "shaft_gap_vs_12_5mm_od_mm": 22.68,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -391,8 +394,8 @@
       "z_ca_lifted_mm": 32.23,
       "min_xy_to_other_backbone_mm": 14.39,
       "nearest_other_res": 210.0,
-      "surface_gap_vs_10mm_od_mm": 5.39,
-      "surface_gap_vs_12_5mm_od_mm": 4.14,
+      "shaft_gap_vs_10mm_od_mm": 5.39,
+      "shaft_gap_vs_12_5mm_od_mm": 4.14,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -404,8 +407,8 @@
       "z_ca_lifted_mm": 24.26,
       "min_xy_to_other_backbone_mm": 28.09,
       "nearest_other_res": 206.7,
-      "surface_gap_vs_10mm_od_mm": 19.09,
-      "surface_gap_vs_12_5mm_od_mm": 17.84,
+      "shaft_gap_vs_10mm_od_mm": 19.09,
+      "shaft_gap_vs_12_5mm_od_mm": 17.84,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -417,8 +420,8 @@
       "z_ca_lifted_mm": 24.61,
       "min_xy_to_other_backbone_mm": 29.32,
       "nearest_other_res": 201.0,
-      "surface_gap_vs_10mm_od_mm": 20.32,
-      "surface_gap_vs_12_5mm_od_mm": 19.07,
+      "shaft_gap_vs_10mm_od_mm": 20.32,
+      "shaft_gap_vs_12_5mm_od_mm": 19.07,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -430,8 +433,8 @@
       "z_ca_lifted_mm": 35.47,
       "min_xy_to_other_backbone_mm": 36.54,
       "nearest_other_res": 214.7,
-      "surface_gap_vs_10mm_od_mm": 27.54,
-      "surface_gap_vs_12_5mm_od_mm": 26.29,
+      "shaft_gap_vs_10mm_od_mm": 27.54,
+      "shaft_gap_vs_12_5mm_od_mm": 26.29,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -443,21 +446,21 @@
       "z_ca_lifted_mm": 49.9,
       "min_xy_to_other_backbone_mm": 33.16,
       "nearest_other_res": 217.7,
-      "surface_gap_vs_10mm_od_mm": 24.16,
-      "surface_gap_vs_12_5mm_od_mm": 22.91,
+      "shaft_gap_vs_10mm_od_mm": 24.16,
+      "shaft_gap_vs_12_5mm_od_mm": 22.91,
       "collision_free_at_12_5mm_od": true
     },
     {
       "tower_id": "T14",
-      "residue": 224,
-      "stock_mark_mm": 1430.0,
-      "x_mm": 199.74,
-      "y_mm": 148.29,
-      "z_ca_lifted_mm": 109.11,
-      "min_xy_to_other_backbone_mm": 19.59,
-      "nearest_other_res": 220.6,
-      "surface_gap_vs_10mm_od_mm": 10.59,
-      "surface_gap_vs_12_5mm_od_mm": 9.34,
+      "residue": 223,
+      "stock_mark_mm": 1410.0,
+      "x_mm": 202.37,
+      "y_mm": 151.41,
+      "z_ca_lifted_mm": 89.58,
+      "min_xy_to_other_backbone_mm": 18.22,
+      "nearest_other_res": 220.7,
+      "shaft_gap_vs_10mm_od_mm": 9.22,
+      "shaft_gap_vs_12_5mm_od_mm": 7.97,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -469,8 +472,8 @@
       "z_ca_lifted_mm": 69.46,
       "min_xy_to_other_backbone_mm": 15.45,
       "nearest_other_res": 217.7,
-      "surface_gap_vs_10mm_od_mm": 6.45,
-      "surface_gap_vs_12_5mm_od_mm": 5.2,
+      "shaft_gap_vs_10mm_od_mm": 6.45,
+      "shaft_gap_vs_12_5mm_od_mm": 5.2,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -482,8 +485,8 @@
       "z_ca_lifted_mm": 68.21,
       "min_xy_to_other_backbone_mm": 24.82,
       "nearest_other_res": 181.2,
-      "surface_gap_vs_10mm_od_mm": 15.82,
-      "surface_gap_vs_12_5mm_od_mm": 14.57,
+      "shaft_gap_vs_10mm_od_mm": 15.82,
+      "shaft_gap_vs_12_5mm_od_mm": 14.57,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -495,8 +498,8 @@
       "z_ca_lifted_mm": 63.43,
       "min_xy_to_other_backbone_mm": 22.3,
       "nearest_other_res": 208.3,
-      "surface_gap_vs_10mm_od_mm": 13.3,
-      "surface_gap_vs_12_5mm_od_mm": 12.05,
+      "shaft_gap_vs_10mm_od_mm": 13.3,
+      "shaft_gap_vs_12_5mm_od_mm": 12.05,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -508,8 +511,8 @@
       "z_ca_lifted_mm": 67.01,
       "min_xy_to_other_backbone_mm": 32.09,
       "nearest_other_res": 207.0,
-      "surface_gap_vs_10mm_od_mm": 23.09,
-      "surface_gap_vs_12_5mm_od_mm": 21.84,
+      "shaft_gap_vs_10mm_od_mm": 23.09,
+      "shaft_gap_vs_12_5mm_od_mm": 21.84,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -521,8 +524,8 @@
       "z_ca_lifted_mm": 54.03,
       "min_xy_to_other_backbone_mm": 17.3,
       "nearest_other_res": 205.0,
-      "surface_gap_vs_10mm_od_mm": 8.3,
-      "surface_gap_vs_12_5mm_od_mm": 7.05,
+      "shaft_gap_vs_10mm_od_mm": 8.3,
+      "shaft_gap_vs_12_5mm_od_mm": 7.05,
       "collision_free_at_12_5mm_od": true
     },
     {
@@ -534,152 +537,155 @@
       "z_ca_lifted_mm": 51.14,
       "min_xy_to_other_backbone_mm": 18.23,
       "nearest_other_res": 200.5,
-      "surface_gap_vs_10mm_od_mm": 9.23,
-      "surface_gap_vs_12_5mm_od_mm": 7.98,
+      "shaft_gap_vs_10mm_od_mm": 9.23,
+      "shaft_gap_vs_12_5mm_od_mm": 7.98,
       "collision_free_at_12_5mm_od": true
     }
   ],
-  "min_tower_surface_gap_vs_10mm_od_mm": 5.17,
-  "min_tower_surface_gap_vs_12_5mm_od_mm": 3.92,
-  "all_towers_collision_free_at_12_5mm_od": true,
-  "residue_mark_registration": {
+  "min_tower_shaft_gap_vs_10mm_od_mm": 5.39,
+  "min_tower_shaft_gap_vs_12_5mm_od_mm": 4.14,
+  "all_towers_shaft_clear_at_12_5mm_od": true,
+  "arc_length_span_registration": {
+    "metric_definition": "Piecewise arc-length span mismatch between anchored stations along the 1980.00 mm length-matched curve (distinct from 3D CA radial deviation).",
     "unanchored_max_along_arc_drift_mm": 7.36,
-    "anchored_20_station_span_rms_mm": 1.76,
-    "anchored_20_station_max_interior_drift_mm": 3.9,
-    "drift_reduction_pct": 47.0,
+    "anchored_20_station_arc_span_rms_mm": 1.55,
+    "anchored_20_station_max_interior_arc_drift_mm": 3.9,
+    "curve_3d_radial_ca_deviation_rms_mm": 0.83,
+    "curve_3d_radial_ca_deviation_max_mm": 2.26,
+    "arc_drift_reduction_pct": 47.0,
     "piecewise_spans": [
       {
         "from_res": 156,
         "to_res": 165,
         "nominal_mark_span_mm": 180.0,
         "length_matched_curve_span_mm": 183.9,
-        "span_diff_mm": 3.9
+        "arc_span_diff_mm": 3.9
       },
       {
         "from_res": 165,
         "to_res": 174,
         "nominal_mark_span_mm": 180.0,
         "length_matched_curve_span_mm": 179.2,
-        "span_diff_mm": -0.8
+        "arc_span_diff_mm": -0.8
       },
       {
         "from_res": 174,
         "to_res": 181,
         "nominal_mark_span_mm": 140.0,
         "length_matched_curve_span_mm": 140.72,
-        "span_diff_mm": 0.72
+        "arc_span_diff_mm": 0.72
       },
       {
         "from_res": 181,
         "to_res": 187,
         "nominal_mark_span_mm": 120.0,
         "length_matched_curve_span_mm": 118.79,
-        "span_diff_mm": -1.21
+        "arc_span_diff_mm": -1.21
       },
       {
         "from_res": 187,
         "to_res": 191,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 82.39,
-        "span_diff_mm": 2.39
+        "arc_span_diff_mm": 2.39
       },
       {
         "from_res": 191,
-        "to_res": 196,
-        "nominal_mark_span_mm": 100.0,
-        "length_matched_curve_span_mm": 100.44,
-        "span_diff_mm": 0.44
+        "to_res": 198,
+        "nominal_mark_span_mm": 140.0,
+        "length_matched_curve_span_mm": 138.23,
+        "arc_span_diff_mm": -1.77
       },
       {
-        "from_res": 196,
+        "from_res": 198,
         "to_res": 200,
-        "nominal_mark_span_mm": 80.0,
-        "length_matched_curve_span_mm": 76.42,
-        "span_diff_mm": -3.58
+        "nominal_mark_span_mm": 40.0,
+        "length_matched_curve_span_mm": 38.63,
+        "arc_span_diff_mm": -1.37
       },
       {
         "from_res": 200,
         "to_res": 205,
         "nominal_mark_span_mm": 100.0,
         "length_matched_curve_span_mm": 96.76,
-        "span_diff_mm": -3.24
+        "arc_span_diff_mm": -3.24
       },
       {
         "from_res": 205,
         "to_res": 209,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 79.73,
-        "span_diff_mm": -0.27
+        "arc_span_diff_mm": -0.27
       },
       {
         "from_res": 209,
         "to_res": 213,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 78.83,
-        "span_diff_mm": -1.17
+        "arc_span_diff_mm": -1.17
       },
       {
         "from_res": 213,
         "to_res": 217,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 79.93,
-        "span_diff_mm": -0.07
+        "arc_span_diff_mm": -0.07
       },
       {
         "from_res": 217,
         "to_res": 220,
         "nominal_mark_span_mm": 60.0,
         "length_matched_curve_span_mm": 60.44,
-        "span_diff_mm": 0.44
+        "arc_span_diff_mm": 0.44
       },
       {
         "from_res": 220,
-        "to_res": 224,
-        "nominal_mark_span_mm": 80.0,
-        "length_matched_curve_span_mm": 81.45,
-        "span_diff_mm": 1.45
+        "to_res": 223,
+        "nominal_mark_span_mm": 60.0,
+        "length_matched_curve_span_mm": 60.55,
+        "arc_span_diff_mm": 0.55
       },
       {
-        "from_res": 224,
+        "from_res": 223,
         "to_res": 228,
-        "nominal_mark_span_mm": 80.0,
-        "length_matched_curve_span_mm": 77.85,
-        "span_diff_mm": -2.15
+        "nominal_mark_span_mm": 100.0,
+        "length_matched_curve_span_mm": 98.75,
+        "arc_span_diff_mm": -1.25
       },
       {
         "from_res": 228,
         "to_res": 232,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 79.36,
-        "span_diff_mm": -0.64
+        "arc_span_diff_mm": -0.64
       },
       {
         "from_res": 232,
         "to_res": 236,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 79.82,
-        "span_diff_mm": -0.18
+        "arc_span_diff_mm": -0.18
       },
       {
         "from_res": 236,
         "to_res": 240,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 81.65,
-        "span_diff_mm": 1.65
+        "arc_span_diff_mm": 1.65
       },
       {
         "from_res": 240,
         "to_res": 244,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 79.76,
-        "span_diff_mm": -0.24
+        "arc_span_diff_mm": -0.24
       },
       {
         "from_res": 244,
         "to_res": 248,
         "nominal_mark_span_mm": 80.0,
         "length_matched_curve_span_mm": 80.29,
-        "span_diff_mm": 0.29
+        "arc_span_diff_mm": 0.29
       }
     ]
   }

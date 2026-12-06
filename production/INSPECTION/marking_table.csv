@@ -1,0 +1,101 @@
+author_seq_num,res_name,aa1,stock_mark_mm,ss_code,property_class,property_color,jig_tower_id,jig_stage
+153,TRP,W,10,E,hydrophobic,yellow,,Free
+154,LEU,L,30,C,hydrophobic,yellow,,Free
+155,VAL,V,50,C,hydrophobic,yellow,,Free
+156,LYS,K,70,C,basic,blue,T01,Stage-2 Upper
+157,LYS,K,90,C,basic,blue,,Free
+158,GLY,G,110,C,hydrophobic,yellow,,Free
+159,ASN,N,130,C,hydrophilic,white,,Free
+160,SER,S,150,C,hydrophilic,white,,Free
+161,TYR,Y,170,C,hydrophilic,white,,Free
+162,PRO,P,190,C,hydrophobic,yellow,,Free
+163,LYS,K,210,C,basic,blue,,Free
+164,LEU,L,230,E,hydrophobic,yellow,,Free
+165,SER,S,250,E,hydrophilic,white,T02,Stage-2 Upper
+166,LYS,K,270,E,basic,blue,,Free
+167,SER,S,290,E,hydrophilic,white,,Free
+168,TYR,Y,310,E,hydrophilic,white,,Free
+169,ILE,I,330,E,hydrophobic,yellow,,Free
+170,ASN,N,350,C,hydrophilic,white,,Free
+171,ASP,D,370,C,acidic,red,,Free
+172,LYS,K,390,C,basic,blue,,Free
+173,GLY,G,410,C,hydrophobic,yellow,,Free
+174,LYS,K,430,C,basic,blue,T03,Stage-2 Upper
+175,GLU,E,450,E,acidic,red,,Free
+176,VAL,V,470,E,hydrophobic,yellow,,Free
+177,LEU,L,490,E,hydrophobic,yellow,,Free
+178,VAL,V,510,E,hydrophobic,yellow,,Free
+179,LEU,L,530,E,hydrophobic,yellow,,Free
+180,TRP,W,550,E,hydrophobic,yellow,,Free
+181,GLY,G,570,E,hydrophobic,yellow,T04,Stage-2 Upper
+182,ILE,I,590,E,hydrophobic,yellow,,Free
+183,HIS,H,610,E,basic,blue,,Free
+184,HIS,H,630,E,basic,blue,,Free
+185,PRO,P,650,C,hydrophobic,yellow,,Free
+186,SER,S,670,C,hydrophilic,white,,Free
+187,THR,T,690,H,hydrophilic,white,T05,Stage-1 Lower
+188,SER,S,710,H,hydrophilic,white,,Free
+189,ALA,A,730,H,hydrophobic,yellow,,Free
+190,ASP,D,750,H,acidic,red,,Free
+191,GLN,Q,770,H,hydrophilic,white,T06,Stage-2 Upper
+192,GLN,Q,790,H,hydrophilic,white,,Free
+193,SER,S,810,H,hydrophilic,white,,Free
+194,LEU,L,830,H,hydrophobic,yellow,,Free
+195,TYR,Y,850,H,hydrophilic,white,,Free
+196,GLN,Q,870,H,hydrophilic,white,,Free
+197,ASN,N,890,C,hydrophilic,white,,Free
+198,ALA,A,910,C,hydrophobic,yellow,T07,Stage-1 Lower
+199,ASP,D,930,C,acidic,red,,Free
+200,THR,T,950,C,hydrophilic,white,T08,Stage-1 Lower
+201,TYR,Y,970,C,hydrophilic,white,,Free
+202,VAL,V,990,E,hydrophobic,yellow,,Free
+203,PHE,F,1010,E,hydrophobic,yellow,,Free
+204,VAL,V,1030,E,hydrophobic,yellow,,Free
+205,CYS,C,1050,E,cysteine,green,T09,Stage-1 Lower
+206,SER,S,1070,C,hydrophilic,white,,Free
+207,SER,S,1090,C,hydrophilic,white,,Free
+208,ARG,R,1110,C,basic,blue,,Free
+209,TYR,Y,1130,C,hydrophilic,white,T10,Stage-1 Lower
+210,SER,S,1150,E,hydrophilic,white,,Free
+211,LYS,K,1170,E,basic,blue,,Free
+212,LYS,K,1190,E,basic,blue,,Free
+213,PHE,F,1210,E,hydrophobic,yellow,T11,Stage-1 Lower
+214,LYS,K,1230,C,basic,blue,,Free
+215,PRO,P,1250,C,hydrophobic,yellow,,Free
+216,GLU,E,1270,C,acidic,red,,Free
+217,ILE,I,1290,C,hydrophobic,yellow,T12,Stage-1 Lower
+218,ALA,A,1310,C,hydrophobic,yellow,,Free
+219,ILE,I,1330,C,hydrophobic,yellow,,Free
+220,CYS,C,1350,C,cysteine,green,T13,Stage-1 Lower
+221,PRO,P,1370,C,hydrophobic,yellow,,Free
+222,LYS,K,1390,C,basic,blue,,Free
+223,VAL,V,1410,C,hydrophobic,yellow,T14,Stage-2 Upper
+224,ARG,R,1430,C,basic,blue,,Free
+225,ASP,D,1450,C,acidic,red,,Free
+226,GLN,Q,1470,C,hydrophilic,white,,Free
+227,GLU,E,1490,C,acidic,red,,Free
+228,GLY,G,1510,C,hydrophobic,yellow,T15,Stage-2 Upper
+229,ARG,R,1530,E,basic,blue,,Free
+230,MET,M,1550,E,hydrophobic,yellow,,Free
+231,ASN,N,1570,E,hydrophilic,white,,Free
+232,TYR,Y,1590,E,hydrophilic,white,T16,Stage-2 Upper
+233,TYR,Y,1610,E,hydrophilic,white,,Free
+234,TRP,W,1630,E,hydrophobic,yellow,,Free
+235,THR,T,1650,E,hydrophilic,white,,Free
+236,LEU,L,1670,E,hydrophobic,yellow,T17,Stage-2 Upper
+237,VAL,V,1690,E,hydrophobic,yellow,,Free
+238,GLU,E,1710,C,acidic,red,,Free
+239,PRO,P,1730,C,hydrophobic,yellow,,Free
+240,GLY,G,1750,C,hydrophobic,yellow,T18,Stage-2 Upper
+241,ASP,D,1770,C,acidic,red,,Free
+242,LYS,K,1790,E,basic,blue,,Free
+243,ILE,I,1810,E,hydrophobic,yellow,,Free
+244,THR,T,1830,E,hydrophilic,white,T19,Stage-1 Lower
+245,PHE,F,1850,E,hydrophobic,yellow,,Free
+246,GLU,E,1870,E,acidic,red,,Free
+247,ALA,A,1890,E,hydrophobic,yellow,,Free
+248,THR,T,1910,C,hydrophilic,white,T20,Stage-1 Lower
+249,GLY,G,1930,C,hydrophobic,yellow,,Free
+250,ASN,N,1950,C,hydrophilic,white,,Free
+251,LEU,L,1970,E,hydrophobic,yellow,,Free
+252,VAL,V,1990,E,hydrophobic,yellow,,Free

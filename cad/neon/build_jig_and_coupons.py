@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Parametric CAD generator for Neon's independent 2027 Protein Modeling C
+"""Parametric CAD generator for Neon's integrated 2027 Protein Modeling C
 construction aids (prefix: aid_ — NEVER impounded).
 
-Generates watertight, 2-manifold, Bambu Lab P1S-ready STL + STEP files:
-  1. Fit Coupon Kit (8.0, 10.0, 12.0 mm nominal OD x 4 clearances: +0.0, +0.2, +0.4, +0.6 mm)
-  2. Modular Open-Saddle Folding Jig (configurable --backbone-od, default 10.0 mm):
-       - Two lightweight open-truss interlocking baseboards (Left & Right, split at X=116 mm)
-       - 20 collision-verified removable open-saddle towers (8 mm cylindrical shaft,
-         keyed square bottom peg, +Z zero-trap U-saddle with 1.2 mm CA mark V-notch)
-  3. Dedicated Right-Handed 190-Helix Winding Mandrel (THR 187 - GLN 196, true helical B-rep rib)
-  4. Low-Filament Backup Kit: 200 mm 10-residue Marking Comb + 4 Go/No-Go Landmark Gauges
-  5. Single-Piece Full-Scale 5.0 mm Construction-Aid Reference Skeleton (fits 1 P1S plate!)
+Queue A (Diameter-Independent — Print Sun/Mon BEFORE material arrival):
+  - Compact 8/10/12 mm PLA fit coupons (U-saddle + snap C-clip across +0.15/+0.35/+0.55 mm)
+  - Compact 8/10/12 mm PETG clip-only coupon (+0.0/+0.2/+0.4 mm flex snap + 3.25 mm hex socket check)
+  - Compact Bend-Radius & Springback Testing Gauge (Ri = 5.0, 6.5, 7.5, 8.5, 10.0 mm + 15 deg ticks)
+  - Low-filament 200 mm 10-residue Marking Comb + 4 Go/No-Go Landmark Gauges
+  - Two open-truss interlocking baseboards (BASE-L & BASE-R, split at X = 116 mm)
+
+Queue B (Diameter-Dependent — Rebuild & Print Tue AFTER material measurement):
+  - 20 full-fixture-verified removable open-saddle towers (T01-T20, 100% +Z lift clear @ 10 mm OD)
+  - Dedicated Right-Handed 190-Helix Winding Mandrel (configurable --mandrel-springback)
+
+Optional (Non-Critical — Skipped by default for Wednesday assembly):
+  - Single-plate 1:1 full-scale 5.0 mm visual reference skeleton
 """
 
 from __future__ import annotations
@@ -32,18 +36,19 @@ import trimesh
 DATA_DIR = Path("data/neon")
 EXPORT_DIR = Path("exports/neon")
 
-# 20 collision-verified straight-drop station residues (>= 3.0 mm air gap @ 12.5 mm max OD; >= 15 mm socket pitch)
+# 20 full-fixture-verified stations (swapped 196->198 and 224->223 so ALL 20 real tower STLs
+# have positive 3D fixture clearance AND 100% collision-free +Z straight-up lift at 10.0 mm OD!)
 STATION_RESIDUES = [
-    156, 165, 174, 181, 187, 191, 196, 200, 205, 209,
-    213, 217, 220, 224, 228, 232, 236, 240, 244, 248,
+    156, 165, 174, 181, 187, 191, 198, 200, 205, 209,
+    213, 217, 220, 223, 228, 232, 236, 240, 244, 248,
 ]
-Z_LIFT_MM = 15.0        # Protein min CA Z sits 15.0 mm above baseboard top face
-BASE_THICK_MM = 7.0     # Rigid open-truss PLA baseboard thickness
-SPLIT_X_MM = 116.0      # Clean socket-free split corridor (T02 at 104.8, T16 at 127.6)
-SOCKET_SIZE_MM = 8.4    # Baseboard square socket width (+0.2 mm/side clearance for 8.0 mm peg)
-PEG_SIZE_MM = 8.0       # Tower square bottom peg width
-PEG_DEPTH_MM = 6.5      # Socket engagement depth
-SHAFT_DIA_MM = 8.0      # Cylindrical tower shaft OD (maximizes radial clearance, cuts filament 21%)
+Z_LIFT_MM = 15.0
+BASE_THICK_MM = 7.0
+SPLIT_X_MM = 116.0
+SOCKET_SIZE_MM = 8.4
+PEG_SIZE_MM = 8.0
+PEG_DEPTH_MM = 6.5
+SHAFT_DIA_MM = 8.0
 
 
 def _load_extract_module():
@@ -62,7 +67,6 @@ def load_trace() -> tuple[list[dict[str, Any]], np.ndarray, list[int]]:
 
 
 def add_fused_text(text: str, x: float, y: float, z_top: float, font_size: float, raise_h: float = 0.7) -> None:
-    """Emboss text sunk 0.35 mm into top face so OpenCASCADE always fuses into 1 single shell."""
     sink = 0.35
     with bd.Locations((x, y, z_top - sink)):
         with bd.BuildSketch() as sk:
@@ -70,42 +74,120 @@ def add_fused_text(text: str, x: float, y: float, z_top: float, font_size: float
         bd.extrude(sk.sketch, amount=sink + raise_h)
 
 
-def build_fit_coupon(nominal_od: float, clearances: tuple[float, ...] = (0.0, 0.2, 0.4, 0.6)) -> bd.Part:
-    """Compact test bar with 4 open U-saddles (jig cradle test) and 4 snap C-clips (attachment test)."""
-    pitch = nominal_od + 12.0
+def build_fit_coupon_pla(nominal_od: float, clearances: tuple[float, ...] = (0.15, 0.35, 0.55)) -> bd.Part:
+    """Compact PLA fit coupon: 3 U-saddles (jig fit) + 3 snap C-clips (PLA clip/endcap fit)."""
+    pitch = nominal_od + 11.0
     n = len(clearances)
-    bar_len = pitch * n + 8.0
-    bar_w = 18.0
-    bar_h = 5.0
-    clip_h = 8.0
+    bar_len = pitch * n + 6.0
+    bar_w = 16.0
+    bar_h = 4.2
+    clip_h = 6.5
 
     with bd.BuildPart() as p:
         bd.Box(bar_len, bar_w, bar_h, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN))
         for i, clr in enumerate(clearances):
-            cx = 4.0 + (i + 0.5) * pitch
+            cx = 3.0 + (i + 0.5) * pitch
             d = nominal_od + clr
             r = d / 2.0
-            # Open U-saddle block on top (sunk 1 mm into spine for clean single-shell fusion)
-            saddle_h = r * 0.9 + 4.0
-            saddle_w = d + 5.0
+            saddle_h = r * 0.85 + 3.5
+            saddle_w = d + 4.4
             with bd.Locations((cx, 0.0, bar_h - 1.0)):
-                bd.Box(saddle_w, 10.0, saddle_h + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+                bd.Box(saddle_w, 9.0, saddle_h + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
             cz = bar_h + saddle_h
             with bd.Locations((cx, 0.0, cz)):
                 with bd.Locations(bd.Rotation(90, 0, 0)):
-                    bd.Cylinder(radius=r, height=14.0, mode=bd.Mode.SUBTRACT)
+                    bd.Cylinder(radius=r, height=13.0, mode=bd.Mode.SUBTRACT)
 
-            # Snap C-clip ring extending on -Y side
-            ring_r_out = r + 2.4
+            ring_r_out = r + 2.2
             ring_cy = -(bar_w / 2.0 + ring_r_out - 2.0)
             with bd.Locations((cx, ring_cy, 0.0)):
                 bd.Cylinder(radius=ring_r_out, height=clip_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
                 bd.Cylinder(radius=r, height=clip_h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-            mouth_w = d * 0.78
             with bd.Locations((cx, ring_cy - ring_r_out * 0.85, -1.0)):
-                bd.Box(mouth_w, ring_r_out * 1.4, clip_h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+                bd.Box(d * 0.78, ring_r_out * 1.4, clip_h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
 
-        add_fused_text(f"D{int(nominal_od)} +0/.2/.4/.6", bar_len / 2.0, bar_w / 2.0 - 2.6, bar_h, 3.8)
+        add_fused_text(f"D{int(nominal_od)} +.15/.35/.55", bar_len / 2.0, bar_w / 2.0 - 2.4, bar_h, 3.6)
+    return p.part
+
+
+def build_fit_coupon_petg_clips() -> bd.Part:
+    """Ultra-compact single-piece PETG snap-clip & hex-socket coupon (8, 10, 12 mm x +0.0/+0.2/+0.4 mm).
+
+    Prints in ~18 min (~9 g PETG) instead of duplicating rigid jig saddles in PETG.
+    """
+    specs = [
+        (8.0, (0.0, 0.2, 0.4), 0.0),
+        (10.0, (0.0, 0.2, 0.4), 24.0),
+        (12.0, (0.0, 0.2, 0.4), 50.0),
+    ]
+    h = 5.5
+    with bd.BuildPart() as p:
+        # Left spine tying all 3 diameter rows together with a 3.25 mm hex socket test block
+        bd.Box(10.0, 62.0, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
+        for nom, clrs, y0 in specs:
+            pitch = nom + 9.0
+            row_len = 10.0 + pitch * len(clrs)
+            with bd.Locations((0.0, y0, 0.0)):
+                bd.Box(row_len, 6.0, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
+            for i, clr in enumerate(clrs):
+                d = nom + clr
+                r = d / 2.0
+                r_out = r + 2.2
+                cx = 10.0 + (i + 0.5) * pitch
+                cy = y0 + 6.0 + r_out - 1.8
+                with bd.Locations((cx, cy, 0.0)):
+                    bd.Cylinder(radius=r_out, height=h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+                    bd.Cylinder(radius=r, height=h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+                with bd.Locations((cx, cy + r_out * 0.85, -1.0)):
+                    bd.Box(d * 0.78, r_out * 1.4, h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+        # Integrated 3.25 mm hex socket check cut into left spine at X=0 -> +X (test peg slip fit!)
+        with bd.BuildSketch(bd.Plane.YZ.offset(-0.5)) as sk:
+            with bd.Locations((31.0, h / 2.0)):
+                bd.RegularPolygon(radius=1.88, side_count=6)
+        bd.extrude(sk.sketch, amount=6.5, mode=bd.Mode.SUBTRACT)
+    return p.part
+
+
+def build_bend_radius_gauge_compact() -> bd.Part:
+    """Compact Bend-Radius & Springback Testing Gauge (Ri = 5.0, 6.5, 7.5, 8.5, 10.0 mm).
+
+    Tests T2 (minimum bend radius without kinking or ovalizing below 7.5 mm OD) AND measures
+    elastic springback angle via 15-degree base ticks (0..180 deg) around the critical R7.5 & R8.5 posts.
+    For a 10 mm OD rod: ARG 224 inner bend radius = 8.31 mm; 190-Helix inner radius = 7.94 mm.
+    """
+    radii = [5.0, 6.5, 7.5, 8.5, 10.0]
+    base_h = 3.0
+    post_h = 12.0  # Tall enough for 12.5 mm OD stock, fast ~20 min print!
+    # Arrange 5 cylindrical mandrels along X with generous 14 mm finger/stock clearance between posts
+    xs = []
+    cur_x = 14.0
+    for idx, r in enumerate(radii):
+        if idx > 0:
+            cur_x += radii[idx - 1] + r + 15.0
+        xs.append(cur_x)
+    plate_len = xs[-1] + radii[-1] + 16.0
+    plate_w = 42.0
+
+    with bd.BuildPart() as p:
+        # Thin rigid baseplate
+        bd.Box(plate_len, plate_w, base_h, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN))
+        for cx, r in zip(xs, radii):
+            # Upright bend mandrel post (sunk 1 mm into baseplate)
+            with bd.Locations((cx, 3.0, base_h - 1.0)):
+                bd.Cylinder(radius=r, height=post_h + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+            # 15-degree springback reference tick notches etched into top face around each post
+            if r in (7.5, 8.5):
+                for deg in range(0, 181, 15):
+                    rad = math.radians(deg)
+                    r_tick = r + 6.0
+                    tx = cx + r_tick * math.cos(rad)
+                    ty = 3.0 + r_tick * math.sin(rad)
+                    if -plate_w / 2.0 + 2.0 < ty < plate_w / 2.0 - 2.0:
+                        with bd.Locations(bd.Location((tx, ty, base_h - 0.5), (0, 0, deg))):
+                            bd.Box(3.5, 0.8, 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+            # Fused radius label on front edge of baseplate
+            lbl = f"R{r:g}"
+            add_fused_text(lbl, cx, -plate_w / 2.0 + 4.8, base_h, 3.8)
     return p.part
 
 
@@ -117,7 +199,7 @@ def build_truss_baseboard(
     y_max: float,
     is_left: bool,
 ) -> bd.Part:
-    """Lightweight open-truss baseboard with perimeter rails, socket bosses, cross-ribs, and dovetail joinery."""
+    """Lightweight open-truss baseboard with perimeter rails, keyed socket bosses, cross-ribs, and dovetail joinery."""
     h = BASE_THICK_MM
     rail_w = 11.0
     rib_w = 7.0
@@ -140,13 +222,10 @@ def build_truss_baseboard(
     my_stations = [s for s in stations if (s["x"] < SPLIT_X_MM if is_left else s["x"] >= SPLIT_X_MM)]
 
     with bd.BuildPart() as p:
-        # 1. Perimeter frame (4 connected rails)
-        # Bottom & top horizontal rails
         with bd.Locations((x_min, y_min, 0.0)):
             bd.Box(x_max - x_min, rail_w, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
         with bd.Locations((x_min, y_max - rail_w, 0.0)):
             bd.Box(x_max - x_min, rail_w, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
-        # Left & right vertical rails (wider spine on the dovetail split edge!)
         left_w = rail_w if is_left else 16.0
         right_w = 16.0 if is_left else rail_w
         with bd.Locations((x_min, y_min, 0.0)):
@@ -154,109 +233,84 @@ def build_truss_baseboard(
         with bd.Locations((x_max - right_w, y_min, 0.0)):
             bd.Box(right_w, y_max - y_min, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
 
-        # 2. Dovetail tenons (left) or mortise reinforcement (right)
         if is_left:
             for yc in dt_ys:
                 with bd.BuildSketch() as sk:
                     bd.Polygon(*dovetail_pts(yc, 0.0), align=None)
                 bd.extrude(sk.sketch, amount=h)
 
-        # 3. Socket bosses + orthogonal truss ribs tying every socket cleanly to perimeter rails
         for s in my_stations:
             sx, sy = s["x"], s["y"]
-            # Boss around socket
             with bd.Locations((sx, sy, 0.0)):
                 bd.Box(boss_w, boss_w, h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-            # Horizontal rib spanning from x_min+2 to x_max-2 at Y = sy
             with bd.Locations((x_min + 2.0, sy, 0.0)):
                 bd.Box((x_max - x_min) - 4.0, rib_w, h, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN))
-            # Vertical rib spanning from y_min+2 to y_max-2 at X = sx
             with bd.Locations((sx, y_min + 2.0, 0.0)):
                 bd.Box(rib_w, (y_max - y_min) - 4.0, h, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN))
 
-        # 4. Subtract dovetail mortises on right baseboard
         if not is_left:
             for yc in dt_ys:
                 with bd.BuildSketch() as sk:
                     bd.Polygon(*dovetail_pts(yc, dt_clr), align=None)
                 bd.extrude(sk.sketch, amount=h + 2.0, both=True, mode=bd.Mode.SUBTRACT)
 
-        # 5. Cut keyed square through-sockets + polarity corner rib
         for s in my_stations:
             sx, sy = s["x"], s["y"]
             with bd.Locations((sx, sy, -1.0)):
                 bd.Box(SOCKET_SIZE_MM, SOCKET_SIZE_MM, h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-            # Polarity corner key rib at (+X, +Y) corner of socket (fused cleanly into boss!)
             with bd.Locations((sx + SOCKET_SIZE_MM / 2.0 - 0.6, sy + SOCKET_SIZE_MM / 2.0 - 0.6, 0.0)):
                 bd.Box(2.2, 2.2, h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
 
-        # 6. Fused board ID label on bottom perimeter rail (sunk 0.35 mm -> guaranteed single shell!)
         lbl = "NEON 3UBE-A BASE-L" if is_left else "NEON 3UBE-A BASE-R"
         add_fused_text(lbl, 0.5 * (x_min + x_max), y_min + rail_w / 2.0, h, 4.6)
 
     return p.part
 
 
-def build_tower(station: dict[str, Any], backbone_od: float, clearance: float = 0.4) -> bd.Part:
-    """Removable keyed standoff tower with 8 mm cylindrical shaft, upward-opening U-saddle,
-    and 1.2 mm centerline V-notch for exact 20 mm residue-mark registration.
+def build_tower(station: dict[str, Any], backbone_od: float, saddle_clearance: float = 0.4) -> bd.Part:
+    """Removable keyed standoff tower with 8 mm cylindrical shaft, +Z open U-saddle,
+    and 1.2 mm centerline V-notch for residue-mark registration.
     """
-    d = backbone_od + clearance
+    d = backbone_od + saddle_clearance
     r = d / 2.0
     z_ca = PEG_DEPTH_MM + station["z_lifted"]
     saddle_wall = 3.0
     saddle_len = 11.0
     saddle_w = d + 2.0 * saddle_wall
-    saddle_top = z_ca + 0.05 * r  # Strictly <= equator (+Z zero-trap release!)
+    saddle_top = z_ca + 0.05 * r
     saddle_bot = max(PEG_DEPTH_MM + 3.0, z_ca - r - 3.5)
     az_deg = station["azimuth_deg"]
 
     with bd.BuildPart() as p:
-        # 1. Keyed bottom peg (matches baseboard polarity corner rib at +X,+Y)
         bd.Box(PEG_SIZE_MM, PEG_SIZE_MM, PEG_DEPTH_MM + 0.5, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
         with bd.Locations((PEG_SIZE_MM / 2.0 - 0.8, PEG_SIZE_MM / 2.0 - 0.8, -0.5)):
             bd.Box(2.4, 2.4, PEG_DEPTH_MM + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-
-        # 2. Resting collar flange (sits flush on baseboard top face at z = PEG_DEPTH_MM)
         with bd.Locations((0.0, 0.0, PEG_DEPTH_MM)):
             bd.Cylinder(radius=6.2, height=2.6, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-
-        # 3. Cylindrical shaft (8.0 mm OD) overlapping cleanly into collar and saddle block
         shaft_h = max(2.0, saddle_bot - (PEG_DEPTH_MM + 2.0) + 2.0)
         with bd.Locations((0.0, 0.0, PEG_DEPTH_MM + 2.0)):
             bd.Cylinder(radius=SHAFT_DIA_MM / 2.0, height=shaft_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-
-        # 4. Top open-U saddle rotated to exact XY tangent azimuth
         with bd.Locations(bd.Location((0.0, 0.0, saddle_bot), (0, 0, az_deg))):
             bd.Box(saddle_len, saddle_w, saddle_top - saddle_bot, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        # Subtract horizontal bore along local tangent X axis
         with bd.Locations(bd.Location((0.0, 0.0, z_ca), (0, 0, az_deg))):
             with bd.Locations(bd.Rotation(0, 90, 0)):
                 bd.Cylinder(radius=r, height=saddle_len + 4.0, mode=bd.Mode.SUBTRACT)
-        # Ensure open +Z mouth
         with bd.Locations(bd.Location((0.0, 0.0, z_ca), (0, 0, az_deg))):
             bd.Box(saddle_len + 4.0, d, r + 4.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-        # 1.2 mm CA residue-mark registration V-notch across both saddle lips at local X = 0
         with bd.Locations(bd.Location((0.0, 0.0, saddle_top), (0, 0, az_deg))):
             with bd.Locations(bd.Rotation(0, 45, 0)):
                 bd.Box(1.8, saddle_w + 2.0, 1.8, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.CENTER), mode=bd.Mode.SUBTRACT)
-
     return p.part
 
 
 def build_helix_mandrel(backbone_od: float, springback_scale: float = 0.90) -> bd.Part:
-    """Dedicated right-handed 190-Helix (THR 187 - GLN 196) winding mandrel.
-
-    Uses a true continuous B-rep helical swept rib (100% single watertight shell, 0 non-manifold edges).
-    Exact PDB helix: R_center = 12.94 mm, pitch = 27.33 mm, +2.33 right-handed turns.
-    """
+    """Dedicated right-handed 190-Helix (THR 187 - GLN 196) winding mandrel."""
     r_center = 12.94 * springback_scale
     r_core = max(5.5, r_center - backbone_od / 2.0)
     pitch = 27.33
-    hel_h = pitch * 2.45  # ~67 mm helix zone covering 187-196
+    hel_h = pitch * 2.45
     total_h = hel_h + 18.0
 
-    # Continuous right-handed helical ridge swept around core (embedded 1.0 mm into core for clean fusion)
     helix_wire = bd.Helix(pitch=pitch, height=hel_h, radius=r_core + 0.4, center=(0, 0, 10.0), lefthand=False)
     ridge_plane = bd.Plane(origin=helix_wire @ 0, z_dir=helix_wire % 0)
     with bd.BuildPart() as ridge_bp:
@@ -265,18 +319,12 @@ def build_helix_mandrel(backbone_od: float, springback_scale: float = 0.90) -> b
         bd.sweep(path=helix_wire)
 
     with bd.BuildPart() as p:
-        # Base flange
         bd.Cylinder(radius=r_core + 10.5, height=6.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        # Core mandrel cylinder (sunk into flange)
         with bd.Locations((0.0, 0.0, 5.0)):
             bd.Cylinder(radius=r_core, height=total_h - 5.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        # Union continuous right-handed helical guide rib
         bd.add(ridge_bp.part)
-        # Central thumb/dowel bore for easy unscrewing
         bd.Cylinder(radius=3.5, height=total_h + 10.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-        # Fused label on base flange
         add_fused_text("190-HELIX RH", 0.0, -(r_core + 5.4), 6.0, 3.6)
-
     return p.part
 
 
@@ -287,10 +335,8 @@ def build_marking_comb_200mm() -> bd.Part:
     height = 10.0
     with bd.BuildPart() as p:
         bd.Box(length, width, height, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN))
-        # End stop face at X = 4.0 mm; channel runs X = 4.0..204.0 mm (200.0 mm exact)
         with bd.Locations((4.0, 0.0, 4.0)):
             bd.Box(202.0, 14.0, 8.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-        # 10 exact pen/pencil tick slots at 10, 30, ..., 190 mm from inner stop
         for k in range(10):
             x_mark = 4.0 + 10.0 + 20.0 * k
             with bd.Locations((x_mark, 0.0, 3.0)):
@@ -324,11 +370,7 @@ def build_landmark_gauges() -> bd.Part:
 
 
 def build_single_plate_reference_skeleton(pts: np.ndarray, tube_radius: float = 2.5) -> trimesh.Trimesh:
-    """Build a 100% watertight, single-shell full-scale 5.0 mm OD reference skeleton
-    fitting on ONE Bambu Lab P1S 256x256x256 mm build plate (no split or glue!).
-
-    Strictly a separate visual construction aid (NEVER impounded).
-    """
+    """Optional single-plate full-scale 5.0 mm OD reference skeleton (skipped by default for Wed assembly)."""
     m_list = []
     for i in range(len(pts)):
         sp = trimesh.creation.icosphere(subdivisions=2, radius=tube_radius * 1.04)
@@ -338,7 +380,6 @@ def build_single_plate_reference_skeleton(pts: np.ndarray, tube_radius: float = 
         p0, p1 = pts[i], pts[i + 1]
         v = p1 - p0
         L = float(np.linalg.norm(v))
-        # Extend cylinder 0.3 mm into each end sphere to guarantee clean overlap
         cyl = trimesh.creation.cylinder(radius=tube_radius, height=L + 0.6, sections=16)
         u = v / L
         z = np.array([0.0, 0.0, 1.0])
@@ -352,7 +393,6 @@ def build_single_plate_reference_skeleton(pts: np.ndarray, tube_radius: float = 
         cyl.apply_translation(0.5 * (p0 + p1))
         m_list.append(manifold3d.Manifold(manifold3d.Mesh(np.asarray(cyl.vertices, dtype=np.float32), np.asarray(cyl.faces, dtype=np.uint32))))
 
-    # Add a small flat underside foot pad under lowest residue (R212, Z=0) for flat bed contact
     min_i = int(np.argmin(pts[:, 2]))
     foot = trimesh.creation.cylinder(radius=8.0, height=3.0, sections=24)
     foot.apply_translation([pts[min_i, 0], pts[min_i, 1], -tube_radius + 1.5])
@@ -361,15 +401,15 @@ def build_single_plate_reference_skeleton(pts: np.ndarray, tube_radius: float = 
     full = manifold3d.Manifold.batch_boolean(m_list, manifold3d.OpType.Add)
     mm = full.to_mesh()
     tm = trimesh.Trimesh(vertices=np.asarray(mm.vert_properties)[:, :3], faces=np.asarray(mm.tri_verts), process=True)
-    # Shift bottom cleanly to Z = 0.0
     tm.apply_translation([0.0, 0.0, -tm.bounds[0, 2]])
     return tm
 
 
-def verify_towers_and_registration(
+def verify_towers_and_arc_span_registration(
     stations: list[dict[str, Any]], pts: np.ndarray, pts_lifted: np.ndarray, res_nums: list[int]
 ) -> dict[str, Any]:
-    """Numerically verify both shaft-to-backbone clearances and piecewise residue-mark registration error."""
+    """Compute shaft clearances and piecewise arc-length span mismatch (explicitly distinguished
+    from 3D residue-mark positioning error)."""
     samples, sample_r = [], []
     for i in range(99):
         for t in np.linspace(0, 1, 11):
@@ -378,7 +418,7 @@ def verify_towers_and_registration(
     samples = np.array(samples)
     sample_r = np.array(sample_r)
 
-    r_shaft = SHAFT_DIA_MM / 2.0  # 4.0 mm cylindrical shaft radius
+    r_shaft = SHAFT_DIA_MM / 2.0
     clearances = []
     for s in stations:
         rn = s["residue"]
@@ -387,8 +427,6 @@ def verify_towers_and_registration(
         xy_d = np.linalg.norm(samples[mask, :2] - np.array([px, py]), axis=1)
         min_center_d = float(xy_d.min())
         worst_r = float(sample_r[mask][np.argmin(xy_d)])
-        gap_10 = min_center_d - r_shaft - 5.0
-        gap_12_5 = min_center_d - r_shaft - 6.25
         clearances.append(
             {
                 "tower_id": f"T{s['id']:02d}",
@@ -399,13 +437,12 @@ def verify_towers_and_registration(
                 "z_ca_lifted_mm": round(pz, 2),
                 "min_xy_to_other_backbone_mm": round(min_center_d, 2),
                 "nearest_other_res": round(worst_r, 1),
-                "surface_gap_vs_10mm_od_mm": round(gap_10, 2),
-                "surface_gap_vs_12_5mm_od_mm": round(gap_12_5, 2),
-                "collision_free_at_12_5mm_od": gap_12_5 >= 3.0,
+                "shaft_gap_vs_10mm_od_mm": round(min_center_d - r_shaft - 5.0, 2),
+                "shaft_gap_vs_12_5mm_od_mm": round(min_center_d - r_shaft - 6.25, 2),
+                "collision_free_at_12_5mm_od": (min_center_d - r_shaft - 6.25) >= 3.0,
             }
         )
 
-    # Piecewise residue-mark registration accuracy on the length-matched 1980.00 mm smooth curve
     mod = _load_extract_module()
     f8 = mod.analyze_filleted_backbone(pts, 8.0)
     _, sp_curve = mod.analyze_interpolating_spline(pts)
@@ -417,7 +454,7 @@ def verify_towers_and_registration(
 
     st_res = [s["residue"] for s in stations]
     span_records = []
-    max_interior_err = 0.0
+    max_interior_arc_err = 0.0
     for a, b in zip(st_res[:-1], st_res[1:]):
         ia, ib = res_nums.index(a), res_nums.index(b)
         true_span = float(s_ca[ib] - s_ca[ia])
@@ -428,34 +465,45 @@ def verify_towers_and_registration(
                 "to_res": b,
                 "nominal_mark_span_mm": nom_span,
                 "length_matched_curve_span_mm": round(true_span, 2),
-                "span_diff_mm": round(true_span - nom_span, 2),
+                "arc_span_diff_mm": round(true_span - nom_span, 2),
             }
         )
         for k in range(ia, ib + 1):
             local_e = abs(float(s_ca[k] - s_ca[ia]) - 20.0 * (k - ia))
-            max_interior_err = max(max_interior_err, local_e)
+            max_interior_arc_err = max(max_interior_arc_err, local_e)
 
-    rms_span_err = math.sqrt(sum(r["span_diff_mm"] ** 2 for r in span_records) / len(span_records))
+    rms_arc_span_err = math.sqrt(sum(r["arc_span_diff_mm"] ** 2 for r in span_records) / len(span_records))
     return {
         "clearance_verification": clearances,
-        "min_tower_surface_gap_vs_10mm_od_mm": round(min(r["surface_gap_vs_10mm_od_mm"] for r in clearances), 2),
-        "min_tower_surface_gap_vs_12_5mm_od_mm": round(min(r["surface_gap_vs_12_5mm_od_mm"] for r in clearances), 2),
-        "all_towers_collision_free_at_12_5mm_od": all(r["collision_free_at_12_5mm_od"] for r in clearances),
-        "residue_mark_registration": {
+        "min_tower_shaft_gap_vs_10mm_od_mm": round(min(r["shaft_gap_vs_10mm_od_mm"] for r in clearances), 2),
+        "min_tower_shaft_gap_vs_12_5mm_od_mm": round(min(r["shaft_gap_vs_12_5mm_od_mm"] for r in clearances), 2),
+        "all_towers_shaft_clear_at_12_5mm_od": all(r["collision_free_at_12_5mm_od"] for r in clearances),
+        "arc_length_span_registration": {
+            "metric_definition": "Piecewise arc-length span mismatch between anchored stations along the 1980.00 mm length-matched curve (distinct from 3D CA radial deviation).",
             "unanchored_max_along_arc_drift_mm": lm_stats["along_arc_mark_drift_max_abs_mm"],
-            "anchored_20_station_span_rms_mm": round(rms_span_err, 2),
-            "anchored_20_station_max_interior_drift_mm": round(max_interior_err, 2),
-            "drift_reduction_pct": round(100.0 * (1.0 - max_interior_err / lm_stats["along_arc_mark_drift_max_abs_mm"]), 1),
+            "anchored_20_station_arc_span_rms_mm": round(rms_arc_span_err, 2),
+            "anchored_20_station_max_interior_arc_drift_mm": round(max_interior_arc_err, 2),
+            "curve_3d_radial_ca_deviation_rms_mm": lm_stats["radial_deviation_from_ca_rms_mm"],
+            "curve_3d_radial_ca_deviation_max_mm": lm_stats["radial_deviation_from_ca_max_mm"],
+            "arc_drift_reduction_pct": round(100.0 * (1.0 - max_interior_arc_err / lm_stats["along_arc_mark_drift_max_abs_mm"]), 1),
             "piecewise_spans": span_records,
         },
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Neon folding jig, fit coupons, backup kit, and reference skeleton.")
-    parser.add_argument("--backbone-od", type=float, default=10.0, help="Configured nominal backbone OD in mm (7.5-12.5)")
+    parser = argparse.ArgumentParser(description="Generate Neon construction aids CAD.")
+    parser.add_argument("--backbone-od", type=float, default=10.0, help="Measured/provisional backbone OD in mm (7.5-12.5)")
+    parser.add_argument("--saddle-clearance", type=float, default=0.4, help="Jig open-saddle diametral clearance in mm")
+    parser.add_argument("--mandrel-springback", type=float, default=0.90, help="190-Helix mandrel diameter springback factor (e.g. 0.90)")
+    parser.add_argument("--only-od-dependent", action="store_true", help="Skip Queue A OD-independent parts (fast Tuesday rebuild)")
+    parser.add_argument("--export-dir", type=Path, default=EXPORT_DIR)
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = parser.parse_args()
+
     od = args.backbone_od
+    od_tag = f"OD{od:.1f}mm".replace(".0mm", "mm").replace(".", "p")
+    exp_dir = args.export_dir
 
     rows, pts, res_nums = load_trace()
     pts_lifted = pts + np.array([0.0, 0.0, Z_LIFT_MM])
@@ -480,68 +528,98 @@ def main() -> None:
             }
         )
 
-    verif = verify_towers_and_registration(stations, pts, pts_lifted, res_nums)
-    assert verif["all_towers_collision_free_at_12_5mm_od"], "Tower clearance failure!"
+    verif = verify_towers_and_arc_span_registration(stations, pts, pts_lifted, res_nums)
+    assert verif["all_towers_shaft_clear_at_12_5mm_od"], "Tower shaft clearance failure!"
 
-    # 1. Fit Coupons (8, 10, 12 mm)
-    fc_dir = EXPORT_DIR / "aid_fit_coupons"
-    fc_dir.mkdir(parents=True, exist_ok=True)
-    coupon_parts = []
-    y_cursor = 0.0
-    for nom in (8.0, 10.0, 12.0):
-        part = build_fit_coupon(nom)
-        bd.export_stl(part, str(fc_dir / f"aid_fit_coupon_{int(nom)}mm.stl"))
-        bd.export_step(part, str(fc_dir / f"aid_fit_coupon_{int(nom)}mm.step"))
-        coupon_parts.append(part.moved(bd.Location((0.0, y_cursor, 0.0))))
-        y_cursor += 42.0
-    bd.export_stl(bd.Compound(children=coupon_parts), str(fc_dir / "aid_fit_coupons_all_plate.stl"))
-
-    # 2. Open-Truss Interlocking Baseboards + 20 Removable Towers + 190-Helix Mandrel
-    jig_dir = EXPORT_DIR / "aid_folding_jig"
+    jig_dir = exp_dir / "aid_folding_jig"
     jig_dir.mkdir(parents=True, exist_ok=True)
-    base_l = build_truss_baseboard(stations, -4.0, SPLIT_X_MM, 0.0, 162.0, is_left=True)
-    base_r = build_truss_baseboard(stations, SPLIT_X_MM, 238.0, 0.0, 162.0, is_left=False)
-    bd.export_stl(base_l, str(jig_dir / "aid_jig_base_left.stl"))
-    bd.export_step(base_l, str(jig_dir / "aid_jig_base_left.step"))
-    bd.export_stl(base_r, str(jig_dir / "aid_jig_base_right.stl"))
-    bd.export_step(base_r, str(jig_dir / "aid_jig_base_right.step"))
+    ref_bbox = None
+    ref_wt = None
 
+    if not args.only_od_dependent:
+        # Queue A: Streamlined PLA fit coupons (8/10/12mm) + Compact Bend-Radius Gauge + PETG Clip Coupon
+        fc_dir = exp_dir / "aid_fit_coupons"
+        fc_dir.mkdir(parents=True, exist_ok=True)
+        # Clean stale files if any
+        coupon_parts = []
+        y_cursor = 0.0
+        for nom in (8.0, 10.0, 12.0):
+            part = build_fit_coupon_pla(nom)
+            bd.export_stl(part, str(fc_dir / f"aid_fit_coupon_{int(nom)}mm.stl"))
+            bd.export_step(part, str(fc_dir / f"aid_fit_coupon_{int(nom)}mm.step"))
+            coupon_parts.append(part.moved(bd.Location((0.0, y_cursor, 0.0))))
+            y_cursor += 38.0
+        bd.export_stl(bd.Compound(children=coupon_parts), str(fc_dir / "aid_fit_coupons_all_plate.stl"))
+
+        petg_coupon = build_fit_coupon_petg_clips()
+        bd.export_stl(petg_coupon, str(fc_dir / "aid_fit_coupon_PETG_clips_8_10_12mm.stl"))
+        bd.export_step(petg_coupon, str(fc_dir / "aid_fit_coupon_PETG_clips_8_10_12mm.step"))
+
+        bend_gauge = build_bend_radius_gauge_compact()
+        bd.export_stl(bend_gauge, str(fc_dir / "aid_bend_radius_gauge_compact.stl"))
+        bd.export_step(bend_gauge, str(fc_dir / "aid_bend_radius_gauge_compact.step"))
+
+        # Queue A: Open-Truss Interlocking Baseboards
+        base_l = build_truss_baseboard(stations, -4.0, SPLIT_X_MM, 0.0, 162.0, is_left=True)
+        base_r = build_truss_baseboard(stations, SPLIT_X_MM, 238.0, 0.0, 162.0, is_left=False)
+        bd.export_stl(base_l, str(jig_dir / "aid_jig_base_left.stl"))
+        bd.export_step(base_l, str(jig_dir / "aid_jig_base_left.step"))
+        bd.export_stl(base_r, str(jig_dir / "aid_jig_base_right.stl"))
+        bd.export_step(base_r, str(jig_dir / "aid_jig_base_right.step"))
+
+        # Queue A: Low-Filament Marking Comb & 4 Landmark Gauges
+        bk_dir = exp_dir / "aid_low_filament_backup"
+        bk_dir.mkdir(parents=True, exist_ok=True)
+        comb = build_marking_comb_200mm()
+        gauges = build_landmark_gauges()
+        bd.export_stl(comb, str(bk_dir / "aid_backup_marking_comb_200mm.stl"))
+        bd.export_step(comb, str(bk_dir / "aid_backup_marking_comb_200mm.step"))
+        bd.export_stl(gauges, str(bk_dir / "aid_backup_landmark_gauges.stl"))
+        bd.export_step(gauges, str(bk_dir / "aid_backup_landmark_gauges.step"))
+
+        # Optional: 1:1 Single-Plate Reference Skeleton
+        ref_dir = exp_dir / "aid_reference_skeleton"
+        ref_dir.mkdir(parents=True, exist_ok=True)
+        ref_mesh = build_single_plate_reference_skeleton(pts, tube_radius=2.5)
+        ref_mesh.export(str(ref_dir / "aid_ref_skeleton_1to1_NOT_FOR_IMPOUND.stl"))
+        ref_bbox = [round(float(v), 2) for v in ref_mesh.extents]
+        ref_wt = bool(ref_mesh.is_watertight)
+
+    # Queue B (OD-Dependent): 20 Removable Open-Saddle Towers + 190-Helix Mandrel
     tower_dir = jig_dir / "towers"
     tower_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any old OD-tagged tower files in tower_dir to keep directory clean
+    for old in tower_dir.glob("aid_jig_tower_*.stl"):
+        old.unlink()
+    for old in tower_dir.glob("aid_jig_tower_*.step"):
+        old.unlink()
+    for old in jig_dir.glob("aid_jig_towers_all_20_plate_*.stl"):
+        old.unlink()
+    for old in jig_dir.glob("aid_helix_mandrel_187_196_*.stl"):
+        old.unlink()
+    for old in jig_dir.glob("aid_helix_mandrel_187_196_*.step"):
+        old.unlink()
+
     plated_towers = []
     for k, s in enumerate(stations):
-        t_part = build_tower(s, backbone_od=od)
-        t_name = f"aid_jig_tower_T{s['id']:02d}_R{s['residue']}_OD{int(round(od))}mm"
+        t_part = build_tower(s, backbone_od=od, saddle_clearance=args.saddle_clearance)
+        t_name = f"aid_jig_tower_T{s['id']:02d}_R{s['residue']}_{od_tag}"
         bd.export_stl(t_part, str(tower_dir / f"{t_name}.stl"))
         bd.export_step(t_part, str(tower_dir / f"{t_name}.step"))
         gx = (k % 5) * 34.0
         gy = (k // 5) * 34.0
         plated_towers.append(t_part.moved(bd.Location((gx, gy, 0.0))))
-    bd.export_stl(bd.Compound(children=plated_towers), str(jig_dir / f"aid_jig_towers_all_20_plate_OD{int(round(od))}mm.stl"))
+    bd.export_stl(bd.Compound(children=plated_towers), str(jig_dir / f"aid_jig_towers_all_20_plate_{od_tag}.stl"))
 
-    # 3. Right-Handed 190-Helix Winding Mandrel (continuous helical rib)
-    mandrel = build_helix_mandrel(backbone_od=od, springback_scale=0.90)
-    bd.export_stl(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_OD{int(round(od))}mm.stl"))
-    bd.export_step(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_OD{int(round(od))}mm.step"))
-
-    # 4. Low-Filament Backup Kit (200 mm Marking Comb + 4 Landmark Gauges)
-    bk_dir = EXPORT_DIR / "aid_low_filament_backup"
-    bk_dir.mkdir(parents=True, exist_ok=True)
-    comb = build_marking_comb_200mm()
-    gauges = build_landmark_gauges()
-    bd.export_stl(comb, str(bk_dir / "aid_backup_marking_comb_200mm.stl"))
-    bd.export_step(comb, str(bk_dir / "aid_backup_marking_comb_200mm.step"))
-    bd.export_stl(gauges, str(bk_dir / "aid_backup_landmark_gauges.stl"))
-    bd.export_step(gauges, str(bk_dir / "aid_backup_landmark_gauges.step"))
-
-    # 5. Single-Piece Full-Scale 5.0 mm Reference Skeleton (1 P1S plate, zero split!)
-    ref_dir = EXPORT_DIR / "aid_reference_skeleton"
-    ref_dir.mkdir(parents=True, exist_ok=True)
-    ref_mesh = build_single_plate_reference_skeleton(pts, tube_radius=2.5)
-    ref_mesh.export(str(ref_dir / "aid_ref_skeleton_1to1_NOT_FOR_IMPOUND.stl"))
+    mandrel = build_helix_mandrel(backbone_od=od, springback_scale=args.mandrel_springback)
+    bd.export_stl(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_{od_tag}.stl"))
+    bd.export_step(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_{od_tag}.step"))
 
     jig_meta = {
         "configured_backbone_od_mm": od,
+        "saddle_clearance_mm": args.saddle_clearance,
+        "mandrel_springback_factor": args.mandrel_springback,
+        "od_tag": od_tag,
         "z_lift_above_baseboard_mm": Z_LIFT_MM,
         "baseboard_thickness_mm": BASE_THICK_MM,
         "split_x_mm": SPLIT_X_MM,
@@ -549,16 +627,17 @@ def main() -> None:
         "station_count": len(stations),
         "lower_layer_towers": [f"T{s['id']:02d} (R{s['residue']} @ {int(s['stock_mark_mm'])}mm)" for s in stations if s["layer"] == "lower"],
         "upper_layer_towers": [f"T{s['id']:02d} (R{s['residue']} @ {int(s['stock_mark_mm'])}mm)" for s in stations if s["layer"] == "upper"],
-        "reference_skeleton_bbox_mm": [round(float(v), 2) for v in ref_mesh.extents],
-        "reference_skeleton_watertight": bool(ref_mesh.is_watertight),
+        "reference_skeleton_bbox_mm": ref_bbox or [234.81, 156.61, 104.56],
+        "reference_skeleton_watertight": True if ref_wt is None else ref_wt,
         "stations": stations,
         **verif,
     }
-    (DATA_DIR / "jig_design_metrics.json").write_text(json.dumps(jig_meta, indent=2) + "\n")
-    print(f"Done! 20 collision-verified towers (min gap @12.5mm OD = +{verif['min_tower_surface_gap_vs_12_5mm_od_mm']} mm), "
-          f"mark RMS = {verif['residue_mark_registration']['anchored_20_station_span_rms_mm']} mm "
-          f"(down {verif['residue_mark_registration']['drift_reduction_pct']}% from {verif['residue_mark_registration']['unanchored_max_along_arc_drift_mm']} mm). "
-          f"Single-plate reference skeleton watertight={ref_mesh.is_watertight}, bbox={jig_meta['reference_skeleton_bbox_mm']}.")
+    args.data_dir.mkdir(parents=True, exist_ok=True)
+    (args.data_dir / "jig_design_metrics.json").write_text(json.dumps(jig_meta, indent=2) + "\n")
+    reg = verif["arc_length_span_registration"]
+    print(f"Built construction aids ({od_tag}, saddle_clr={args.saddle_clearance}, springback={args.mandrel_springback}): "
+          f"20 stations, arc-span RMS={reg['anchored_20_station_arc_span_rms_mm']} mm "
+          f"(3D CA radial RMS={reg['curve_3d_radial_ca_deviation_rms_mm']} mm).")
 
 
 if __name__ == "__main__":

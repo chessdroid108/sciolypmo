@@ -1,0 +1,399 @@
+{
+  "slicer_version": "BambuStudio-02.09.02.62",
+  "printer_profile": "Bambu Lab P1S 0.4 nozzle (Textured PEI Plate, assumed)",
+  "active_material_parameters": {
+    "backbone_od_mm": 10.0,
+    "od_tag": "OD10mm",
+    "saddle_clearance_mm": 0.4,
+    "clip_clearance_mm": 0.25,
+    "endcap_clearance_mm": 0.25,
+    "mandrel_springback_factor": 0.9,
+    "status": "PROVISIONAL_DEFAULT_PENDING_TUESDAY_PHYSICAL_TEST"
+  },
+  "full_fixture_clearance_mm": 4.5,
+  "direct_vertical_lift_clear": true,
+  "queue_a_print_first_summary": {
+    "plate_count": 7,
+    "sliced_count": 7,
+    "total_minutes": 418.4,
+    "total_hours": 6.97,
+    "total_filament_g": 216.35
+  },
+  "queue_b_print_after_measurement_summary": {
+    "plate_count": 7,
+    "sliced_count": 7,
+    "total_minutes": 233.8,
+    "total_hours": 3.9,
+    "total_filament_g": 81.2
+  },
+  "required_critical_path_total": {
+    "plate_count": 14,
+    "total_minutes": 652.2,
+    "total_hours": 10.87,
+    "total_filament_g": 297.55
+  },
+  "optional_summary": {
+    "plate_count": 2,
+    "sliced_count": 2,
+    "total_minutes": 324.8,
+    "total_hours": 5.41,
+    "total_filament_g": 77.77
+  },
+  "plates": [
+    {
+      "plate_id": "A01_fit_coupons_and_bend_gauge_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "8/10/12mm PLA fit coupons (+0.15/.35/.55) + compact bend-radius/springback gauge (R5-R10)",
+      "source_stls": [
+        "exports/neon/aid_fit_coupons/aid_fit_coupons_all_plate.stl",
+        "exports/neon/aid_fit_coupons/aid_bend_radius_gauge_compact.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A01_fit_coupons_and_bend_gauge_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 4121,
+      "prediction_minutes": 68.7,
+      "estimated_time_str": "1h 8m 41s",
+      "filament_used_m": 13.15,
+      "filament_used_g": 39.86,
+      "filament_used_g_from_xml": 39.86,
+      "filament_used_g_from_gcode": 39.86,
+      "filament_used_g_length_crosscheck": 39.85,
+      "layer_count": 75,
+      "support_used": false
+    },
+    {
+      "plate_id": "A02_fit_coupon_clips_PETG",
+      "queue": "Queue_A",
+      "material": "PETG",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "Compact 8/10/12mm PETG flex snap-clip & 3.25mm hex-socket test coupon",
+      "source_stls": [
+        "exports/neon/aid_fit_coupons/aid_fit_coupon_PETG_clips_8_10_12mm.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A02_fit_coupon_clips_PETG.3mf",
+      "sliced": true,
+      "prediction_seconds": 1096,
+      "prediction_minutes": 18.3,
+      "estimated_time_str": "18m 16s",
+      "filament_used_m": 3.05,
+      "filament_used_g": 9.39,
+      "filament_used_g_from_xml": 9.39,
+      "filament_used_g_from_gcode": 9.39,
+      "filament_used_g_length_crosscheck": 9.39,
+      "layer_count": 27,
+      "support_used": false
+    },
+    {
+      "plate_id": "A03_marking_comb_and_landmark_gauges_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "200mm 10-residue linear marking comb + 4 Go/No-Go landmark gauges",
+      "source_stls": [
+        "exports/neon/aid_low_filament_backup/aid_backup_marking_comb_200mm.stl",
+        "exports/neon/aid_low_filament_backup/aid_backup_landmark_gauges.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A03_marking_comb_and_landmark_gauges_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 3854,
+      "prediction_minutes": 64.2,
+      "estimated_time_str": "1h 4m 14s",
+      "filament_used_m": 12.32,
+      "filament_used_g": 37.35,
+      "filament_used_g_from_xml": 37.35,
+      "filament_used_g_from_gcode": 37.35,
+      "filament_used_g_length_crosscheck": 37.34,
+      "layer_count": 53,
+      "support_used": false
+    },
+    {
+      "plate_id": "A04_jig_base_left_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "Open-truss interlocking jig baseboard Left (X=-4..116mm)",
+      "source_stls": [
+        "exports/neon/aid_folding_jig/aid_jig_base_left.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A04_jig_base_left_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 5761,
+      "prediction_minutes": 96.0,
+      "estimated_time_str": "1h 36m 1s",
+      "filament_used_m": 18.25,
+      "filament_used_g": 55.32,
+      "filament_used_g_from_xml": 55.32,
+      "filament_used_g_from_gcode": 55.32,
+      "filament_used_g_length_crosscheck": 55.31,
+      "layer_count": 38,
+      "support_used": false
+    },
+    {
+      "plate_id": "A05_jig_base_right_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "Open-truss interlocking jig baseboard Right (X=116..238mm)",
+      "source_stls": [
+        "exports/neon/aid_folding_jig/aid_jig_base_right.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A05_jig_base_right_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 6623,
+      "prediction_minutes": 110.4,
+      "estimated_time_str": "1h 50m 23s",
+      "filament_used_m": 21.04,
+      "filament_used_g": 63.76,
+      "filament_used_g_from_xml": 63.76,
+      "filament_used_g_from_gcode": 63.76,
+      "filament_used_g_length_crosscheck": 63.76,
+      "layer_count": 38,
+      "support_used": false
+    },
+    {
+      "plate_id": "A06_model_F05_sialic_acid_chainM_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard + Tree Auto Supports",
+      "description": "F05 Approved Sialic Acid Sugar (full 4-sugar Chain M, green or white+marker PLA)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F05_sialic_acid_chainM_full.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A06_model_F05_sialic_acid_chainM_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 3361,
+      "prediction_minutes": 56.0,
+      "estimated_time_str": "56m 1s",
+      "filament_used_m": 3.09,
+      "filament_used_g": 9.37,
+      "filament_used_g_from_xml": 9.37,
+      "filament_used_g_from_gcode": 9.37,
+      "filament_used_g_length_crosscheck": 9.36,
+      "layer_count": 282,
+      "support_used": true
+    },
+    {
+      "plate_id": "A07_model_F06_cysteines_and_peg_PLA",
+      "queue": "Queue_A",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F06 Approved CYS 205 & CYS 220 pegs + universal peg blank (white PLA + yellow SG tip)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F06_cysteine_pair_205_220_plate.stl",
+        "exports/neon/model_additions/model_F04_universal_sidechain_peg_blank.stl"
+      ],
+      "project_3mf": "production/PRINT_FIRST/A07_model_F06_cysteines_and_peg_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 291,
+      "prediction_minutes": 4.8,
+      "estimated_time_str": "4m 51s",
+      "filament_used_m": 0.43,
+      "filament_used_g": 1.3,
+      "filament_used_g_from_xml": 1.3,
+      "filament_used_g_from_gcode": 1.3,
+      "filament_used_g_length_crosscheck": 1.3,
+      "layer_count": 28,
+      "support_used": false
+    },
+    {
+      "plate_id": "B01_jig_towers_20_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "20 full-fixture-verified removable open-saddle towers (OD10mm, clr=+0.4mm)",
+      "source_stls": [
+        "exports/neon/aid_folding_jig/aid_jig_towers_all_20_plate_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B01_jig_towers_20_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 9274,
+      "prediction_minutes": 154.6,
+      "estimated_time_str": "2h 34m 34s",
+      "filament_used_m": 18.28,
+      "filament_used_g": 55.39,
+      "filament_used_g_from_xml": 55.39,
+      "filament_used_g_from_gcode": 55.39,
+      "filament_used_g_length_crosscheck": 55.4,
+      "layer_count": 521,
+      "support_used": false
+    },
+    {
+      "plate_id": "B02_helix_mandrel_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "Right-handed 190-Helix winding mandrel (OD10mm, springback=0.9)",
+      "source_stls": [
+        "exports/neon/aid_folding_jig/aid_helix_mandrel_187_196_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B02_helix_mandrel_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 2191,
+      "prediction_minutes": 36.5,
+      "estimated_time_str": "36m 31s",
+      "filament_used_m": 3.55,
+      "filament_used_g": 10.75,
+      "filament_used_g_from_xml": 10.75,
+      "filament_used_g_from_gcode": 10.75,
+      "filament_used_g_length_crosscheck": 10.76,
+      "layer_count": 425,
+      "support_used": false
+    },
+    {
+      "plate_id": "B03_model_F02_endcap_N_blue_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F02 Blue N-terminus endcap (OD10mm, TRP 153)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F02_endcap_N_blue_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B03_model_F02_endcap_N_blue_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 490,
+      "prediction_minutes": 8.2,
+      "estimated_time_str": "8m 10s",
+      "filament_used_m": 0.72,
+      "filament_used_g": 2.19,
+      "filament_used_g_from_xml": 2.19,
+      "filament_used_g_from_gcode": 2.19,
+      "filament_used_g_length_crosscheck": 2.18,
+      "layer_count": 98,
+      "support_used": false
+    },
+    {
+      "plate_id": "B04_model_F03_endcap_C_red_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F03 Red C-terminus endcap (OD10mm, VAL 252)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F03_endcap_C_red_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B04_model_F03_endcap_C_red_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 489,
+      "prediction_minutes": 8.2,
+      "estimated_time_str": "8m 9s",
+      "filament_used_m": 0.72,
+      "filament_used_g": 2.19,
+      "filament_used_g_from_xml": 2.19,
+      "filament_used_g_from_gcode": 2.19,
+      "filament_used_g_length_crosscheck": 2.18,
+      "layer_count": 98,
+      "support_used": false
+    },
+    {
+      "plate_id": "B05_model_F04_clips_6pack_OD10mm_PETG",
+      "queue": "Queue_B",
+      "material": "PETG",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F04 6x flexible gray PETG snap clips (OD10mm, 2 for F05 tethers + 4 spares)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F04_ca_property_clips_6pack_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B05_model_F04_clips_6pack_OD10mm_PETG.3mf",
+      "sliced": true,
+      "prediction_seconds": 625,
+      "prediction_minutes": 10.4,
+      "estimated_time_str": "10m 25s",
+      "filament_used_m": 1.33,
+      "filament_used_g": 4.09,
+      "filament_used_g_from_xml": 4.09,
+      "filament_used_g_from_gcode": 4.09,
+      "filament_used_g_length_crosscheck": 4.09,
+      "layer_count": 27,
+      "support_used": false
+    },
+    {
+      "plate_id": "B06_model_F04_clips_6pack_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F04 6x C-alpha property collars (OD10mm, green/white+marker for CYS & future F08-F10)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F04_ca_property_clips_6pack_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B06_model_F04_clips_6pack_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 592,
+      "prediction_minutes": 9.9,
+      "estimated_time_str": "9m 52s",
+      "filament_used_m": 1.37,
+      "filament_used_g": 4.15,
+      "filament_used_g_from_xml": 4.15,
+      "filament_used_g_from_gcode": 4.15,
+      "filament_used_g_length_crosscheck": 4.15,
+      "layer_count": 27,
+      "support_used": false
+    },
+    {
+      "plate_id": "B07_model_F07_landmark_tags_OD10mm_PLA",
+      "queue": "Queue_B",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard (No Supports)",
+      "description": "F07 190-HELIX & 220-LOOP embossed clip tags (OD10mm, black PLA + white lettering)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F07_landmark_tags_pair_OD10mm.stl"
+      ],
+      "project_3mf": "production/PRINT_AFTER_MEASUREMENT/B07_model_F07_landmark_tags_OD10mm_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 359,
+      "prediction_minutes": 6.0,
+      "estimated_time_str": "5m 59s",
+      "filament_used_m": 0.81,
+      "filament_used_g": 2.44,
+      "filament_used_g_from_xml": 2.44,
+      "filament_used_g_from_gcode": 2.44,
+      "filament_used_g_length_crosscheck": 2.45,
+      "layer_count": 30,
+      "support_used": false
+    },
+    {
+      "plate_id": "OPT01_ref_skeleton_1to1_NOT_FOR_IMPOUND_PLA",
+      "queue": "Optional",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard + Tree Auto Supports",
+      "description": "Optional 1:1 visual reference skeleton (5.1h; SKIPPED by default \u2014 replaced by paper templates)",
+      "source_stls": [
+        "exports/neon/aid_reference_skeleton/aid_ref_skeleton_1to1_NOT_FOR_IMPOUND.stl"
+      ],
+      "project_3mf": "production/OPTIONAL/OPT01_ref_skeleton_1to1_NOT_FOR_IMPOUND_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 18342,
+      "prediction_minutes": 305.7,
+      "estimated_time_str": "5h 5m 42s",
+      "filament_used_m": 24.62,
+      "filament_used_g": 74.61,
+      "filament_used_g_from_xml": 74.61,
+      "filament_used_g_from_gcode": 74.61,
+      "filament_used_g_length_crosscheck": 74.61,
+      "layer_count": 523,
+      "support_used": true
+    },
+    {
+      "plate_id": "OPT02_model_F05_sialic_acid_SIA4_alt_PLA",
+      "queue": "Optional",
+      "material": "PLA",
+      "profile_process": "0.20mm Standard + Tree Auto Supports",
+      "description": "Optional compact F05 alternative (terminal SIA 4 monosaccharide only)",
+      "source_stls": [
+        "exports/neon/model_additions/model_F05_sialic_acid_SIA4_only.stl"
+      ],
+      "project_3mf": "production/OPTIONAL/OPT02_model_F05_sialic_acid_SIA4_alt_PLA.3mf",
+      "sliced": true,
+      "prediction_seconds": 1146,
+      "prediction_minutes": 19.1,
+      "estimated_time_str": "19m 6s",
+      "filament_used_m": 1.04,
+      "filament_used_g": 3.16,
+      "filament_used_g_from_xml": 3.16,
+      "filament_used_g_from_gcode": 3.16,
+      "filament_used_g_length_crosscheck": 3.15,
+      "layer_count": 110,
+      "support_used": true
+    }
+  ]
+}

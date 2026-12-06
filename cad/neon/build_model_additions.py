@@ -321,90 +321,112 @@ def build_sialic_acid_ligand(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Neon submitted-model display additions.")
     parser.add_argument("--backbone-od", type=float, default=10.0)
+    parser.add_argument("--clip-clearance", type=float, default=0.25, help="Diametral clearance for snap clips & tags (mm)")
+    parser.add_argument("--endcap-clearance", type=float, default=0.25, help="Diametral clearance for N/C endcaps (mm)")
+    parser.add_argument("--only-od-dependent", action="store_true", help="Skip Queue A F05/F06 parts (fast Tuesday rebuild)")
+    parser.add_argument("--export-dir", type=Path, default=EXPORT_DIR)
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = parser.parse_args()
     od = args.backbone_od
+    od_tag = f"OD{od:.1f}mm".replace(".0mm", "mm").replace(".", "p")
+    exp_dir = args.export_dir
 
-    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    exp_dir.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((DATA_DIR / "residues.csv").open()))
     ca_pts = np.array([[float(r["phys_x_mm"]), float(r["phys_y_mm"]), float(r["phys_z_mm"])] for r in rows])
     res_nums = [int(r["author_seq_num"]) for r in rows]
     lig_atoms = json.loads((DATA_DIR / "ligand_chain_m.json").read_text())
     cys_data = json.loads((DATA_DIR / "trimer_cysteines.json").read_text())
 
-    # 1. F02 & F03: Blue N-cap and Red C-cap
-    n_cap = build_endcap(od, "N")
-    c_cap = build_endcap(od, "C")
-    bd.export_stl(n_cap, str(EXPORT_DIR / f"model_F02_endcap_N_blue_OD{int(round(od))}mm.stl"))
-    bd.export_step(n_cap, str(EXPORT_DIR / f"model_F02_endcap_N_blue_OD{int(round(od))}mm.step"))
-    bd.export_stl(c_cap, str(EXPORT_DIR / f"model_F03_endcap_C_red_OD{int(round(od))}mm.stl"))
-    bd.export_step(c_cap, str(EXPORT_DIR / f"model_F03_endcap_C_red_OD{int(round(od))}mm.step"))
+    # Clean stale OD-tagged files so directory reflects exact current material OD
+    for pat in ("model_F02_endcap_N_blue_*.stl", "model_F02_endcap_N_blue_*.step",
+                "model_F03_endcap_C_red_*.stl", "model_F03_endcap_C_red_*.step",
+                "model_F04_ca_property_*.stl", "model_F04_ca_property_*.step",
+                "model_F07_*.stl", "model_F07_*.step"):
+        for old in exp_dir.glob(pat):
+            old.unlink()
 
-    # 2. F04: Generic C-alpha chemical-property snap collars (with hex socket, plain band, & universal peg blank)
-    clip_single = build_ca_property_clip(od, clearance=0.25, with_socket=True)
-    bd.export_stl(clip_single, str(EXPORT_DIR / f"model_F04_ca_property_clip_OD{int(round(od))}mm.stl"))
-    bd.export_step(clip_single, str(EXPORT_DIR / f"model_F04_ca_property_clip_OD{int(round(od))}mm.step"))
+    # 1. F02 & F03: Blue N-cap and Red C-cap (OD-dependent)
+    n_cap = build_endcap(od, "N", clearance=args.endcap_clearance)
+    c_cap = build_endcap(od, "C", clearance=args.endcap_clearance)
+    bd.export_stl(n_cap, str(exp_dir / f"model_F02_endcap_N_blue_{od_tag}.stl"))
+    bd.export_step(n_cap, str(exp_dir / f"model_F02_endcap_N_blue_{od_tag}.step"))
+    bd.export_stl(c_cap, str(exp_dir / f"model_F03_endcap_C_red_{od_tag}.stl"))
+    bd.export_step(c_cap, str(exp_dir / f"model_F03_endcap_C_red_{od_tag}.step"))
+
+    # 2. F04: Generic C-alpha chemical-property snap collars (OD-dependent)
+    clip_single = build_ca_property_clip(od, clearance=args.clip_clearance, with_socket=True)
+    bd.export_stl(clip_single, str(exp_dir / f"model_F04_ca_property_clip_{od_tag}.stl"))
+    bd.export_step(clip_single, str(exp_dir / f"model_F04_ca_property_clip_{od_tag}.step"))
     clips_6 = bd.Compound(
         children=[
             clip_single.moved(bd.Location(((k % 3) * 28.0, (k // 3) * 24.0, 0.0)))
             for k in range(6)
         ]
     )
-    bd.export_stl(clips_6, str(EXPORT_DIR / f"model_F04_ca_property_clips_6pack_OD{int(round(od))}mm.stl"))
+    bd.export_stl(clips_6, str(exp_dir / f"model_F04_ca_property_clips_6pack_{od_tag}.stl"))
 
-    band_plain = build_ca_property_clip(od, clearance=0.25, with_socket=False)
-    bd.export_stl(band_plain, str(EXPORT_DIR / f"model_F04_ca_property_band_plain_OD{int(round(od))}mm.stl"))
-    bd.export_step(band_plain, str(EXPORT_DIR / f"model_F04_ca_property_band_plain_OD{int(round(od))}mm.step"))
+    band_plain = build_ca_property_clip(od, clearance=args.clip_clearance, with_socket=False)
+    bd.export_stl(band_plain, str(exp_dir / f"model_F04_ca_property_band_plain_{od_tag}.stl"))
+    bd.export_step(band_plain, str(exp_dir / f"model_F04_ca_property_band_plain_{od_tag}.step"))
 
-    peg_blank = build_universal_sidechain_peg_blank(16.0)
-    bd.export_stl(peg_blank, str(EXPORT_DIR / "model_F04_universal_sidechain_peg_blank.stl"))
-    bd.export_step(peg_blank, str(EXPORT_DIR / "model_F04_universal_sidechain_peg_blank.step"))
-
-    # 3. F05: Approved Sialic Acid Sugar (Full Chain M + SIA4-only alternative)
-    tm_full, info_full = build_sialic_acid_ligand(lig_atoms, ca_pts, res_nums, sia_only=False)
-    tm_full.export(str(EXPORT_DIR / "model_F05_sialic_acid_chainM_full.stl"))
-    tm_sia, info_sia = build_sialic_acid_ligand(lig_atoms, ca_pts, res_nums, sia_only=True)
-    tm_sia.export(str(EXPORT_DIR / "model_F05_sialic_acid_SIA4_only.stl"))
-
-    # 4. F06: Approved Trimer Cysteines (CYS 205 & CYS 220 sidechain pegs)
-    cys_parts = []
-    cys_info = {}
-    for idx_c, cname in enumerate(("CYS205", "CYS220")):
-        d = cys_data[cname]
-        ca = np.array(d["CA"]["phys_mm"])
-        cb = np.array(d["CB"]["phys_mm"])
-        sg = np.array(d["SG"]["phys_mm"])
-        peg = build_cysteine_sidechain_peg(ca, cb, sg)
-        bd.export_stl(peg, str(EXPORT_DIR / f"model_F06_{cname.lower()}_sidechain_peg.stl"))
-        bd.export_step(peg, str(EXPORT_DIR / f"model_F06_{cname.lower()}_sidechain_peg.step"))
-        cys_parts.append(peg.moved(bd.Location((0.0, idx_c * 24.0, 0.0))))
-        cys_info[cname] = {
-            "ca_cb_mm": round(float(np.linalg.norm(cb - ca)), 2),
-            "cb_sg_mm": round(float(np.linalg.norm(sg - cb)), 2),
-        }
-    bd.export_stl(bd.Compound(children=cys_parts), str(EXPORT_DIR / "model_F06_cysteine_pair_205_220_plate.stl"))
-
-    # 5. F07: Approved 190-Helix & 220-Loop Landmark Clip Tags
-    tag_190 = build_landmark_tag(od, "190-HELIX")
-    tag_220 = build_landmark_tag(od, "220-LOOP")
-    bd.export_stl(tag_190, str(EXPORT_DIR / f"model_F07_tag_190_helix_OD{int(round(od))}mm.stl"))
-    bd.export_step(tag_190, str(EXPORT_DIR / f"model_F07_tag_190_helix_OD{int(round(od))}mm.step"))
-    bd.export_stl(tag_220, str(EXPORT_DIR / f"model_F07_tag_220_loop_OD{int(round(od))}mm.stl"))
-    bd.export_step(tag_220, str(EXPORT_DIR / f"model_F07_tag_220_loop_OD{int(round(od))}mm.step"))
+    # 5. F07: Approved 190-Helix & 220-Loop Landmark Clip Tags (OD-dependent)
+    tag_190 = build_landmark_tag(od, "190-HELIX", clearance=args.clip_clearance)
+    tag_220 = build_landmark_tag(od, "220-LOOP", clearance=args.clip_clearance)
+    bd.export_stl(tag_190, str(exp_dir / f"model_F07_tag_190_helix_{od_tag}.stl"))
+    bd.export_step(tag_190, str(exp_dir / f"model_F07_tag_190_helix_{od_tag}.step"))
+    bd.export_stl(tag_220, str(exp_dir / f"model_F07_tag_220_loop_{od_tag}.stl"))
+    bd.export_step(tag_220, str(exp_dir / f"model_F07_tag_220_loop_{od_tag}.step"))
     tags_plate = bd.Compound(children=[tag_190, tag_220.moved(bd.Location((0.0, 26.0, 0.0)))])
-    bd.export_stl(tags_plate, str(EXPORT_DIR / f"model_F07_landmark_tags_pair_OD{int(round(od))}mm.stl"))
+    bd.export_stl(tags_plate, str(exp_dir / f"model_F07_landmark_tags_pair_{od_tag}.stl"))
+
+    info_full, info_sia, cys_info = None, None, None
+    if not args.only_od_dependent:
+        peg_blank = build_universal_sidechain_peg_blank(16.0)
+        bd.export_stl(peg_blank, str(exp_dir / "model_F04_universal_sidechain_peg_blank.stl"))
+        bd.export_step(peg_blank, str(exp_dir / "model_F04_universal_sidechain_peg_blank.step"))
+
+        # 3. F05: Approved Sialic Acid Sugar (OD-independent!)
+        tm_full, info_full = build_sialic_acid_ligand(lig_atoms, ca_pts, res_nums, sia_only=False)
+        tm_full.export(str(exp_dir / "model_F05_sialic_acid_chainM_full.stl"))
+        tm_sia, info_sia = build_sialic_acid_ligand(lig_atoms, ca_pts, res_nums, sia_only=True)
+        tm_sia.export(str(exp_dir / "model_F05_sialic_acid_SIA4_only.stl"))
+
+        # 4. F06: Approved Trimer Cysteines (OD-independent!)
+        cys_parts = []
+        cys_info = {}
+        for idx_c, cname in enumerate(("CYS205", "CYS220")):
+            d = cys_data[cname]
+            ca = np.array(d["CA"]["phys_mm"])
+            cb = np.array(d["CB"]["phys_mm"])
+            sg = np.array(d["SG"]["phys_mm"])
+            peg = build_cysteine_sidechain_peg(ca, cb, sg)
+            bd.export_stl(peg, str(exp_dir / f"model_F06_{cname.lower()}_sidechain_peg.stl"))
+            bd.export_step(peg, str(exp_dir / f"model_F06_{cname.lower()}_sidechain_peg.step"))
+            cys_parts.append(peg.moved(bd.Location((0.0, idx_c * 24.0, 0.0))))
+            cys_info[cname] = {
+                "ca_cb_mm": round(float(np.linalg.norm(cb - ca)), 2),
+                "cb_sg_mm": round(float(np.linalg.norm(sg - cb)), 2),
+            }
+        bd.export_stl(bd.Compound(children=cys_parts), str(exp_dir / "model_F06_cysteine_pair_205_220_plate.stl"))
+    else:
+        prev = json.loads((DATA_DIR / "model_additions_metrics.json").read_text())
+        info_full, info_sia, cys_info = prev["F05_chainM_full"], prev["F05_SIA4_only"], prev["F06_cysteines"]
 
     meta = {
         "configured_backbone_od_mm": od,
+        "clip_clearance_mm": args.clip_clearance,
+        "endcap_clearance_mm": args.endcap_clearance,
+        "od_tag": od_tag,
         "approved_features_exported": ["F02", "F03", "F04", "F05", "F06", "F07"],
         "pending_student_review_not_exported": ["F08", "F09", "F10"],
         "F05_chainM_full": info_full,
         "F05_SIA4_only": info_sia,
         "F06_cysteines": cys_info,
     }
-    (DATA_DIR / "model_additions_metrics.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print("Generated all submitted-model additions (F02-F07).")
-    print("F05 Full Chain M:", info_full)
-    print("F06 Cysteines:", cys_info)
+    args.data_dir.mkdir(parents=True, exist_ok=True)
+    (args.data_dir / "model_additions_metrics.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(f"Generated submitted-model additions ({od_tag}, clip_clr={args.clip_clearance}, endcap_clr={args.endcap_clearance}).")
 
 
 if __name__ == "__main__":

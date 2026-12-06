@@ -117,7 +117,7 @@ def make_jig_assembly_render():
     z_lift = float(jig_meta["z_lift_above_baseboard_mm"])
     pts_l = pts + np.array([0.0, 0.0, z_lift])
     stations = jig_meta["stations"]
-    reg = jig_meta["residue_mark_registration"]
+    reg = jig_meta["arc_length_span_registration"]
 
     fig = plt.figure(figsize=(15, 7), dpi=200)
     ax1 = fig.add_subplot(1, 2, 1, projection="3d")
@@ -160,8 +160,8 @@ def make_jig_assembly_render():
     ax2.set_xlabel("X (mm)")
     ax2.set_ylabel("Y (mm)")
     ax2.set_title(
-        f"Socket Map, Clearance & Residue-Mark Registration\nMin air gap @ 12.5 mm OD = +{jig_meta['min_tower_surface_gap_vs_12_5mm_od_mm']:.2f} mm | "
-        f"Mark RMS = {reg['anchored_20_station_span_rms_mm']:.2f} mm (down {reg['drift_reduction_pct']}%)",
+        f"Socket Map, Clearance & Arc-Span Registration\nMin shaft gap @ 12.5 mm OD = +{jig_meta['min_tower_shaft_gap_vs_12_5mm_od_mm']:.2f} mm | "
+        f"Arc-Span RMS = {reg['anchored_20_station_arc_span_rms_mm']:.2f} mm (down {reg['arc_drift_reduction_pct']}%)",
         fontsize=9.5,
         fontweight="bold",
     )
@@ -181,7 +181,7 @@ def make_parts_gallery():
         (EXPORT_DIR / "aid_folding_jig/aid_jig_base_right.stl", "Aid: Open-Truss Base-R", "#94a3b8"),
         (EXPORT_DIR / "aid_folding_jig/towers/aid_jig_tower_T13_R220_OD10mm.stl", "Aid: Open-Saddle Tower T13", "#ea580c"),
         (EXPORT_DIR / "aid_folding_jig/aid_helix_mandrel_187_196_OD10mm.stl", "Aid: 190-Helix Mandrel (RH)", "#dc2626"),
-        (EXPORT_DIR / "aid_reference_skeleton/aid_ref_skeleton_1to1_NOT_FOR_IMPOUND.stl", "Aid: 1:1 Ref Skeleton (1-Plate)", "#6366f1"),
+        (EXPORT_DIR / "aid_fit_coupons/aid_bend_radius_gauge_compact.stl", "Aid: Bend-Radius Gauge (R5–R10)", "#0ea5e9"),
         (EXPORT_DIR / "model_additions/model_F02_endcap_N_blue_OD10mm.stl", "Model F02: Blue N-Cap", "#2563eb"),
         (EXPORT_DIR / "model_additions/model_F04_ca_property_clip_OD10mm.stl", "Model F04: CA Clip (PETG/PLA)", "#eab308"),
         (EXPORT_DIR / "model_additions/model_F05_sialic_acid_chainM_full.stl", "Model F05: Sialic Acid (Chain M)", "#16a34a"),
