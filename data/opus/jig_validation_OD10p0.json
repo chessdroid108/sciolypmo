@@ -1,0 +1,91 @@
+{
+  "od_mm": 10.0,
+  "design_bend_radius_mm": 12.5,
+  "stations_total": 100,
+  "stations_base": 51,
+  "stations_bridge": 30,
+  "stations_unsupported": [
+    153,
+    159,
+    161,
+    171,
+    192,
+    195,
+    198,
+    202,
+    206,
+    208,
+    213,
+    217,
+    225,
+    226,
+    227,
+    237,
+    249,
+    251,
+    252
+  ],
+  "max_consecutive_unsupported": 3,
+  "max_unsupported_rod_span_mm": 80.0,
+  "min_foreign_gap_measured_od_plus_tol_mm": 2.47,
+  "min_foreign_gap_at_12p5mm_od_mm": 1.42,
+  "stations_interfering_at_12p5mm_od": [],
+  "min_own_trough_clearance_mm": -0.033,
+  "post_tilt_deg_max": 10.0,
+  "posts_tilted": 2,
+  "extraction_rays": 31696,
+  "model_lift_off_base_ray_hits": 0,
+  "bridge_lift_off_model_ray_hits": 0,
+  "base_bridge_static_overlap_mm3": 0.0,
+  "bridge_lowering_ray_hits": 0,
+  "build_rejections": {
+    "rejected_gap": 3124,
+    "rejected_extraction": 368,
+    "rejected_bed": 655,
+    "rejected_base_conflict": 13
+  },
+  "notch_to_CA_error_supported_rms_mm": 1.047,
+  "notch_to_CA_error_supported_max_mm": 2.44,
+  "jig_base_extents_mm": [
+    230.0,
+    230.0,
+    177.2
+  ],
+  "jig_base_fits_p1s": true,
+  "jig_base_mesh": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -160,
+    "bodies": 1,
+    "triangles": 59366,
+    "volume_cm3": 279.287,
+    "extents_mm": [
+      230.0,
+      230.0,
+      177.18
+    ],
+    "pla_mass_g_solid": 346.32
+  },
+  "jig_bridge_extents_mm": [
+    230.0,
+    230.0,
+    145.6
+  ],
+  "jig_bridge_fits_p1s": true,
+  "jig_bridge_mesh": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -88,
+    "bodies": 1,
+    "triangles": 34524,
+    "volume_cm3": 119.567,
+    "extents_mm": [
+      230.0,
+      230.0,
+      145.6
+    ],
+    "pla_mass_g_solid": 148.26
+  }
+}
