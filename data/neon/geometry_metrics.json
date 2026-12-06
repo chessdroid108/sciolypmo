@@ -1,0 +1,481 @@
+{
+  "edited_pdb_comparison": {
+    "performed": true,
+    "max_ca_diff_A": 0.0,
+    "max_all_atom_diff_A": 0.0
+  },
+  "ca_bounding_box_mm": {
+    "min": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "max": [
+      229.606,
+      151.408,
+      99.363
+    ],
+    "extents_xyz": [
+      229.606,
+      151.408,
+      99.363
+    ],
+    "extents_with_12_5mm_backbone_od_xyz": [
+      242.11,
+      163.91,
+      111.86
+    ],
+    "extents_with_chain_M_ligand_xyz": [
+      248.23,
+      151.41,
+      113.48
+    ],
+    "rule_500mm_cube_margin_mm": [
+      257.89,
+      336.09,
+      388.14
+    ]
+  },
+  "segment_length_stats": {
+    "count": 99,
+    "min_A": 3.7712,
+    "max_A": 3.8313,
+    "mean_A": 3.7976,
+    "std_A": 0.0121,
+    "min_mm": 19.848,
+    "max_mm": 20.165,
+    "mean_mm": 19.987,
+    "std_mm": 0.064,
+    "total_ca_chord_length_mm": 1978.747,
+    "nominal_center_to_center_length_mm": 1980.0,
+    "total_chord_minus_nominal_mm": -1.253,
+    "max_abs_cumulative_drift_mm": 1.253,
+    "min_cumulative_drift_mm": -1.253,
+    "max_cumulative_drift_mm": 0.035,
+    "nominal_stock_length_mm": 2000.0,
+    "end_allowances_mm": [
+      10.0,
+      10.0
+    ]
+  },
+  "helix_187_196_chirality_check": {
+    "ca_dihedrals_pdb_deg": [
+      57.28,
+      46.86,
+      55.69,
+      39.5,
+      54.49,
+      32.71,
+      10.4
+    ],
+    "ca_dihedrals_phys_mm_deg": [
+      57.28,
+      46.86,
+      55.69,
+      39.5,
+      54.49,
+      32.71,
+      10.4
+    ],
+    "handedness": "right-handed (all CA-CA-CA-CA dihedrals positive, ~+45 to +55 deg)"
+  },
+  "secondary_structure_segments": [
+    {
+      "ss_code": "E",
+      "start_res": 153,
+      "end_res": 153,
+      "length_residues": 1
+    },
+    {
+      "ss_code": "C",
+      "start_res": 154,
+      "end_res": 163,
+      "length_residues": 10
+    },
+    {
+      "ss_code": "E",
+      "start_res": 164,
+      "end_res": 169,
+      "length_residues": 6
+    },
+    {
+      "ss_code": "C",
+      "start_res": 170,
+      "end_res": 174,
+      "length_residues": 5
+    },
+    {
+      "ss_code": "E",
+      "start_res": 175,
+      "end_res": 184,
+      "length_residues": 10
+    },
+    {
+      "ss_code": "C",
+      "start_res": 185,
+      "end_res": 186,
+      "length_residues": 2
+    },
+    {
+      "ss_code": "H",
+      "start_res": 187,
+      "end_res": 196,
+      "length_residues": 10
+    },
+    {
+      "ss_code": "C",
+      "start_res": 197,
+      "end_res": 201,
+      "length_residues": 5
+    },
+    {
+      "ss_code": "E",
+      "start_res": 202,
+      "end_res": 205,
+      "length_residues": 4
+    },
+    {
+      "ss_code": "C",
+      "start_res": 206,
+      "end_res": 209,
+      "length_residues": 4
+    },
+    {
+      "ss_code": "E",
+      "start_res": 210,
+      "end_res": 213,
+      "length_residues": 4
+    },
+    {
+      "ss_code": "C",
+      "start_res": 214,
+      "end_res": 228,
+      "length_residues": 15
+    },
+    {
+      "ss_code": "E",
+      "start_res": 229,
+      "end_res": 237,
+      "length_residues": 9
+    },
+    {
+      "ss_code": "C",
+      "start_res": 238,
+      "end_res": 241,
+      "length_residues": 4
+    },
+    {
+      "ss_code": "E",
+      "start_res": 242,
+      "end_res": 247,
+      "length_residues": 6
+    },
+    {
+      "ss_code": "C",
+      "start_res": 248,
+      "end_res": 250,
+      "length_residues": 3
+    },
+    {
+      "ss_code": "E",
+      "start_res": 251,
+      "end_res": 252,
+      "length_residues": 2
+    }
+  ],
+  "secondary_structure_counts": {
+    "H_alpha_helix": 10,
+    "E_beta_strand": 42,
+    "C_loop_or_coil": 48
+  },
+  "tightest_local_turns": [
+    {
+      "residue": "ARG224",
+      "author_seq_num": 224,
+      "turn_angle_deg": 97.26,
+      "circumradius_mm": 13.31
+    },
+    {
+      "residue": "SER188",
+      "author_seq_num": 188,
+      "turn_angle_deg": 94.45,
+      "circumradius_mm": 13.63
+    },
+    {
+      "residue": "ASP190",
+      "author_seq_num": 190,
+      "turn_angle_deg": 92.01,
+      "circumradius_mm": 13.91
+    },
+    {
+      "residue": "GLY173",
+      "author_seq_num": 173,
+      "turn_angle_deg": 90.7,
+      "circumradius_mm": 13.96
+    },
+    {
+      "residue": "ASP171",
+      "author_seq_num": 171,
+      "turn_angle_deg": 91.19,
+      "circumradius_mm": 13.99
+    },
+    {
+      "residue": "SER193",
+      "author_seq_num": 193,
+      "turn_angle_deg": 91.25,
+      "circumradius_mm": 14.0
+    },
+    {
+      "residue": "SER207",
+      "author_seq_num": 207,
+      "turn_angle_deg": 90.87,
+      "circumradius_mm": 14.02
+    },
+    {
+      "residue": "GLU227",
+      "author_seq_num": 227,
+      "turn_angle_deg": 89.01,
+      "circumradius_mm": 14.24
+    },
+    {
+      "residue": "GLN191",
+      "author_seq_num": 191,
+      "turn_angle_deg": 89.29,
+      "circumradius_mm": 14.26
+    },
+    {
+      "residue": "THR248",
+      "author_seq_num": 248,
+      "turn_angle_deg": 88.27,
+      "circumradius_mm": 14.33
+    },
+    {
+      "residue": "ALA189",
+      "author_seq_num": 189,
+      "turn_angle_deg": 88.59,
+      "circumradius_mm": 14.33
+    },
+    {
+      "residue": "GLN196",
+      "author_seq_num": 196,
+      "turn_angle_deg": 88.23,
+      "circumradius_mm": 14.41
+    }
+  ],
+  "closest_non_adjacent_ca_pairs_mm": [
+    {
+      "res_i": "GLN192",
+      "res_j": "GLN196",
+      "seq_sep": 4,
+      "centerline_dist_mm": 21.17,
+      "clearance_at_10mm_od_mm": 11.17,
+      "clearance_at_12_5mm_od_mm": 8.67
+    },
+    {
+      "res_i": "CYS205",
+      "res_j": "SER210",
+      "seq_sep": 5,
+      "centerline_dist_mm": 21.72,
+      "clearance_at_10mm_od_mm": 11.72,
+      "clearance_at_12_5mm_od_mm": 9.22
+    },
+    {
+      "res_i": "SER167",
+      "res_j": "THR244",
+      "seq_sep": 77,
+      "centerline_dist_mm": 22.1,
+      "clearance_at_10mm_od_mm": 12.1,
+      "clearance_at_12_5mm_od_mm": 9.6
+    },
+    {
+      "res_i": "SER206",
+      "res_j": "ILE243",
+      "seq_sep": 37,
+      "centerline_dist_mm": 22.43,
+      "clearance_at_10mm_od_mm": 12.43,
+      "clearance_at_12_5mm_od_mm": 9.93
+    },
+    {
+      "res_i": "VAL202",
+      "res_j": "ALA247",
+      "seq_sep": 45,
+      "centerline_dist_mm": 22.57,
+      "clearance_at_10mm_od_mm": 12.57,
+      "clearance_at_12_5mm_od_mm": 10.07
+    },
+    {
+      "res_i": "SER165",
+      "res_j": "GLU246",
+      "seq_sep": 81,
+      "centerline_dist_mm": 22.63,
+      "clearance_at_10mm_od_mm": 12.63,
+      "clearance_at_12_5mm_od_mm": 10.13
+    },
+    {
+      "res_i": "LEU179",
+      "res_j": "TRP234",
+      "seq_sep": 55,
+      "centerline_dist_mm": 22.63,
+      "clearance_at_10mm_od_mm": 12.63,
+      "clearance_at_12_5mm_od_mm": 10.13
+    },
+    {
+      "res_i": "HIS183",
+      "res_j": "MET230",
+      "seq_sep": 47,
+      "centerline_dist_mm": 23.24,
+      "clearance_at_10mm_od_mm": 13.24,
+      "clearance_at_12_5mm_od_mm": 10.74
+    },
+    {
+      "res_i": "ILE169",
+      "res_j": "LYS242",
+      "seq_sep": 73,
+      "centerline_dist_mm": 23.26,
+      "clearance_at_10mm_od_mm": 13.26,
+      "clearance_at_12_5mm_od_mm": 10.76
+    },
+    {
+      "res_i": "GLY181",
+      "res_j": "VAL252",
+      "seq_sep": 71,
+      "centerline_dist_mm": 23.28,
+      "clearance_at_10mm_od_mm": 13.28,
+      "clearance_at_12_5mm_od_mm": 10.78
+    },
+    {
+      "res_i": "TRP153",
+      "res_j": "VAL252",
+      "seq_sep": 99,
+      "centerline_dist_mm": 23.35,
+      "clearance_at_10mm_od_mm": 13.35,
+      "clearance_at_12_5mm_od_mm": 10.85
+    },
+    {
+      "res_i": "SER186",
+      "res_j": "GLY228",
+      "seq_sep": 42,
+      "centerline_dist_mm": 23.4,
+      "clearance_at_10mm_od_mm": 13.4,
+      "clearance_at_12_5mm_od_mm": 10.9
+    },
+    {
+      "res_i": "SER186",
+      "res_j": "ALA218",
+      "seq_sep": 32,
+      "centerline_dist_mm": 23.47,
+      "clearance_at_10mm_od_mm": 13.47,
+      "clearance_at_12_5mm_od_mm": 10.97
+    },
+    {
+      "res_i": "PHE203",
+      "res_j": "LYS212",
+      "seq_sep": 9,
+      "centerline_dist_mm": 23.64,
+      "clearance_at_10mm_od_mm": 13.64,
+      "clearance_at_12_5mm_od_mm": 11.14
+    },
+    {
+      "res_i": "GLU175",
+      "res_j": "GLU238",
+      "seq_sep": 63,
+      "centerline_dist_mm": 23.82,
+      "clearance_at_10mm_od_mm": 13.82,
+      "clearance_at_12_5mm_od_mm": 11.32
+    }
+  ],
+  "geometric_landmarks": [
+    {
+      "from": "TRP153",
+      "to": "VAL252",
+      "distance_A": 4.436,
+      "distance_mm": 23.35
+    },
+    {
+      "from": "THR187",
+      "to": "GLN196",
+      "distance_A": 12.528,
+      "distance_mm": 65.94
+    },
+    {
+      "from": "TRP153",
+      "to": "ASP190",
+      "distance_A": 14.198,
+      "distance_mm": 74.73
+    },
+    {
+      "from": "TRP153",
+      "to": "CYS220",
+      "distance_A": 20.178,
+      "distance_mm": 106.2
+    },
+    {
+      "from": "ASP190",
+      "to": "CYS220",
+      "distance_A": 13.743,
+      "distance_mm": 72.33
+    },
+    {
+      "from": "CYS205",
+      "to": "CYS220",
+      "distance_A": 28.995,
+      "distance_mm": 152.6
+    },
+    {
+      "from": "LEU164",
+      "to": "ILE169",
+      "distance_A": 17.056,
+      "distance_mm": 89.77
+    },
+    {
+      "from": "GLU175",
+      "to": "HIS184",
+      "distance_A": 29.374,
+      "distance_mm": 154.6
+    },
+    {
+      "from": "ARG229",
+      "to": "VAL237",
+      "distance_A": 25.922,
+      "distance_mm": 136.43
+    },
+    {
+      "from": "LYS242",
+      "to": "ALA247",
+      "distance_A": 16.846,
+      "distance_mm": 88.66
+    },
+    {
+      "from": "ILE169",
+      "to": "CYS220",
+      "distance_A": 37.223,
+      "distance_mm": 195.91
+    },
+    {
+      "from": "GLU175",
+      "to": "CYS220",
+      "distance_A": 36.408,
+      "distance_mm": 191.62
+    }
+  ],
+  "ligand_chain_M_summary": {
+    "residues": [
+      "GAL1",
+      "NAG2",
+      "GAL3",
+      "SIA4"
+    ],
+    "total_heavy_atoms": 57,
+    "all_atoms_bbox_extents_mm": [
+      63.19,
+      77.7,
+      42.93
+    ],
+    "sia4_only_bbox_extents_mm": [
+      24.25,
+      34.33,
+      42.93
+    ],
+    "min_dist_to_ca_mm": 23.13
+  }
+}

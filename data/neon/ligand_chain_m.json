@@ -1,0 +1,971 @@
+[
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C1",
+    "element": "C",
+    "pdb_A": [
+      26.762,
+      0.8,
+      -24.168
+    ],
+    "phys_mm": [
+      230.4613,
+      41.5957,
+      90.942
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C2",
+    "element": "C",
+    "pdb_A": [
+      25.356,
+      0.637,
+      -23.596
+    ],
+    "phys_mm": [
+      230.9417,
+      48.5908,
+      94.8659
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C3",
+    "element": "C",
+    "pdb_A": [
+      24.782,
+      -0.738,
+      -23.922
+    ],
+    "phys_mm": [
+      233.553,
+      54.4582,
+      90.0495
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C4",
+    "element": "C",
+    "pdb_A": [
+      24.959,
+      -1.048,
+      -25.407
+    ],
+    "phys_mm": [
+      240.125,
+      52.088,
+      86.0737
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C5",
+    "element": "C",
+    "pdb_A": [
+      26.4,
+      -0.803,
+      -25.838
+    ],
+    "phys_mm": [
+      238.9114,
+      44.955,
+      82.6129
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "C6",
+    "element": "C",
+    "pdb_A": [
+      26.581,
+      -1.075,
+      -27.329
+    ],
+    "phys_mm": [
+      245.5095,
+      42.4423,
+      78.7801
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O1",
+    "element": "O",
+    "pdb_A": [
+      27.211,
+      2.12,
+      -23.945
+    ],
+    "phys_mm": [
+      228.614,
+      36.2019,
+      95.7088
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O2",
+    "element": "O",
+    "pdb_A": [
+      25.398,
+      0.815,
+      -22.199
+    ],
+    "phys_mm": [
+      224.2614,
+      50.3548,
+      97.5586
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O3",
+    "element": "O",
+    "pdb_A": [
+      23.411,
+      -0.783,
+      -23.577
+    ],
+    "phys_mm": [
+      235.0495,
+      60.5542,
+      94.052
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O4",
+    "element": "O",
+    "pdb_A": [
+      24.109,
+      -0.227,
+      -26.177
+    ],
+    "phys_mm": [
+      245.8646,
+      51.53,
+      90.7486
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O5",
+    "element": "O",
+    "pdb_A": [
+      26.746,
+      0.537,
+      -25.555
+    ],
+    "phys_mm": [
+      237.0194,
+      40.008,
+      87.8303
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 1,
+    "res_name": "GAL",
+    "atom_name": "O6",
+    "element": "O",
+    "pdb_A": [
+      27.862,
+      -0.651,
+      -27.742
+    ],
+    "phys_mm": [
+      244.609,
+      35.4179,
+      76.5424
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C1",
+    "element": "C",
+    "pdb_A": [
+      23.086,
+      -2.056,
+      -22.978
+    ],
+    "phys_mm": [
+      232.7284,
+      66.7753,
+      90.3553
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C2",
+    "element": "C",
+    "pdb_A": [
+      22.249,
+      -1.856,
+      -21.708
+    ],
+    "phys_mm": [
+      228.6657,
+      71.676,
+      95.3223
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C3",
+    "element": "C",
+    "pdb_A": [
+      21.662,
+      -3.161,
+      -21.172
+    ],
+    "phys_mm": [
+      227.237,
+      78.9054,
+      92.1017
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C4",
+    "element": "C",
+    "pdb_A": [
+      21.004,
+      -3.97,
+      -22.284
+    ],
+    "phys_mm": [
+      233.8645,
+      81.9784,
+      88.7837
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C5",
+    "element": "C",
+    "pdb_A": [
+      21.948,
+      -4.115,
+      -23.47
+    ],
+    "phys_mm": [
+      237.2943,
+      76.6409,
+      83.887
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C6",
+    "element": "C",
+    "pdb_A": [
+      21.209,
+      -4.783,
+      -24.621
+    ],
+    "phys_mm": [
+      244.3172,
+      79.5296,
+      81.3333
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C7",
+    "element": "C",
+    "pdb_A": [
+      22.495,
+      -0.168,
+      -19.958
+    ],
+    "phys_mm": [
+      220.1175,
+      68.6507,
+      104.4446
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "C8",
+    "element": "C",
+    "pdb_A": [
+      23.428,
+      0.526,
+      -19.008
+    ],
+    "phys_mm": [
+      213.6071,
+      64.57,
+      106.2932
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "N2",
+    "element": "N",
+    "pdb_A": [
+      23.006,
+      -1.185,
+      -20.661
+    ],
+    "phys_mm": [
+      222.0947,
+      68.5238,
+      97.6882
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "O3",
+    "element": "O",
+    "pdb_A": [
+      20.713,
+      -2.858,
+      -20.171
+    ],
+    "phys_mm": [
+      224.7232,
+      83.4519,
+      97.4174
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "O4",
+    "element": "O",
+    "pdb_A": [
+      20.659,
+      -5.266,
+      -21.837
+    ],
+    "phys_mm": [
+      232.305,
+      88.0789,
+      84.82
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "O5",
+    "element": "O",
+    "pdb_A": [
+      22.419,
+      -2.866,
+      -23.924
+    ],
+    "phys_mm": [
+      238.5902,
+      70.1803,
+      87.3001
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "O6",
+    "element": "O",
+    "pdb_A": [
+      19.997,
+      -4.093,
+      -24.835
+    ],
+    "phys_mm": [
+      248.2289,
+      81.7682,
+      87.2355
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 2,
+    "res_name": "NAG",
+    "atom_name": "O7",
+    "element": "O",
+    "pdb_A": [
+      21.324,
+      0.209,
+      -20.054
+    ],
+    "phys_mm": [
+      223.3203,
+      71.8955,
+      109.0695
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C1",
+    "element": "C",
+    "pdb_A": [
+      19.391,
+      -5.3,
+      -21.152
+    ],
+    "phys_mm": [
+      231.9574,
+      94.3412,
+      89.0898
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C2",
+    "element": "C",
+    "pdb_A": [
+      18.727,
+      -6.646,
+      -21.417
+    ],
+    "phys_mm": [
+      234.4911,
+      100.5789,
+      84.729
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C3",
+    "element": "C",
+    "pdb_A": [
+      17.347,
+      -6.699,
+      -20.768
+    ],
+    "phys_mm": [
+      234.567,
+      107.2724,
+      89.1663
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C4",
+    "element": "C",
+    "pdb_A": [
+      17.442,
+      -6.33,
+      -19.292
+    ],
+    "phys_mm": [
+      227.4256,
+      108.3853,
+      92.6493
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C5",
+    "element": "C",
+    "pdb_A": [
+      18.252,
+      -5.053,
+      -19.106
+    ],
+    "phys_mm": [
+      224.9195,
+      101.6494,
+      96.2062
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "C6",
+    "element": "C",
+    "pdb_A": [
+      18.498,
+      -4.775,
+      -17.63
+    ],
+    "phys_mm": [
+      217.416,
+      102.4516,
+      98.8933
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "O2",
+    "element": "O",
+    "pdb_A": [
+      18.63,
+      -6.875,
+      -22.806
+    ],
+    "phys_mm": [
+      241.2502,
+      99.1996,
+      81.9779
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "O3",
+    "element": "O",
+    "pdb_A": [
+      16.811,
+      -7.997,
+      -20.889
+    ],
+    "phys_mm": [
+      236.1343,
+      113.1189,
+      84.8771
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "O4",
+    "element": "O",
+    "pdb_A": [
+      18.043,
+      -7.381,
+      -18.569
+    ],
+    "phys_mm": [
+      222.4373,
+      110.5348,
+      87.5916
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "O5",
+    "element": "O",
+    "pdb_A": [
+      19.507,
+      -5.151,
+      -19.754
+    ],
+    "phys_mm": [
+      225.0979,
+      95.907,
+      91.4606
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 3,
+    "res_name": "GAL",
+    "atom_name": "O6",
+    "element": "O",
+    "pdb_A": [
+      18.901,
+      -3.432,
+      -17.535
+    ],
+    "phys_mm": [
+      216.2844,
+      96.9403,
+      103.695
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C1",
+    "element": "C",
+    "pdb_A": [
+      19.385,
+      -3.742,
+      -15.217
+    ],
+    "phys_mm": [
+      204.1431,
+      100.1025,
+      104.4571
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C2",
+    "element": "C",
+    "pdb_A": [
+      19.927,
+      -3.262,
+      -16.548
+    ],
+    "phys_mm": [
+      209.2919,
+      94.1649,
+      103.105
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C3",
+    "element": "C",
+    "pdb_A": [
+      20.194,
+      -1.763,
+      -16.502
+    ],
+    "phys_mm": [
+      208.7317,
+      88.6203,
+      108.8687
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C4",
+    "element": "C",
+    "pdb_A": [
+      21.381,
+      -1.408,
+      -15.63
+    ],
+    "phys_mm": [
+      201.9484,
+      84.4476,
+      108.4687
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C5",
+    "element": "C",
+    "pdb_A": [
+      22.593,
+      -2.234,
+      -16.021
+    ],
+    "phys_mm": [
+      200.8776,
+      81.5542,
+      101.0994
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C6",
+    "element": "C",
+    "pdb_A": [
+      22.251,
+      -3.718,
+      -16.051
+    ],
+    "phys_mm": [
+      201.5365,
+      87.3738,
+      95.6251
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C7",
+    "element": "C",
+    "pdb_A": [
+      23.434,
+      -4.555,
+      -16.529
+    ],
+    "phys_mm": [
+      200.9421,
+      84.4733,
+      88.1595
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C8",
+    "element": "C",
+    "pdb_A": [
+      23.092,
+      -6.041,
+      -16.493
+    ],
+    "phys_mm": [
+      201.288,
+      90.4158,
+      82.7732
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C9",
+    "element": "C",
+    "pdb_A": [
+      24.337,
+      -6.894,
+      -16.708
+    ],
+    "phys_mm": [
+      199.3033,
+      87.7878,
+      75.457
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C10",
+    "element": "C",
+    "pdb_A": [
+      24.88,
+      -1.688,
+      -15.369
+    ],
+    "phys_mm": [
+      192.6524,
+      72.1173,
+      98.234
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "C11",
+    "element": "C",
+    "pdb_A": [
+      25.807,
+      -1.492,
+      -14.203
+    ],
+    "phys_mm": [
+      185.0435,
+      69.9653,
+      98.2836
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "N5",
+    "element": "N",
+    "pdb_A": [
+      23.632,
+      -2.004,
+      -15.042
+    ],
+    "phys_mm": [
+      193.904,
+      78.5305,
+      100.7194
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O1A",
+    "element": "O",
+    "pdb_A": [
+      18.522,
+      -3.052,
+      -14.636
+    ],
+    "phys_mm": [
+      203.4909,
+      102.3867,
+      110.583
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O1B",
+    "element": "O",
+    "pdb_A": [
+      19.807,
+      -4.817,
+      -14.738
+    ],
+    "phys_mm": [
+      200.7159,
+      102.5919,
+      99.4214
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O4",
+    "element": "O",
+    "pdb_A": [
+      21.659,
+      -0.011,
+      -15.783
+    ],
+    "phys_mm": [
+      202.2871,
+      78.8199,
+      113.4752
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O6",
+    "element": "O",
+    "pdb_A": [
+      21.113,
+      -4.0,
+      -16.867
+    ],
+    "phys_mm": [
+      207.9554,
+      91.2313,
+      96.2875
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O7",
+    "element": "O",
+    "pdb_A": [
+      23.771,
+      -4.189,
+      -17.873
+    ],
+    "phys_mm": [
+      206.6013,
+      79.661,
+      86.8523
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O8",
+    "element": "O",
+    "pdb_A": [
+      22.47,
+      -6.369,
+      -15.243
+    ],
+    "phys_mm": [
+      196.7332,
+      96.0573,
+      84.8726
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O9",
+    "element": "O",
+    "pdb_A": [
+      23.969,
+      -8.278,
+      -16.691
+    ],
+    "phys_mm": [
+      199.817,
+      93.4862,
+      70.5495
+    ]
+  },
+  {
+    "chain": "M",
+    "seq_num": 4,
+    "res_name": "SIA",
+    "atom_name": "O10",
+    "element": "O",
+    "pdb_A": [
+      25.245,
+      -1.562,
+      -16.527
+    ],
+    "phys_mm": [
+      197.3236,
+      68.2589,
+      96.0965
+    ]
+  }
+]

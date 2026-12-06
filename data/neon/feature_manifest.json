@@ -1,0 +1,225 @@
+{
+  "manifest_version": "1.0-review-gate",
+  "target_structure": "PDB 3UBE, chain A, author residues 153-252 (verified identical to official 3UBE-edited.pdb)",
+  "approval_gate_status": "PENDING_USER_REVIEW_FOR_RESIDUE_SPECIFIC_ADDITIONS",
+  "color_key_separation_policy": {
+    "backbone_base_color": "Primarily gray (Rule R2 3.Part I.a)",
+    "terminal_endcaps": {
+      "N_terminus_153": "Blue PLA",
+      "C_terminus_252": "Red PLA"
+    },
+    "ca_property_markings_rule_3_I_d": {
+      "hydrophobic": "Yellow (ring/band at CA)",
+      "hydrophilic": "White (ring/band at CA)",
+      "acidic": "Red (ring/band at CA)",
+      "basic": "Blue (ring/band at CA)",
+      "cysteine": "Green (ring/band at CA)"
+    },
+    "molecular_addition_element_coloring": "Distinct from C-alpha property bands: either monochrome translucent/contrast color for associated sugar (sponsor Fig 7-2 green, or white/light-gray + green paint-marker fallback) or standard CPK element colors (C gray/black, O red, N blue, S yellow) strictly on distal sidechain atoms, NEVER replacing the C-alpha chemical-property band on the backbone."
+  },
+  "ranked_display_features": [
+    {
+      "id": "F01",
+      "rank": 1,
+      "approval_status": "rule_required_approved_scope",
+      "label": "Alpha-carbon backbone (Chain A, TRP 153 to VAL 252)",
+      "source_url_locator": "2027 Div C Rules Manual p. C48 (3.Part I.a); Official Clarification R3 Q3 & Q5",
+      "visual_representation": "Continuous hand-folded flexible primarily gray backbone material (200.0 cm nominal length, 7.5-12.5 mm OD; target 9.5-10.5 mm OD)",
+      "mounting_location": "Primary model body (100 residues; CA centers at 10-1990 mm on 2000 mm stock)",
+      "color": "Gray (flexible backbone stock; NOT 3D-printed)",
+      "approx_footprint_mm": "242 x 164 x 112 (at max 12.5 mm OD; 240 x 161 x 109 at 10.0 mm OD)",
+      "quantity": 1,
+      "proposed_legend_row": {
+        "what": "Alpha-carbon backbone (3UBE chain A, residues 153-252)",
+        "how": "200 cm gray flexible tubing/wire at 2 cm per amino acid (10 mm OD)",
+        "why": "Shows the 3D secondary structures (one right-handed alpha helix and beta sheet strands) and tertiary fold of the hemagglutinin sialic-acid-binding domain"
+      }
+    },
+    {
+      "id": "F02",
+      "rank": 2,
+      "approval_status": "rule_and_sponsor_required_generic",
+      "label": "N-terminus endcap (TRP 153)",
+      "source_url_locator": "3DMD Module 3 (Annotating Sequence); primary.html; Official Clarification R3 Q4 (3D-printed endcaps permitted)",
+      "visual_representation": "3D-printed domed slip-on endcap with retention ribs (configurable for measured backbone OD)",
+      "mounting_location": "Residue 153 (0-10 mm start end of 2000 mm stock)",
+      "color": "Blue PLA (available in inventory)",
+      "approx_footprint_mm": "OD+3 mm diameter x 18 mm length",
+      "quantity": 1,
+      "proposed_legend_row": {
+        "what": "N-terminus (Trp153)",
+        "how": "Blue 3D-printed endcap on the start of the gray backbone",
+        "why": "Identifies the amino-terminal start (residue 153) and directional orientation of the polypeptide chain"
+      }
+    },
+    {
+      "id": "F03",
+      "rank": 3,
+      "approval_status": "rule_and_sponsor_required_generic",
+      "label": "C-terminus endcap (VAL 252)",
+      "source_url_locator": "3DMD Module 3 (Annotating Sequence); primary.html; Official Clarification R3 Q4 (3D-printed endcaps permitted)",
+      "visual_representation": "3D-printed domed slip-on endcap with retention ribs (configurable for measured backbone OD)",
+      "mounting_location": "Residue 252 (1990-2000 mm end of 2000 mm stock)",
+      "color": "Red PLA (available in inventory)",
+      "approx_footprint_mm": "OD+3 mm diameter x 18 mm length",
+      "quantity": 1,
+      "proposed_legend_row": {
+        "what": "C-terminus (Val252)",
+        "how": "Red 3D-printed endcap on the end of the gray backbone",
+        "why": "Identifies the carboxyl-terminal end (residue 252) of the modeled chain segment"
+      }
+    },
+    {
+      "id": "F04",
+      "rank": 4,
+      "approval_status": "rule_required_generic_hardware",
+      "label": "C-alpha sidechain chemical property annotation markers",
+      "source_url_locator": "2027 Div C Rules Manual p. C48 (3.Part I.d)",
+      "visual_representation": "Low-profile snap-on C-clips / narrow bands seated directly at the C-alpha mark of each displayed sidechain (3-4 mm wide so backbone remains primarily gray)",
+      "mounting_location": "Only at C-alpha positions where a sidechain is explicitly displayed",
+      "color": "Yellow=hydrophobic, White=hydrophilic, Red=acidic, Blue=basic, Green=cysteine (paint-marker fallback on white/gray clips if yellow/green PLA not delivered)",
+      "approx_footprint_mm": "OD+3.6 mm outer diameter x 5 mm axial width per clip",
+      "quantity": "Matched 1:1 to approved displayed sidechains (default generic test batch: 10 clips)",
+      "proposed_legend_row": {
+        "what": "Amino acid sidechain chemical properties",
+        "how": "Color-coded C-alpha bands at displayed sidechain positions (yellow hydrophobic, white hydrophilic, red acidic, blue basic, green cysteine)",
+        "why": "Annotates each displayed sidechain's chemical class on the alpha-carbon backbone per event rules"
+      }
+    },
+    {
+      "id": "F05",
+      "rank": 5,
+      "approval_status": "source_grounded_pending_user_approval",
+      "label": "Bound sialic acid sugar / receptor analog (Chain M: SIA4 or full GAL1-NAG2-GAL3-SIA4)",
+      "source_url_locator": "3DMD Module 3 ('The Sialic Acid Sugar' & 'Prebuild Creative Additions'); Module 3 Figure 7-2.jpg; coordinates directly in 3UBE-edited.pdb & 3UBE.cif Chain M",
+      "visual_representation": "3D-printed ball-and-stick or thickened stick model at 20 mm / 3.8 A scale, suspended in crystallographic pose via 2 removable low-profile PETG/PLA tether clips to adjacent pocket backbone positions",
+      "mounting_location": "Pocket between 190-helix (187-196) and 220-loop (214-228); min CA distance 23.13 mm",
+      "color": "Green PLA (matches Module 3 Fig 7-2; fallback: white PLA colored with green paint marker if green PLA unavailable)",
+      "approx_footprint_mm": "Full Chain M (4 sugars, 57 atoms): 63 x 78 x 43 mm; SIA4 terminal sialic acid only (20 atoms): 24 x 34 x 43 mm",
+      "quantity": 1,
+      "review_questions": [
+        "Approve full 4-sugar Chain M (GAL1-NAG2-GAL3-SIA4) as shown in Fig 7-2 or terminal sialic acid SIA4 only?",
+        "Approve green PLA (with white PLA + green paint marker fallback)?"
+      ],
+      "proposed_legend_row": {
+        "what": "Sialic acid sugar analog (3UBE chain M) [PENDING APPROVAL]",
+        "how": "Green 3D-printed stick model positioned in the binding pocket via two gray clips",
+        "why": "Shows the host-cell sialic acid sugar bound by influenza hemagglutinin during viral attachment (3DMD Module 1 & Module 3)"
+      }
+    },
+    {
+      "id": "F06",
+      "rank": 6,
+      "approval_status": "source_grounded_pending_user_approval",
+      "label": "Trimer-stabilizing cysteine sidechains (CYS 205 and CYS 220)",
+      "source_url_locator": "3DMD Module 3 ('Trimer Cysteine Sidechains' & Figure 10-1.jpg labeled 'Cysteine 205 and Cysteine 220'); 3UBE-edited.pdb SSBOND 5 (CYS A 205 - CYS C 220) & SSBOND 6 (CYS A 220 - CYS E 205)",
+      "visual_representation": "3D-printed -CH2-SH / sulfur-tipped sidechain pegs snapped into green C-alpha property clips at CYS 205 and CYS 220 (showing inter-chain disulfide attachment sites on monomer A)",
+      "mounting_location": "CYS 205 (1050 mm mark) and CYS 220 (1350 mm mark)",
+      "color": "Green C-alpha property collar (cysteine) + gray/yellow-tipped sidechain stick (sulfur yellow or paint-marker dot)",
+      "approx_footprint_mm": "Two ~18 mm sidechain stubs projecting outward along PDB CA->CB->SG vectors",
+      "quantity": 2,
+      "review_questions": [
+        "Approve printing and attaching CYS 205 and CYS 220 sidechain pegs after review gate?",
+        "Note: 3UBE contains engineered inter-monomer disulfides (SSBOND 5 & 6) connecting chain A to neighboring chains C and E of the trimer; legend wording should accurately reflect monomer-to-trimer quaternary stabilization."
+      ],
+      "proposed_legend_row": {
+        "what": "Cysteine 205 and Cysteine 220 sidechains [PENDING APPROVAL]",
+        "how": "Green C-alpha property collars with 3D-printed sulfur-tipped sidechain pegs at residues 205 and 220",
+        "why": "Highlights the cysteine residues identified in 3DMD Module 3 that form inter-chain disulfide bonds helping stabilize the hemagglutinin trimer quaternary structure"
+      }
+    },
+    {
+      "id": "F07",
+      "rank": 7,
+      "approval_status": "source_grounded_pending_user_approval",
+      "label": "Named structural landmarks: 190-Helix (THR 187-GLN 196) and 220-Loop (214-228)",
+      "source_url_locator": "3DMD Module 3 Figure 9.jpg (explicitly labeled '190 Helix' and '220 Loop'); deposited HELIX 3 (187-196) in 3UBE-edited.pdb",
+      "visual_representation": "Minimal clipped micro-tags or subtle boundary ring markers at start/end of 190-helix and 220-loop (keeping >85% of backbone gray per Rule 3.Part I.a)",
+      "mounting_location": "THR 187 / GLN 196 (190-Helix bounds) and LYS 214 / GLY 228 (220-Loop bounds)",
+      "color": "Black/white embossed clip tags (available PLA; avoids conflicting with C-alpha chemical-property colors)",
+      "approx_footprint_mm": "24 x 10 x 4 mm lightweight clip tags",
+      "quantity": 2,
+      "review_questions": [
+        "Approve compact embossed landmark tags ('190-HELIX', '220-LOOP') vs leaving backbone completely untagged and explaining landmarks on the legend?"
+      ],
+      "proposed_legend_row": {
+        "what": "190-Helix (187-196) and 220-Loop (214-228) [PENDING APPROVAL]",
+        "how": "Compact black-and-white clipped landmark tags marking the helix and loop flanking the binding site",
+        "why": "Identifies the two named structural elements highlighted in 3DMD Module 3 that border the sialic acid binding pocket"
+      }
+    },
+    {
+      "id": "F08",
+      "rank": 8,
+      "approval_status": "placeholder_pending_human_review",
+      "label": "Sialic-acid-binding sidechains (specific residues NOT named on sponsor web pages)",
+      "source_url_locator": "3DMD Module 3 ('The Sialic Acid Binding Sidechains' & Fig 8-4.jpg; refers students to Figs 1-2 of Xu et al. 2012, not independently mined here)",
+      "visual_representation": "PLACEHOLDER — generic snap-on sidechain mount clips prepared; specific residue-shaped sidechains NOT finalized pending explicit student/user selection",
+      "mounting_location": "TBD upon user approval",
+      "color": "Rule 3.Part I.d C-alpha property collar + CPK/distinct sidechain stick (TBD)",
+      "approx_footprint_mm": "TBD",
+      "quantity": 0,
+      "proposed_legend_row": {
+        "what": "[PENDING HUMAN REVIEW — Sialic-acid-binding sidechains]",
+        "how": "[PENDING — to be populated after student team selects residues from official study materials]",
+        "why": "[PENDING — source-supported explanation to be verified by students]"
+      }
+    },
+    {
+      "id": "F09",
+      "rank": 9,
+      "approval_status": "placeholder_pending_human_review",
+      "label": "Antigenic drift / pandemic variation sites (specific residues NOT named on sponsor web pages)",
+      "source_url_locator": "3DMD Module 3 ('Antigenic Drift Regions'; refers students to Fig 5 of Xu et al. 2012, not independently mined here)",
+      "visual_representation": "PLACEHOLDER — NO residue-specific mutation or antigenic-site pieces designed",
+      "mounting_location": "TBD upon user approval",
+      "color": "TBD",
+      "approx_footprint_mm": "TBD",
+      "quantity": 0,
+      "proposed_legend_row": {
+        "what": "[PENDING HUMAN REVIEW — Antigenic drift loop annotations]",
+        "how": "[PENDING]",
+        "why": "[PENDING]"
+      }
+    },
+    {
+      "id": "F10",
+      "rank": 10,
+      "approval_status": "placeholder_pending_human_review",
+      "label": "General protein-folding chemistry examples (hydrophobic core / hydrophilic shell / salt bridges)",
+      "source_url_locator": "3DMD Module 3 ('Prebuild Creative Additions'); exampleScoringRubric.pdf (illustrative on 1QYS only)",
+      "visual_representation": "PLACEHOLDER — optional; deferred until students decide whether to add beyond sialic-acid-pocket and trimer-cysteine features",
+      "mounting_location": "TBD upon user approval",
+      "color": "Rule 3.Part I.d C-alpha property key",
+      "approx_footprint_mm": "TBD",
+      "quantity": 0,
+      "proposed_legend_row": {
+        "what": "[PENDING HUMAN REVIEW — Optional folding-chemistry sidechains]",
+        "how": "[PENDING]",
+        "why": "[PENDING]"
+      }
+    }
+  ],
+  "rejected_features": [
+    {
+      "item": "3D-printed segments inside or replacing the submitted alpha-carbon backbone",
+      "reason": "Explicitly prohibited by 2027 Div C Rules Manual p. C48 (3.Part I.b)."
+    },
+    {
+      "item": "Full-length non-gray color sleeves covering the entire backbone (e.g., painting all beta strands yellow and helix pink)",
+      "reason": "Conflicts with Rule 3.Part I.a ('The backbone should primarily be gray') and creates ambiguity with Rule 3.Part I.d C-alpha sidechain property colors (yellow = hydrophobic, red = acidic)."
+    },
+    {
+      "item": "Independently literature-mined functional residues, mutation-effect annotations, or receptor-specificity predictions",
+      "reason": "Explicitly excluded by project mission boundaries (NEON_HANDOFF.md); must be reviewed and selected by students/humans."
+    },
+    {
+      "item": "Permanent rigid display base or internal wire cage bolted to the model",
+      "reason": "Conflicts with Rule 3.Part I.g requiring judges to remove the model from any support, pick it up, and rotate it unobstructed from any angle."
+    },
+    {
+      "item": "Adhesive-glued attachments on silicone/rubber backbone tubing",
+      "reason": "Unreliable bond on silicone/TPE and risks detachment during judge handling; mechanical slip-on / snap-fit clips are used instead."
+    }
+  ]
+}

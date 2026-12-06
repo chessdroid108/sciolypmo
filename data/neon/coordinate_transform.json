@@ -1,0 +1,53 @@
+{
+  "description": "Shared physical coordinate system (mm) for 2027 Science Olympiad Protein Modeling C (PDB 3UBE, chain A, author residues 153-252).",
+  "source_structure": "data/neon/raw/3UBE.cif",
+  "chain": "A",
+  "author_residue_range": [
+    153,
+    252
+  ],
+  "residue_count": 100,
+  "units_source": "angstrom",
+  "units_physical": "millimeter",
+  "scale_mm_per_angstrom": 5.2631578947368425,
+  "scale_definition": "20.0 mm / 3.8 A",
+  "handedness": "right-handed",
+  "rotation_determinant": 1.0,
+  "orthogonality_error_frobenius": 3.102248620645821e-16,
+  "roundtrip_max_error_A": 1.7404671430534633e-14,
+  "axis_definitions": {
+    "X_plus": "1st PCA axis of CA(153-252), oriented toward residue 190 (190-helix / sialic acid binding pocket end)",
+    "Y_plus": "2nd PCA axis of CA(153-252), oriented toward residue 220 (220-loop apex)",
+    "Z_plus": "X_plus cross Y_plus (strictly right-handed; preserves alpha-helix chirality)",
+    "origin": "Shifted so minimum CA coordinate in physical mm is (0.0, 0.0, 0.0)"
+  },
+  "forward_equation": "p_mm = scale_mm_per_angstrom * (R @ p_pdb_A) + b_mm",
+  "inverse_equation": "p_pdb_A = (1 / scale_mm_per_angstrom) * (R.T @ (p_mm - b_mm))",
+  "pdb_centroid_A": [
+    34.578190000000006,
+    -9.642599999999998,
+    -7.713550000000002
+  ],
+  "rotation_matrix_R": [
+    [
+      -0.43493831315796583,
+      0.034067889658362945,
+      -0.8998155603464129
+    ],
+    [
+      -0.7411305267623828,
+      -0.5810952163000835,
+      0.3362348760822891
+    ],
+    [
+      -0.5114237050120147,
+      0.8131222100566339,
+      0.2779893261699068
+    ]
+  ],
+  "translation_b_mm": [
+    177.12349515446874,
+    191.2016876502077,
+    194.91398232984676
+  ]
+}

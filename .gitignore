@@ -16,6 +16,7 @@ Thumbs.db
 .cache/
 scratch/
 slicer_datadir/
+result.json
 *.gcode
 *.gcode.3mf
 *Secured*.pdf
