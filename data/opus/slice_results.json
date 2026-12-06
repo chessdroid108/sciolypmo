@@ -1,0 +1,387 @@
+{
+  "slicer": "PrusaSlicer 2.7.2 (Ubuntu noble package) CLI, profile scripts/opus/slicer/p1s_equiv_pla.ini",
+  "limitation": "Bambu Studio unavailable offline in this environment; estimates use P1S-equivalent limits.",
+  "plates": [
+    {
+      "estimated_time": "1h 52m 23s",
+      "filament_g": 57.42,
+      "filament_m": 19.25,
+      "layers": 80,
+      "plate_3mf": "exports/opus/plates/P01.3mf",
+      "extra_slicer_args": [],
+      "plate": "P01",
+      "title": "Fit coupons A: bend-radius gauge, bore gauges, socket/peg",
+      "material": "PLA",
+      "colour": "any (white/gray)",
+      "supports": false,
+      "priority": 1,
+      "stage": "construction aid / test",
+      "contents": [
+        {
+          "file": "coupons/coupon_bend_radius_gauge.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_bore_gauge_D8.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_bore_gauge_D10.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_bore_gauge_D12.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_socket_peg.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "59m 36s",
+      "filament_g": 25.82,
+      "filament_m": 8.66,
+      "layers": 136,
+      "plate_3mf": "exports/opus/plates/P02.3mf",
+      "extra_slicer_args": [],
+      "plate": "P02",
+      "title": "Fit coupons B: saddle + PLA clip coupons 8/10/12",
+      "material": "PLA",
+      "colour": "any (white/gray)",
+      "supports": false,
+      "priority": 1,
+      "stage": "construction aid / test",
+      "contents": [
+        {
+          "file": "coupons/coupon_saddle_D8.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_saddle_D10.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_saddle_D12.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_clip_D8.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_clip_D10.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_clip_D12.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "6m 28s",
+      "filament_g": 2.28,
+      "filament_m": 0.75,
+      "layers": 20,
+      "plate_3mf": "exports/opus/plates/P03.3mf",
+      "extra_slicer_args": [],
+      "plate": "P03",
+      "title": "Fit coupons C: PETG clip coupons 8/10/12",
+      "material": "PETG",
+      "colour": "gray PETG",
+      "supports": false,
+      "priority": 1,
+      "stage": "construction aid / test",
+      "contents": [
+        {
+          "file": "coupons/coupon_clip_D8.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_clip_D10.stl",
+          "qty": 1
+        },
+        {
+          "file": "coupons/coupon_clip_D12.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "13h 11m 43s",
+      "filament_g": 295.1,
+      "filament_m": 98.94,
+      "layers": 886,
+      "plate_3mf": "exports/opus/plates/P04.3mf",
+      "extra_slicer_args": [],
+      "plate": "P04",
+      "title": "Folding jig BASE",
+      "material": "PLA",
+      "colour": "any one colour (gray/white)",
+      "supports": false,
+      "priority": 2,
+      "stage": "construction aid (removed before impound)",
+      "contents": [
+        {
+          "file": "jig/jig_base_OD10p0.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "6h 16m 21s",
+      "filament_g": 142.49,
+      "filament_m": 47.78,
+      "layers": 728,
+      "plate_3mf": "exports/opus/plates/P05.3mf",
+      "extra_slicer_args": [],
+      "plate": "P05",
+      "title": "Folding jig BRIDGE",
+      "material": "PLA",
+      "colour": "any one colour, contrasting with base",
+      "supports": false,
+      "priority": 2,
+      "stage": "construction aid (removed before impound)",
+      "contents": [
+        {
+          "file": "jig/jig_bridge_OD10p0.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "9h 49m 8s",
+      "filament_g": 299.24,
+      "filament_m": 100.33,
+      "layers": 633,
+      "plate_3mf": "exports/opus/plates/P04F.3mf",
+      "extra_slicer_args": [
+        "--layer-height",
+        "0.28",
+        "--first-layer-height",
+        "0.28"
+      ],
+      "plate": "P04F",
+      "title": "Folding jig BASE - fast 0.28 mm layers",
+      "material": "PLA",
+      "colour": "same as P04 (choose P04 or P04F)",
+      "supports": false,
+      "priority": 2,
+      "stage": "construction aid (alternative)",
+      "contents": [
+        {
+          "file": "jig/jig_base_OD10p0.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "4h 46m 14s",
+      "filament_g": 145.09,
+      "filament_m": 48.65,
+      "layers": 520,
+      "plate_3mf": "exports/opus/plates/P05F.3mf",
+      "extra_slicer_args": [
+        "--layer-height",
+        "0.28",
+        "--first-layer-height",
+        "0.28"
+      ],
+      "plate": "P05F",
+      "title": "Folding jig BRIDGE - fast 0.28 mm layers",
+      "material": "PLA",
+      "colour": "same as P05 (choose P05 or P05F)",
+      "supports": false,
+      "priority": 2,
+      "stage": "construction aid (alternative)",
+      "contents": [
+        {
+          "file": "jig/jig_bridge_OD10p0.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "2h 36m 26s",
+      "filament_g": 50.88,
+      "filament_m": 17.06,
+      "layers": 375,
+      "plate_3mf": "exports/opus/plates/P06.3mf",
+      "extra_slicer_args": [],
+      "plate": "P06",
+      "title": "Marking comb + half-scale reference",
+      "material": "PLA",
+      "colour": "any",
+      "supports": true,
+      "priority": 2,
+      "stage": "construction aid / reference (never impounded)",
+      "contents": [
+        {
+          "file": "aids/marking_comb_OD10p0.stl",
+          "qty": 1
+        },
+        {
+          "file": "aids/reference_half_scale_trace.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "8m 47s",
+      "filament_g": 3.16,
+      "filament_m": 1.06,
+      "layers": 85,
+      "plate_3mf": "exports/opus/plates/P07.3mf",
+      "extra_slicer_args": [],
+      "plate": "P07",
+      "title": "Blue: N-terminus endcap (+1 spare)",
+      "material": "PLA",
+      "colour": "blue",
+      "supports": false,
+      "priority": 3,
+      "stage": "model addition F02",
+      "contents": [
+        {
+          "file": "hardware/F02_endcap_N_blue_OD10p0.stl",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "estimated_time": "8m 46s",
+      "filament_g": 3.15,
+      "filament_m": 1.05,
+      "layers": 85,
+      "plate_3mf": "exports/opus/plates/P08.3mf",
+      "extra_slicer_args": [],
+      "plate": "P08",
+      "title": "Red: C-terminus endcap (+1 spare)",
+      "material": "PLA",
+      "colour": "red",
+      "supports": false,
+      "priority": 3,
+      "stage": "model addition F03",
+      "contents": [
+        {
+          "file": "hardware/F03_endcap_C_red_OD10p0.stl",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "estimated_time": "1h 12m 59s",
+      "filament_g": 18.97,
+      "filament_m": 6.36,
+      "layers": 318,
+      "plate_3mf": "exports/opus/plates/P09.3mf",
+      "extra_slicer_args": [],
+      "plate": "P09",
+      "title": "Green: sialic-acid analog (full chain M) + 2 cysteine socket collars (+1 spare)",
+      "material": "PLA",
+      "colour": "green (fallback white + green paint marker)",
+      "supports": true,
+      "priority": 3,
+      "stage": "model additions F05, F04/F06",
+      "contents": [
+        {
+          "file": "display/F05_sugar_chainM_full_green_OD10p0.stl",
+          "qty": 1
+        },
+        {
+          "file": "hardware/USC_universal_socket_collar_OD10p0.stl",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "estimated_time": "11m 58s",
+      "filament_g": 3.18,
+      "filament_m": 1.06,
+      "layers": 75,
+      "plate_3mf": "exports/opus/plates/P10.3mf",
+      "extra_slicer_args": [
+        "--brim-width",
+        "4"
+      ],
+      "plate": "P10",
+      "title": "Gray: 2 Cys sidechain bodies + 2 tether socket collars (+1 spare)",
+      "material": "PLA (collars may be PETG)",
+      "colour": "gray",
+      "supports": true,
+      "priority": 3,
+      "stage": "model additions F05 mounts, F06",
+      "contents": [
+        {
+          "file": "display/F06_CYS205_sidechain_gray_OD10p0.stl",
+          "qty": 1
+        },
+        {
+          "file": "display/F06_CYS220_sidechain_gray_OD10p0.stl",
+          "qty": 1
+        },
+        {
+          "file": "hardware/USC_universal_socket_collar_OD10p0.stl",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "estimated_time": "3m 4s",
+      "filament_g": 0.53,
+      "filament_m": 0.18,
+      "layers": 34,
+      "plate_3mf": "exports/opus/plates/P11.3mf",
+      "extra_slicer_args": [],
+      "plate": "P11",
+      "title": "Yellow: 2 sulfur atoms (or paint gray balls yellow)",
+      "material": "PLA",
+      "colour": "yellow (fallback paint marker)",
+      "supports": false,
+      "priority": 3,
+      "stage": "model addition F06",
+      "contents": [
+        {
+          "file": "display/F06_CYS205_sulfur_yellow_OD10p0.stl",
+          "qty": 1
+        },
+        {
+          "file": "display/F06_CYS220_sulfur_yellow_OD10p0.stl",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "estimated_time": "8m 0s",
+      "filament_g": 3.45,
+      "filament_m": 1.16,
+      "layers": 37,
+      "plate_3mf": "exports/opus/plates/P12.3mf",
+      "extra_slicer_args": [],
+      "plate": "P12",
+      "title": "Black: 2 landmark tags + 2 tag socket collars",
+      "material": "PLA",
+      "colour": "black (+white text, AMS or paint)",
+      "supports": false,
+      "priority": 3,
+      "stage": "model addition F07",
+      "contents": [
+        {
+          "file": "display/F07_tag_190_HELIX_black.stl",
+          "qty": 1
+        },
+        {
+          "file": "display/F07_tag_220_LOOP_black.stl",
+          "qty": 1
+        },
+        {
+          "file": "hardware/USC_universal_socket_collar_OD10p0.stl",
+          "qty": 2
+        }
+      ]
+    }
+  ],
+  "total_estimated_minutes": 1617,
+  "total_filament_g": 606.4
+}

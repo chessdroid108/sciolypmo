@@ -1,0 +1,103 @@
+{
+  "half_scale_trace": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 42340,
+    "volume_cm3": 12.492,
+    "extents_mm": [
+      103.75,
+      104.5,
+      75.03
+    ],
+    "pla_mass_g_solid": 15.49
+  },
+  "landmarks": [
+    {
+      "from": 153,
+      "to": 252,
+      "target_CA_mm": 23.3,
+      "design_rod_mark_mm": 23.6,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 187,
+      "to": 196,
+      "target_CA_mm": 65.9,
+      "design_rod_mark_mm": 66.4,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 153,
+      "to": 190,
+      "target_CA_mm": 74.7,
+      "design_rod_mark_mm": 75.4,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 153,
+      "to": 220,
+      "target_CA_mm": 106.2,
+      "design_rod_mark_mm": 106.7,
+      "accept_pm_mm": 8.0
+    },
+    {
+      "from": 190,
+      "to": 220,
+      "target_CA_mm": 72.3,
+      "design_rod_mark_mm": 73.0,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 205,
+      "to": 220,
+      "target_CA_mm": 152.6,
+      "design_rod_mark_mm": 153.3,
+      "accept_pm_mm": 8.0
+    },
+    {
+      "from": 164,
+      "to": 169,
+      "target_CA_mm": 89.8,
+      "design_rod_mark_mm": 88.6,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 175,
+      "to": 184,
+      "target_CA_mm": 154.6,
+      "design_rod_mark_mm": 155.0,
+      "accept_pm_mm": 8.0
+    },
+    {
+      "from": 229,
+      "to": 237,
+      "target_CA_mm": 136.4,
+      "design_rod_mark_mm": 137.0,
+      "accept_pm_mm": 8.0
+    },
+    {
+      "from": 242,
+      "to": 247,
+      "target_CA_mm": 88.7,
+      "design_rod_mark_mm": 88.8,
+      "accept_pm_mm": 5.0
+    },
+    {
+      "from": 169,
+      "to": 220,
+      "target_CA_mm": 195.9,
+      "design_rod_mark_mm": 194.8,
+      "accept_pm_mm": 8.0
+    },
+    {
+      "from": 175,
+      "to": 220,
+      "target_CA_mm": 191.6,
+      "design_rod_mark_mm": 192.7,
+      "accept_pm_mm": 8.0
+    }
+  ]
+}

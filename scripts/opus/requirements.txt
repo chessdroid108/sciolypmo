@@ -1,0 +1,14 @@
+# Opus package (tested on Linux x86_64, CPython 3.13.18). Also compatible with the repo's uv/Python 3.12 env
+# plus the three extra packages marked (*).
+numpy==2.5.3
+scipy==1.18.1
+trimesh==4.12.2
+manifold3d==3.5.5
+matplotlib==3.11.2
+shapely==2.2.0
+gemmi==0.7.5
+networkx==3.7
+rtree==1.4.1
+pytest==9.1.1
+fast-simplification==0.2.0   # (*) render decimation only
+embreex==4.4.0.post1         # (*) fast ray casting for extraction checks (x86_64; falls back to trimesh rays elsewhere)
