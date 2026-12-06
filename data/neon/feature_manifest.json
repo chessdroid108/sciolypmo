@@ -1,7 +1,7 @@
 {
-  "manifest_version": "1.0-review-gate",
+  "manifest_version": "1.1-post-review-f05-f07-approved",
   "target_structure": "PDB 3UBE, chain A, author residues 153-252 (verified identical to official 3UBE-edited.pdb)",
-  "approval_gate_status": "PENDING_USER_REVIEW_FOR_RESIDUE_SPECIFIC_ADDITIONS",
+  "approval_gate_status": "F05_TO_F07_APPROVED_F08_TO_F10_PENDING_STUDENT_REVIEW",
   "color_key_separation_policy": {
     "backbone_base_color": "Primarily gray (Rule R2 3.Part I.a)",
     "terminal_endcaps": {
@@ -89,7 +89,7 @@
     {
       "id": "F05",
       "rank": 5,
-      "approval_status": "source_grounded_pending_user_approval",
+      "approval_status": "approved_for_manufacturing",
       "label": "Bound sialic acid sugar / receptor analog (Chain M: SIA4 or full GAL1-NAG2-GAL3-SIA4)",
       "source_url_locator": "3DMD Module 3 ('The Sialic Acid Sugar' & 'Prebuild Creative Additions'); Module 3 Figure 7-2.jpg; coordinates directly in 3UBE-edited.pdb & 3UBE.cif Chain M",
       "visual_representation": "3D-printed ball-and-stick or thickened stick model at 20 mm / 3.8 A scale, suspended in crystallographic pose via 2 removable low-profile PETG/PLA tether clips to adjacent pocket backbone positions",
@@ -102,15 +102,15 @@
         "Approve green PLA (with white PLA + green paint marker fallback)?"
       ],
       "proposed_legend_row": {
-        "what": "Sialic acid sugar analog (3UBE chain M) [PENDING APPROVAL]",
-        "how": "Green 3D-printed stick model positioned in the binding pocket via two gray clips",
+        "what": "Sialic acid sugar analog (3UBE chain M)",
+        "how": "Green 3D-printed stick model positioned in the binding pocket via two gray PETG clips",
         "why": "Shows the host-cell sialic acid sugar bound by influenza hemagglutinin during viral attachment (3DMD Module 1 & Module 3)"
       }
     },
     {
       "id": "F06",
       "rank": 6,
-      "approval_status": "source_grounded_pending_user_approval",
+      "approval_status": "approved_for_manufacturing",
       "label": "Trimer-stabilizing cysteine sidechains (CYS 205 and CYS 220)",
       "source_url_locator": "3DMD Module 3 ('Trimer Cysteine Sidechains' & Figure 10-1.jpg labeled 'Cysteine 205 and Cysteine 220'); 3UBE-edited.pdb SSBOND 5 (CYS A 205 - CYS C 220) & SSBOND 6 (CYS A 220 - CYS E 205)",
       "visual_representation": "3D-printed -CH2-SH / sulfur-tipped sidechain pegs snapped into green C-alpha property clips at CYS 205 and CYS 220 (showing inter-chain disulfide attachment sites on monomer A)",
@@ -123,7 +123,7 @@
         "Note: 3UBE contains engineered inter-monomer disulfides (SSBOND 5 & 6) connecting chain A to neighboring chains C and E of the trimer; legend wording should accurately reflect monomer-to-trimer quaternary stabilization."
       ],
       "proposed_legend_row": {
-        "what": "Cysteine 205 and Cysteine 220 sidechains [PENDING APPROVAL]",
+        "what": "Cysteine 205 and Cysteine 220 sidechains",
         "how": "Green C-alpha property collars with 3D-printed sulfur-tipped sidechain pegs at residues 205 and 220",
         "why": "Highlights the cysteine residues identified in 3DMD Module 3 that form inter-chain disulfide bonds helping stabilize the hemagglutinin trimer quaternary structure"
       }
@@ -131,7 +131,7 @@
     {
       "id": "F07",
       "rank": 7,
-      "approval_status": "source_grounded_pending_user_approval",
+      "approval_status": "approved_for_manufacturing",
       "label": "Named structural landmarks: 190-Helix (THR 187-GLN 196) and 220-Loop (214-228)",
       "source_url_locator": "3DMD Module 3 Figure 9.jpg (explicitly labeled '190 Helix' and '220 Loop'); deposited HELIX 3 (187-196) in 3UBE-edited.pdb",
       "visual_representation": "Minimal clipped micro-tags or subtle boundary ring markers at start/end of 190-helix and 220-loop (keeping >85% of backbone gray per Rule 3.Part I.a)",
@@ -143,7 +143,7 @@
         "Approve compact embossed landmark tags ('190-HELIX', '220-LOOP') vs leaving backbone completely untagged and explaining landmarks on the legend?"
       ],
       "proposed_legend_row": {
-        "what": "190-Helix (187-196) and 220-Loop (214-228) [PENDING APPROVAL]",
+        "what": "190-Helix (187-196) and 220-Loop (214-228)",
         "how": "Compact black-and-white clipped landmark tags marking the helix and loop flanking the binding site",
         "why": "Identifies the two named structural elements highlighted in 3DMD Module 3 that border the sialic acid binding pocket"
       }

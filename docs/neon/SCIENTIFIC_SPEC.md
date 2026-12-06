@@ -1,86 +1,97 @@
 # 2027 Science Olympiad Protein Modeling C — Educational Display & Geometric Reference Specification
-**Target Structure:** PDB `3UBE`, Chain `A`, Author-Numbered Residues `153–252` (2009 H1N1 Influenza Hemagglutinin, 100 residues)  **Status:** Geometric reference & source-grounded specification **COMPLETE**; residue-specific printed display additions **HELD PENDING USER APPROVAL GATE**.  **Author / Owner:** Neon (`neon/scientific-plan-and-cad`)  
-> **Scope Boundary:** This document is strictly a geometric reproduction and educational display specification grounded in the 2027 Division C rules, official clarifications, public PDB `3UBE.cif`, official JUDE `3UBE-edited.pdb`, and 3D Molecular Designs sponsor teaching pages (Modules 1–3). No independent biological-function research, mutation analysis, or literature mining was performed.
+
+**Target Structure:** PDB `3UBE`, Chain `A`, Author-Numbered Residues `153–252` (2009 H1N1 Influenza Hemagglutinin, 100 residues)  
+**Status:** Post-audit corrected specification ready as shared baseline for independent Neon & Opus manufacturing implementations. **`F05–F07` + generic hardware (`F02–F04`) APPROVED**; **`F08–F10` HELD PENDING STUDENT REVIEW**; production CAD paused at review gate.
+
+> **Scope Boundary:** Strictly a geometric reproduction and educational display specification grounded in the 2027 Division C rules, official clarifications, public PDB `3UBE.cif`, official JUDE `3UBE-edited.pdb`, and 3D Molecular Designs sponsor teaching pages (Modules 1–3). No independent biological-function research, mutation analysis, or literature mining was performed.
+
 ---
+
 ## 1. Structure Verification & Official Modified File Audit
+
 - **Assigned Chain & Range:** Chain `A`, author-numbered residues **`153` (`TRP`, W)** through **`252` (`VAL`, V)** (`100` contiguous residues, `0` insertion codes, `0` missing C-alpha atoms, `0` alternate conformations).
-- **Sequential (`label_seq_id`) vs. Author Numbering Warning (Official Clarification R3 Q5):** In `3UBE.cif`, `TRP 153` corresponds to `label_seq_id = 156` (so sequential index 153 is `LEU 150`). Always select by **author residue number `153–252`** (matching JUDE/Jmol).
-- **Official JUDE `3UBE-edited.pdb` vs. Public `3UBE.cif` Comparison:**
-  - `3UBE-edited.pdb` (loaded by `https://custom.3dmoleculardesigns.com/scienceolympiad/soJude/prebuild.html`) deletes the second crystallographic trimer (chains G–L and ligands P–R), keeping one complete trimer (chains A–F) and ligands M–O.
-  - Across all **100 residues (812 heavy atoms)** of Chain A `153–252` and all **57 atoms** of bound oligosaccharide Chain M (`GAL1–NAG2–GAL3–SIA4`), the maximum coordinate difference between `3UBE-edited.pdb` and public `3UBE.cif` is **`0.000000 Å`**, with identical residue names and identical deposited `HELIX`/`SHEET` records.
-  - Therefore, public `data/neon/raw/3UBE.cif` is mathematically identical to the official judging file on the assigned model domain.
+- **Sequential (`label_seq_id`) vs. Author Numbering Reconciliation (Official Clarification R3 Q5):** In `3UBE.cif`, author residue **`TRP 153`** has `label_seq_id = 152` and author residue **`LEU 154`** has `label_seq_id = 153` (and author **`VAL 252`** has `label_seq_id = 251`), matching [residues.csv](../../data/neon/residues.csv) across all 100 rows (`label_seq_id = author_seq_num - 1`). This 1-residue offset explains why sequential PDB sequence viewers display Leucine (`LEU 154`) at position 153 while JUDE/author numbering correctly starts at **`TRP 153`**.
+- **Reproducible `3UBE-edited.pdb` vs. Public `3UBE.cif` Comparison (`scripts/neon/extract_geometry.py --edited-pdb <local_path>`):**
+  - `3UBE-edited.pdb` retains one complete trimer (`['A', 'B', 'C', 'D', 'E', 'F', 'M', 'N', 'O']`) vs. two crystallographic trimers in public `3UBE.cif` (`['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R']`).
+  - **Chain A 153–252:** `812` heavy atoms, max CA diff = `0.000000 Å`, max all-atom diff = `0.000000 Å`.
+  - **Bound Ligand Chain M (`GAL1–NAG2–GAL3–SIA4`):** `57` heavy atoms, max atom diff = `0.000000 Å`.
+  - **Secondary Structure (`HELIX`/`SHEET` on Chain A 153–252):** `0` mismatches (`exact_match = True`).
+  - **Inter-chain Disulfides (`SSBOND` involving Chain A 153–252):** `[['A', 205, 'C', 220], ['A', 220, 'E', 205]]` (`exact_match = True`).
+
 ---
+
 ## 2. Shared Physical Coordinate System (Millimeters)
-Machine-readable specification: [coordinate_transform.json](file:///Users/thefermentedone/sciolypmo/data/neon/coordinate_transform.json)
+
+Machine-readable specification: [coordinate_transform.json](../../data/neon/coordinate_transform.json)
+
 - **Nominal Scale:** `s = 20.0 mm / 3.8 Å = 5.263157894737 mm/Å`.
-- **Handedness & Rigidity:** Strictly **right-handed** proper rotation (`det(R) = +1.000000000000`, `||R^T R - I||_F < 1e-15`, inverse round-trip max error `< 1e-12 Å`).
-- **Axis Convention (PCA-aligned to match official sponsor views `6-3.jpg`, `7-2.jpg`, `9.jpg`):**
-  - `+X`: 1st principal axis of `CA(153–252)`, directed toward `ASP 190` (190-helix / sialic acid binding pocket).
-  - `+Y`: 2nd principal axis of `CA(153–252)`, directed toward `CYS 220` (220-loop apex).
-  - `+Z`: `X × Y` (right-handed normal).
-  - **Origin `(0, 0, 0) mm`:** Minimum corner of the 100-point physical C-alpha bounding box.
-- **Reversible Transform Equations:**
-  ```text
-  p_mm    = (20.0 / 3.8) * (R @ p_pdb_A) + b_mm
-  p_pdb_A = (3.8 / 20.0) * (R.T @ (p_mm - b_mm))
-  R = [
-    [-0.4349383132, +0.0340678897, -0.8998155603],
-    [-0.7411305268, -0.5810952163, +0.3362348761],
-    [-0.5114237050, +0.8131222101, +0.2779893262],
-  ]
-  b_mm = [+177.123495, +191.201688, +194.913982] mm
-  ```
-- **Chirality Verification (190-Helix `THR 187–GLN 196`):** All seven consecutive `CA–CA–CA–CA` signed dihedral angles are strictly positive in both PDB Å and physical mm (`[57.28, 46.86, 55.69, 39.5, 54.49, 32.71, 10.4]` deg), proving **right-handed alpha-helix** preservation.
+- **Handedness & Rigidity:** Right-handed proper rotation (`det(R) = +1.000000000000`, `||R^T R - I||_F < 1e-15`, inverse round-trip max error `< 1e-12 Å`).
+- **Axes:** `+X` toward `ASP 190` (190-helix / pocket), `+Y` toward `CYS 220` (220-loop), `+Z = X × Y`, origin at CA bounding-box minimum `(0, 0, 0) mm`.
+- **Reversible Transform:** `p_mm = (20.0 / 3.8) * (R @ p_pdb_A) + b_mm` and `p_pdb_A = (3.8 / 20.0) * (R.T @ (p_mm - b_mm))`.
+```text
+R = [
+  [-0.4349383132, +0.0340678897, -0.8998155603],
+  [-0.7411305268, -0.5810952163, +0.3362348761],
+  [-0.5114237050, +0.8131222101, +0.2779893262],
+]
+b_mm = [+177.123495, +191.201688, +194.913982] mm
+```
+- **Right-Handed Chirality Check (190-Helix `THR 187–GLN 196`):** All seven `CA–CA–CA–CA` signed dihedrals are strictly positive (`[57.28, 46.86, 55.69, 39.5, 54.49, 32.71, 10.4]` deg).
+
 ---
-## 3. Physical Envelope, Continuous Material Drift & Folding Geometry
-| Geometric Quantity | Value | Engineering / Rule Implication |
+
+## 3. Continuous Backbone Path Length, Residue-Mark Alignment & Swept Clearance
+
+### 3.1 Physical Envelope & Polygonal Chord Summary
+
+| Metric | Value | Rule / Engineering Check |
 |---|---|---|
-| C-alpha centerline bounding box (`X × Y × Z`) | `229.61 × 151.41 × 99.36 mm` | Compact fold; fits easily inside 500 mm competition cube |
-| Envelope with max 12.5 mm backbone OD | `242.11 × 163.91 × 111.86 mm` | > 257 mm clearance on all axes vs 500 mm limit (`R2 3.Part I.f`) |
-| Envelope incl. Chain M oligosaccharide (57 atoms) | `248.23 × 151.41 × 113.48 mm` | Still < 50% of 500 mm limit on every axis |
-| Consecutive `CA–CA` step length (99 segments) | `19.848 – 20.165 mm` (mean `19.987 ± 0.064 mm`) | `3.7712 – 3.8313 Å` (mean `3.7976 Å` vs nominal `3.8000 Å`) |
-| Total polygonal `CA` chord length (153→252) | `1978.747 mm` vs `1980.000 mm` nominal | Cumulative chord difference is only **`-1.253 mm`** (`0.063%`) |
-| Linear stock length & center marks | `2000.0 mm` total; `CA` centers at `10, 30, …, 1990 mm` | `10.0 mm` end allowances at both N- and C-termini for blue/red endcaps |
-| Closest non-adjacent `CA` approach (`|i-j| >= 3`) | `21.17 mm` (`GLN192–GLN196`) | **`>= 11.17 mm`** air gap at 10 mm OD (`>= 8.67 mm` at 12.5 mm OD): zero backbone collision |
-| Tightest local turn (3-point circumradius) | `13.31 mm` at `ARG224` (`97.3°`) | At 10 mm OD (`r = 5 mm`), inner bend radius is `8.31 mm` (`0.83×OD`): tight but foldable; check silicone ovalization |
+| CA centerline bounding box | `229.61 × 151.41 × 99.36 mm` | Compact fold |
+| Envelope with 12.5 mm max OD | `242.11 × 163.91 × 111.86 mm` | > 257 mm margin inside 500 mm cube (`R2 3.Part I.f`) |
+| Envelope incl. Chain M ligand | `248.23 × 151.41 × 113.48 mm` | Fits well inside 500 mm cube |
+| Consecutive CA chord (99 segs) | `19.848–20.165 mm` (mean `19.987 ± 0.064 mm`) | Total chord `1978.75 mm` (`-1.25 mm` vs `1980.00 mm`) |
+| Tightest local turn circumradius | `13.31 mm` at `ARG224` (`97.3°`) | Inner bend radius `8.31 mm` at `10 mm` OD (`0.83×OD`) |
 
-### Continuous Rod Arc-Length vs. Discrete Polygonal Chord Note
-While the discrete polygonal `CA–CA` chord sum (`1978.75 mm`) matches the 20 mm linear grid (`1980.00 mm`) to within `1.25 mm`, a real `8–12 mm` OD flexible rod cannot form mathematically sharp vertices — every bend has a finite fillet radius `R_bend`, which slightly **shortens** the continuous centerline path relative to the circumscribed polygon by `ΔL ≈ 2·R_bend·(tan(θ/2) - θ/2)` per corner (or keeps the 20 mm marks aligned to the curved path when folded *along* the jig centerline). Consequently:
-1. Mark all 100 residue centers (`10, 30, …, 1990 mm`) on the straight stock **before** folding.
-2. Fold to match the 3D landmark distances and open-cradle stations rather than forcing sharp kinks.
-3. Allow `±2 mm` local slack absorption in the loops (especially the 220-loop and terminal loops) during manual tuning.
+### 3.2 Continuous Backbone Path Length & Residue-Mark Alignment Analysis
 
-### Deposited Secondary-Structure Inventory (3UBE Chain A, 153–252)
-Counts from official `HELIX`/`SHEET` records (`3UBE-edited.pdb` & `3UBE.cif`, identical): **10** Alpha-Helix (`H`), **42** Beta-Strand (`E`), **48** Loop/Coil (`C`).
+A real `7.5–12.5 mm` OD flexible rod cannot form mathematically sharp polygon vertices. Rounding bends **strictly inside** CA vertices (C¹ inscribed circular fillets) shortens path length substantially, whereas a smooth C² curve passing **strictly through** every CA vertex (natural cubic spline) lengthens path length:
 
-| Element | Type | Author Range | Length (aa) | Stock Mark Span (mm) | Notes |
-|---|---|---|---|---|---|
-| `E` | Beta Strand | `153–153` | 1 | `10–10` | N-terminal residue `TRP 153` (C-end of Sheet G strand 151–153) |
-| `C` | Loop / Coil | `154–163` | 10 | `30–210` |  |
-| `E` | Beta Strand | `164–169` | 6 | `230–330` |  |
-| `C` | Loop / Coil | `170–174` | 5 | `350–430` |  |
-| `E` | Beta Strand | `175–184` | 10 | `450–630` |  |
-| `C` | Loop / Coil | `185–186` | 2 | `650–670` |  |
-| `H` | Alpha Helix (right-handed) | `187–196` | 10 | `690–870` | **190-Helix** (labeled in sponsor Fig. 9.jpg) |
-| `C` | Loop / Coil | `197–201` | 5 | `890–970` |  |
-| `E` | Beta Strand | `202–205` | 4 | `990–1050` | Ends at **CYS 205** (trimer disulfide, Fig. 10-1.jpg) |
-| `C` | Loop / Coil | `206–209` | 4 | `1070–1130` |  |
-| `E` | Beta Strand | `210–213` | 4 | `1150–1210` |  |
-| `C` | Loop / Coil | `214–228` | 15 | `1230–1510` | Contains **220-Loop** (Fig. 9.jpg), **CYS 220** (Fig. 10-1.jpg), tightest turn ARG 224 |
-| `E` | Beta Strand | `229–237` | 9 | `1530–1690` |  |
-| `C` | Loop / Coil | `238–241` | 4 | `1710–1770` |  |
-| `E` | Beta Strand | `242–247` | 6 | `1790–1890` |  |
-| `C` | Loop / Coil | `248–250` | 3 | `1910–1950` |  |
-| `E` | Beta Strand | `251–252` | 2 | `1970–1990` | C-terminal segment `LEU 251–VAL 252` (N-start of Sheet G strand 251–254) |
+| Centerline Model | Continuous Arc Length (mm) | Δ vs `1980.0 mm` Nominal (mm) | Radial CA Deviation RMS / Max (mm) | Notes |
+|---|---:|---:|---:|---|
+| Discrete CA polyline (sharp vertices) | `1978.75` | `-1.25` | `0.00 / 0.00` | Unphysical sharp kinks |
+| C¹ inscribed fillet (`R_bend = 6 mm`, 0 clamped) | `1884.51` | `-95.49` | `1.35 / 3.08` | Accumulates `95 mm` excess rod if forced inside vertices |
+| C¹ inscribed fillet (`R_bend = 8 mm`, 1 clamped) | `1853.16` | `-126.84` | `1.80 / 4.06` | Accumulates `127 mm` excess rod if forced inside vertices |
+| C¹ inscribed fillet (`R_bend = 10 mm`, 16 clamped) | `1828.62` | `-151.38` | `2.13 / 4.06` | Accumulates `151 mm` excess rod if forced inside vertices |
+| C¹ inscribed fillet (`R_bend = 12 mm`, 24 clamped) | `1812.98` | `-167.02` | `2.31 / 4.06` | Accumulates `167 mm` excess rod if forced inside vertices |
+| **Length-matched smooth curve (`α = 0.822`)** | **`1980.00`** | **`0.00`** | **`0.83 / 2.26`** | Exact 2000 mm stock length; max unanchored mark drift `7.36 mm` |
+| Interpolating cubic spline (through all 100 CA) | `2053.54` | `+73.54` | `0.00 / 0.00` | Upper bound (`+73.5 mm` longer than 1980 mm) |
 
-### Verifiable Geometric Landmark Check Distances (Caliper / Ruler QC)
+**Design Requirement for Folding Jigs (Shared Constraint for Independent Implementations):**
+1. **Avoid strictly inscribed continuous grooves:** Forcing a `10 mm` OD rod through `R = 8–10 mm` inside-rounded fillets shortens centerline path length by **`127–151 mm`** (6–7.5 residues), leaving excess stock or misaligning every downstream residue mark.
+2. **Anchor marked residue ticks at discrete CA stations:** Because `1980.00 mm` lies cleanly between the inscribed fillet (`1853 mm`) and cubic spline (`2054 mm`), a smooth rod following the length-matched centerline achieves **`0.83 mm` RMS radial fidelity** (`2.26 mm` max) to the PDB trace. However, without intermediate indexing, regional curvature differences (straight beta strands vs. 190-helix and 220-loop) still produce up to **`7.36 mm` (`0.37` residue)** along-arc mark drift (`3.57 mm` RMS / `7.48 mm` max 3D mark error).
+3. **Required mitigation:** Any folding jig MUST provide explicit **residue-mark registration landmarks** (particularly entering/exiting the `190-Helix` `187–196` and `220-Loop` `214–228`) and allow smooth outward-bow clearance (`~1–2.5 mm`) at turns so the marked `10–1990 mm` ticks stay aligned to their true 3D structural stations.
+
+### 3.3 Continuous Swept-Backbone Clearance Validation
+
+| Continuous Swept-Backbone Model | Min Centerline Dist (mm) | Closest Location / Scope | Air Gap @ `10.0 mm` OD | Air Gap @ `12.5 mm` Max OD |
+|---|---:|---|---:|---:|
+| Continuous line segments (`|i-j| >= 3`) | **`21.08`** | `seg(191-192) vs seg(195-196)` | **`+11.08 mm`** | **`+8.58 mm`** |
+| Near-turn continuous segments (`|i-j| == 2`) | **`19.79`** | `seg(222-223) vs seg(224-225)` | **`+9.79 mm`** | **`+7.29 mm`** |
+| Continuous C¹ fillet (`R=8 mm`, `Δs >= 45 mm`) | **`21.62`** | Non-local continuous sweep | **`+11.62 mm`** | **`+9.12 mm`** |
+| **Length-matched `1980 mm` curve (`Δs >= 45 mm`)** | **`21.04`** | Non-local continuous sweep | **`+11.04 mm`** | **`+8.54 mm`** |
+| Interpolating cubic spline (`Δs >= 45 mm`) | **`20.26`** | Non-local continuous sweep | **`+10.26 mm`** | **`+7.76 mm`** |
+
+Result: **Zero swept-backbone self-collision** across every continuous centerline model and across the entire rule-permitted diameter envelope (`7.5–12.5 mm` OD; worst-case air gap `>= +7.29 mm` even at `12.5 mm` OD).
+
+### 3.4 Secondary Structure & Verifiable Caliper Landmarks
+
 | Landmark Pair | PDB Distance (Å) | Physical Target (mm) | Verification Purpose |
-|---|---|---|---|
+|---|---:|---:|---|
 | `TRP153` ↔ `VAL252` | `4.436` | **`23.35`** | N-to-C terminus closure check |
 | `THR187` ↔ `GLN196` | `12.528` | **`65.94`** | 190-Helix axial span (THR187–GLN196) |
 | `TRP153` ↔ `ASP190` | `14.198` | **`74.73`** | N-terminus to 190-Helix midpoint |
 | `TRP153` ↔ `CYS220` | `20.178` | **`106.20`** | N-terminus to 220-Loop CYS220 |
-| `ASP190` ↔ `CYS220` | `13.743` | **`72.33`** | Sialic-acid binding pocket opening (190-helix to 220-loop) |
+| `ASP190` ↔ `CYS220` | `13.743` | **`72.33`** | Sialic-acid pocket opening (190-helix to 220-loop) |
 | `CYS205` ↔ `CYS220` | `28.995` | **`152.60`** | Monomer-A span between trimer disulfide sites CYS205 & CYS220 |
 | `LEU164` ↔ `ILE169` | `17.056` | **`89.77`** | Beta strand J1 span |
 | `GLU175` ↔ `HIS184` | `29.374` | **`154.60`** | Longest beta strand (G3/H3) span |
@@ -90,45 +101,33 @@ Counts from official `HELIX`/`SHEET` records (`3UBE-edited.pdb` & `3UBE.cif`, id
 | `GLU175` ↔ `CYS220` | `36.408` | **`191.62`** | Long-axis end-to-end check across sheet & pocket |
 
 ---
+
 ## 4. Reference Visualizations
-- **Orthogonal & 3D Isometric Views with 50 mm Calibration Scale:** [orthogonal_views.png](file:///Users/thefermentedone/sciolypmo/renders/neon/orthogonal_views.png)
-- **Enlarged Difficult Turns (190-Helix, 220-Loop, Tail Hairpins) & Stock Drift Plot:** [enlarged_turns_and_landmarks.png](file:///Users/thefermentedone/sciolypmo/renders/neon/enlarged_turns_and_landmarks.png)
-- **2000 mm Linear Backbone Marking & Secondary-Structure Strip Map:** [ruler_folding_map.png](file:///Users/thefermentedone/sciolypmo/renders/neon/ruler_folding_map.png)
+
+- **Orthogonal & 3D Isometric Views with 50 mm Calibration Scale:** [orthogonal_views.png](../../renders/neon/orthogonal_views.png)
+- **Enlarged Difficult Turns & Linear Stock Drift:** [enlarged_turns_and_landmarks.png](../../renders/neon/enlarged_turns_and_landmarks.png)
+- **2000 mm Linear Backbone Marking Strip Map:** [ruler_folding_map.png](../../renders/neon/ruler_folding_map.png)
 
 ---
-## 5. Source-Grounded Educational Display Specification & Color Separation Policy
-Machine-readable manifest: [feature_manifest.json](file:///Users/thefermentedone/sciolypmo/data/neon/feature_manifest.json)
 
-### 5.1 Official Color Key & Visual Separation Policy
-- **Backbone (`R2 3.Part I.a`):** Primarily **gray** flexible material (`7.5–12.5 mm` OD). Do *not* wrap the entire backbone in yellow/pink sleeves (which conflicts with 'primarily gray' and blurs C-alpha property markers).
-- **Terminal Endcaps (`S2 Module 3`, `R3 Q4`):** **Blue** at `TRP 153` (N-terminus), **Red** at `VAL 252` (C-terminus).
-- **C-Alpha Sidechain Chemical Property Markers (`R2 3.Part I.d`):** Placed **only** on C-alpha positions whose sidechains are explicitly displayed: **Yellow** = hydrophobic (`A, V, I, L, M, F, W, P, G*`), **White** = hydrophilic (`S, T, N, Q, Y`), **Red** = acidic (`D, E`), **Blue** = basic (`K, R, H`), **Green** = cysteine (`C`). *(Note: Glycine classification varies in some curricula between neutral/hydrophobic; flag if any Gly sidechain is ever selected.)*
-- **Atom-Element Separation Rule:** Printed molecular additions (e.g., sialic acid analog or approved sidechains) keep their distal atoms visually distinct from backbone C-alpha property bands: the sialic acid analog is monochrome **green** (matching sponsor Fig. `7-2.jpg`, with white PLA + green paint marker fallback), and any approved sidechain displays its chemical-property collar directly on the gray backbone C-alpha while distal heavy atoms use neutral gray/CPK tip coding.
+## 5. Source-Grounded Display Manifest & Draft Legend
 
-### 5.2 Ranked Display Feature Manifest Summary
-| Rank | ID | Feature | Source Locator | Status | Color / Material | Qty |
-|---|---|---|---|---|---|---|
-| 1 | `F01` | Alpha-carbon backbone (Chain A, TRP 153 to VAL 252) | 2027 Div C Rules Manual p. C48 (3.Part I.a); Official Clarification R3 Q3 & Q5 | `rule_required_approved_scope` | Gray (flexible backbone stock; NOT 3D-printed) | 1 |
-| 2 | `F02` | N-terminus endcap (TRP 153) | 3DMD Module 3 (Annotating Sequence); primary.html; Official Clarification R3 Q4 (3D-printed endcaps permitted) | `rule_and_sponsor_required_generic` | Blue PLA (available in inventory) | 1 |
-| 3 | `F03` | C-terminus endcap (VAL 252) | 3DMD Module 3 (Annotating Sequence); primary.html; Official Clarification R3 Q4 (3D-printed endcaps permitted) | `rule_and_sponsor_required_generic` | Red PLA (available in inventory) | 1 |
-| 4 | `F04` | C-alpha sidechain chemical property annotation markers | 2027 Div C Rules Manual p. C48 (3.Part I.d) | `rule_required_generic_hardware` | Yellow=hydrophobic, White=hydrophilic, Red=acidic, Blue=basic, Green=cysteine (paint-marker fallback on white/gray clips if yellow/green PLA not delivered) | Matched 1:1 to approved displayed sidechains (default generic test batch: 10 clips) |
-| 5 | `F05` | Bound sialic acid sugar / receptor analog (Chain M: SIA4 or full GAL1-NAG2-GAL3-SIA4) | 3DMD Module 3 ('The Sialic Acid Sugar' & 'Prebuild Creative Additions'); Module 3 Figure 7-2.jpg; coordinates directly in 3UBE-edited.pdb & 3UBE.cif Chain M | `source_grounded_pending_user_approval` | Green PLA (matches Module 3 Fig 7-2; fallback: white PLA colored with green paint marker if green PLA unavailable) | 1 |
-| 6 | `F06` | Trimer-stabilizing cysteine sidechains (CYS 205 and CYS 220) | 3DMD Module 3 ('Trimer Cysteine Sidechains' & Figure 10-1.jpg labeled 'Cysteine 205 and Cysteine 220'); 3UBE-edited.pdb SSBOND 5 (CYS A 205 - CYS C 220) & SSBOND 6 (CYS A 220 - CYS E 205) | `source_grounded_pending_user_approval` | Green C-alpha property collar (cysteine) + gray/yellow-tipped sidechain stick (sulfur yellow or paint-marker dot) | 2 |
-| 7 | `F07` | Named structural landmarks: 190-Helix (THR 187-GLN 196) and 220-Loop (214-228) | 3DMD Module 3 Figure 9.jpg (explicitly labeled '190 Helix' and '220 Loop'); deposited HELIX 3 (187-196) in 3UBE-edited.pdb | `source_grounded_pending_user_approval` | Black/white embossed clip tags (available PLA; avoids conflicting with C-alpha chemical-property colors) | 2 |
-| 8 | `F08` | Sialic-acid-binding sidechains (specific residues NOT named on sponsor web pages) | 3DMD Module 3 ('The Sialic Acid Binding Sidechains' & Fig 8-4.jpg; refers students to Figs 1-2 of Xu et al. 2012, not independently mined here) | `placeholder_pending_human_review` | Rule 3.Part I.d C-alpha property collar + CPK/distinct sidechain stick (TBD) | 0 |
-| 9 | `F09` | Antigenic drift / pandemic variation sites (specific residues NOT named on sponsor web pages) | 3DMD Module 3 ('Antigenic Drift Regions'; refers students to Fig 5 of Xu et al. 2012, not independently mined here) | `placeholder_pending_human_review` | TBD | 0 |
-| 10 | `F10` | General protein-folding chemistry examples (hydrophobic core / hydrophilic shell / salt bridges) | 3DMD Module 3 ('Prebuild Creative Additions'); exampleScoringRubric.pdf (illustrative on 1QYS only) | `placeholder_pending_human_review` | Rule 3.Part I.d C-alpha property key | 0 |
+Machine-readable manifest: [feature_manifest.json](../../data/neon/feature_manifest.json)
 
-### 5.3 Rejected / Excluded Features
-- **3D-printed segments inside or replacing the submitted alpha-carbon backbone** — *Rejected:* Explicitly prohibited by 2027 Div C Rules Manual p. C48 (3.Part I.b).
-- **Full-length non-gray color sleeves covering the entire backbone (e.g., painting all beta strands yellow and helix pink)** — *Rejected:* Conflicts with Rule 3.Part I.a ('The backbone should primarily be gray') and creates ambiguity with Rule 3.Part I.d C-alpha sidechain property colors (yellow = hydrophobic, red = acidic).
-- **Independently literature-mined functional residues, mutation-effect annotations, or receptor-specificity predictions** — *Rejected:* Explicitly excluded by project mission boundaries (NEON_HANDOFF.md); must be reviewed and selected by students/humans.
-- **Permanent rigid display base or internal wire cage bolted to the model** — *Rejected:* Conflicts with Rule 3.Part I.g requiring judges to remove the model from any support, pick it up, and rotate it unobstructed from any angle.
-- **Adhesive-glued attachments on silicone/rubber backbone tubing** — *Rejected:* Unreliable bond on silicone/TPE and risks detachment during judge handling; mechanical slip-on / snap-fit clips are used instead.
+| Rank | ID | Feature | Status | Color / Material | Qty |
+|---:|---|---|---|---|---|
+| 1 | `F01` | Alpha-carbon backbone (Chain A, TRP 153 to VAL 252) | `rule_required_approved_scope` | Gray (flexible backbone stock; NOT 3D-printed) | 1 |
+| 2 | `F02` | N-terminus endcap (TRP 153) | `rule_and_sponsor_required_generic` | Blue PLA (available in inventory) | 1 |
+| 3 | `F03` | C-terminus endcap (VAL 252) | `rule_and_sponsor_required_generic` | Red PLA (available in inventory) | 1 |
+| 4 | `F04` | C-alpha sidechain chemical property annotation markers | `rule_required_generic_hardware` | Yellow=hydrophobic, White=hydrophilic, Red=acidic, Blue=basic, Green=cysteine (paint-marker fallback on white/gray clips if yellow/green PLA not delivered) | Matched 1:1 to approved displayed sidechains (default generic test batch: 10 clips) |
+| 5 | `F05` | Bound sialic acid sugar / receptor analog (Chain M: SIA4 or full GAL1-NAG2-GAL3-SIA4) | `approved_for_manufacturing` | Green PLA (matches Module 3 Fig 7-2; fallback: white PLA colored with green paint marker if green PLA unavailable) | 1 |
+| 6 | `F06` | Trimer-stabilizing cysteine sidechains (CYS 205 and CYS 220) | `approved_for_manufacturing` | Green C-alpha property collar (cysteine) + gray/yellow-tipped sidechain stick (sulfur yellow or paint-marker dot) | 2 |
+| 7 | `F07` | Named structural landmarks: 190-Helix (THR 187-GLN 196) and 220-Loop (214-228) | `approved_for_manufacturing` | Black/white embossed clip tags (available PLA; avoids conflicting with C-alpha chemical-property colors) | 2 |
+| 8 | `F08` | Sialic-acid-binding sidechains (specific residues NOT named on sponsor web pages) | `placeholder_pending_human_review` | Rule 3.Part I.d C-alpha property collar + CPK/distinct sidechain stick (TBD) | 0 |
+| 9 | `F09` | Antigenic drift / pandemic variation sites (specific residues NOT named on sponsor web pages) | `placeholder_pending_human_review` | TBD | 0 |
+| 10 | `F10` | General protein-folding chemistry examples (hydrophobic core / hydrophilic shell / salt bridges) | `placeholder_pending_human_review` | Rule 3.Part I.d C-alpha property key | 0 |
 
----
-## 6. Draft Model Description Legend (8.5" × 5.5" Half-Letter, Three-Column Format)
-Per `R2 3.Part I.e` (p. C48) and sponsor Figure `20.jpg`, print landscape on **8.5" × 5.5"** paper using these exact column headings:
+### Draft 8.5" × 5.5" Three-Column Model Description Legend (`R2 3.Part I.e`)
 
 | What is displayed? | How is it displayed? | Why is it displayed? |
 |---|---|---|
@@ -136,25 +135,28 @@ Per `R2 3.Part I.e` (p. C48) and sponsor Figure `20.jpg`, print landscape on **8
 | N-terminus (Trp153) | Blue 3D-printed endcap on the start of the gray backbone | Identifies the amino-terminal start (residue 153) and directional orientation of the polypeptide chain |
 | C-terminus (Val252) | Red 3D-printed endcap on the end of the gray backbone | Identifies the carboxyl-terminal end (residue 252) of the modeled chain segment |
 | Amino acid sidechain chemical properties | Color-coded C-alpha bands at displayed sidechain positions (yellow hydrophobic, white hydrophilic, red acidic, blue basic, green cysteine) | Annotates each displayed sidechain's chemical class on the alpha-carbon backbone per event rules |
-| Sialic acid sugar analog (3UBE chain M) [PENDING APPROVAL] | Green 3D-printed stick model positioned in the binding pocket via two gray clips | Shows the host-cell sialic acid sugar bound by influenza hemagglutinin during viral attachment (3DMD Module 1 & Module 3) |
-| Cysteine 205 and Cysteine 220 sidechains [PENDING APPROVAL] | Green C-alpha property collars with 3D-printed sulfur-tipped sidechain pegs at residues 205 and 220 | Highlights the cysteine residues identified in 3DMD Module 3 that form inter-chain disulfide bonds helping stabilize the hemagglutinin trimer quaternary structure |
-| 190-Helix (187-196) and 220-Loop (214-228) [PENDING APPROVAL] | Compact black-and-white clipped landmark tags marking the helix and loop flanking the binding site | Identifies the two named structural elements highlighted in 3DMD Module 3 that border the sialic acid binding pocket |
+| Sialic acid sugar analog (3UBE chain M) | Green 3D-printed stick model positioned in the binding pocket via two gray PETG clips | Shows the host-cell sialic acid sugar bound by influenza hemagglutinin during viral attachment (3DMD Module 1 & Module 3) |
+| Cysteine 205 and Cysteine 220 sidechains | Green C-alpha property collars with 3D-printed sulfur-tipped sidechain pegs at residues 205 and 220 | Highlights the cysteine residues identified in 3DMD Module 3 that form inter-chain disulfide bonds helping stabilize the hemagglutinin trimer quaternary structure |
+| 190-Helix (187-196) and 220-Loop (214-228) | Compact black-and-white clipped landmark tags marking the helix and loop flanking the binding site | Identifies the two named structural elements highlighted in 3DMD Module 3 that border the sialic acid binding pocket |
 | [PENDING HUMAN REVIEW — Sialic-acid-binding sidechains] | [PENDING — to be populated after student team selects residues from official study materials] | [PENDING — source-supported explanation to be verified by students] |
 | [PENDING HUMAN REVIEW — Antigenic drift loop annotations] | [PENDING] | [PENDING] |
 | [PENDING HUMAN REVIEW — Optional folding-chemistry sidechains] | [PENDING] | [PENDING] |
 
 ---
-## 7. HARD REVIEW GATE — Outstanding Human Decisions Required Before Finalizing Residue-Specific Pieces
-Per `NEON_HANDOFF.md`, **no residue-specific printed additions are finalized** until explicit user approval on the following items:
-1. **Sialic Acid Sugar (`F05`, Chain M):** Should we print the full 4-sugar `Chain M` oligosaccharide (`GAL1–NAG2–GAL3–SIA4`, 57 atoms, matching Module 3 Fig. `7-2.jpg`) or only the terminal sialic acid monosaccharide (`SIA 4`, 20 atoms)?
-2. **Trimer Cysteines (`F06`, `CYS 205` & `CYS 220`):** Approve printing the two sulfur-tipped cysteine sidechain pegs (explicitly named in Module 3 Fig. `10-1.jpg` and verified in PDB `SSBOND 5 & 6`)?
-3. **190-Helix & 220-Loop Tags (`F07`):** Include small black/white clipped landmark tags (`190-HELIX`, `220-LOOP`) or keep the backbone untagged and describe those elements solely on the legend?
-4. **Paper-Referenced Sidechains (`F08` Sialic-Acid Binding, `F09` Antigenic Drift, `F10` Folding Chemistry):** Which specific residues (if any) has the student team chosen from their own study of the official references? Provide the approved residue list before any residue-specific CAD models are generated.
-5. **Filament / Material Confirmation:** Confirm measured OD of the chosen backbone stock (`7.5–12.5 mm`), P1S `0.4 mm` nozzle assumption, and whether yellow/green PLA will arrive in time (otherwise we use the documented white/gray PLA + paint-marker fallback).
+
+## 6. Remaining Assumptions & Unresolved Engineering Constraints
+
+- **Backbone stock OD, stiffness & springback (unmeasured):** Final stock (Gear Tie spool, 10 mm foam-coated wire, or 9.525 mm silicone-sheathed armature wire) is not yet physically measured; all CAD must remain parametric across `7.5–12.5 mm` OD and begin with fit coupons.
+- **Printer hardware assumption:** Bambu Lab P1S with standard `0.4 mm` nozzle assumed; confirm before slicing final production plates.
+- **Filament availability:** Red/blue/white/black/gray PLA and gray PETG available; yellow and green PLA delivery unconfirmed (paint-marker fallback required on white/gray PLA if delayed).
+- **Pending student feature review (`F08–F10`):** No residue-specific sialic-acid-binding, antigenic-drift, or folding-chemistry sidechains are finalized pending student selection.
+- **`F05` Chain M scope detail:** Full 4-sugar `Chain M` (`GAL1–NAG2–GAL3–SIA4`, 57 atoms, matching sponsor Fig. `7-2.jpg`) vs. terminal `SIA 4` monosaccharide only (`20` atoms) — both options are geometrically documented; final choice can be confirmed during CAD comparison.
 
 ---
-## 8. Complete 100-Residue Reference Table (Chain A, 153–252)
-Machine-readable CSV: [residues.csv](file:///Users/thefermentedone/sciolypmo/data/neon/residues.csv)
+
+## 7. Complete 100-Residue Reference Table (Chain A, 153–252)
+
+Machine-readable CSV: [residues.csv](../../data/neon/residues.csv)
 
 | # | Author | LabelSeq | Res | 1L | Property (Rule Color) | SS | PDB Record | Phys X (mm) | Phys Y (mm) | Phys Z (mm) | Stock Mark (mm) | Turn (°) |
 |---:|---:|---:|---|---|---|---|---|---:|---:|---:|---:|---:|

@@ -1,8 +1,81 @@
 {
   "edited_pdb_comparison": {
     "performed": true,
+    "chain_A_153_252_atom_count": 812,
     "max_ca_diff_A": 0.0,
-    "max_all_atom_diff_A": 0.0
+    "max_all_atom_diff_A": 0.0,
+    "chain_M_ligand_atom_count": 57,
+    "chain_M_max_atom_diff_A": 0.0,
+    "secondary_structure_mismatch_count": 0,
+    "secondary_structure_exact_match": true,
+    "fragment_disulfides_cif": [
+      [
+        "A",
+        205,
+        "C",
+        220
+      ],
+      [
+        "A",
+        220,
+        "E",
+        205
+      ]
+    ],
+    "fragment_disulfides_edited": [
+      [
+        "A",
+        205,
+        "C",
+        220
+      ],
+      [
+        "A",
+        220,
+        "E",
+        205
+      ]
+    ],
+    "fragment_disulfides_exact_match": true,
+    "edited_pdb_chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "M",
+      "N",
+      "O"
+    ],
+    "public_cif_chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R"
+    ]
+  },
+  "numbering_reconciliation": {
+    "author_153_res_name": "TRP",
+    "author_153_label_seq_id": 152,
+    "author_154_res_name": "LEU",
+    "author_154_label_seq_id": 153,
+    "author_252_res_name": "VAL",
+    "author_252_label_seq_id": 251
   },
   "ca_bounding_box_mm": {
     "min": [
@@ -58,6 +131,130 @@
       10.0
     ]
   },
+  "continuous_rounded_backbone_analysis": {
+    "corner_filleted_C1_cases": [
+      {
+        "target_bend_radius_mm": 6.0,
+        "effective_radius_min_mm": 6.0,
+        "clamped_vertex_count": 0,
+        "continuous_arc_length_mm": 1884.51,
+        "delta_vs_polygonal_chord_mm": -94.23,
+        "delta_vs_1980mm_nominal_mm": -95.49,
+        "vertex_deviation_rms_mm": 1.35,
+        "vertex_deviation_max_mm": 3.08
+      },
+      {
+        "target_bend_radius_mm": 8.0,
+        "effective_radius_min_mm": 7.91,
+        "clamped_vertex_count": 1,
+        "continuous_arc_length_mm": 1853.16,
+        "delta_vs_polygonal_chord_mm": -125.59,
+        "delta_vs_1980mm_nominal_mm": -126.84,
+        "vertex_deviation_rms_mm": 1.8,
+        "vertex_deviation_max_mm": 4.06
+      },
+      {
+        "target_bend_radius_mm": 10.0,
+        "effective_radius_min_mm": 7.91,
+        "clamped_vertex_count": 16,
+        "continuous_arc_length_mm": 1828.62,
+        "delta_vs_polygonal_chord_mm": -150.13,
+        "delta_vs_1980mm_nominal_mm": -151.38,
+        "vertex_deviation_rms_mm": 2.13,
+        "vertex_deviation_max_mm": 4.06
+      },
+      {
+        "target_bend_radius_mm": 12.0,
+        "effective_radius_min_mm": 7.91,
+        "clamped_vertex_count": 24,
+        "continuous_arc_length_mm": 1812.98,
+        "delta_vs_polygonal_chord_mm": -165.76,
+        "delta_vs_1980mm_nominal_mm": -167.02,
+        "vertex_deviation_rms_mm": 2.31,
+        "vertex_deviation_max_mm": 4.06
+      }
+    ],
+    "length_matched_1980mm_smooth_curve": {
+      "target_arc_length_mm": 1980.0,
+      "achieved_arc_length_mm": 1980.0,
+      "blend_alpha_between_R8_fillet_and_spline": 0.8215,
+      "radial_deviation_from_ca_rms_mm": 0.83,
+      "radial_deviation_from_ca_max_mm": 2.26,
+      "mark_position_3d_error_rms_mm": 3.57,
+      "mark_position_3d_error_max_mm": 7.48,
+      "along_arc_mark_drift_max_abs_mm": 7.36
+    },
+    "interpolating_cubic_spline": {
+      "spline_arc_length_mm": 2053.54,
+      "delta_vs_polygonal_chord_mm": 74.79,
+      "delta_vs_1980mm_nominal_mm": 73.54,
+      "max_ca_vertex_error_mm": 0.0
+    }
+  },
+  "swept_backbone_clearance": {
+    "non_adjacent_segments_sep_ge_3": {
+      "min_centerline_dist_mm": 21.08,
+      "pair": "seg(191-192) vs seg(195-196)",
+      "seq_sep_segments": 4,
+      "surface_gap_at_8mm_od_mm": 13.08,
+      "surface_gap_at_10mm_od_mm": 11.08,
+      "surface_gap_at_12_5mm_od_mm": 8.58,
+      "top_5_closest": [
+        {
+          "pair": "seg(191-192) vs seg(195-196)",
+          "centerline_dist_mm": 21.08,
+          "gap_at_10mm_od_mm": 11.08,
+          "gap_at_12_5mm_od_mm": 8.58
+        },
+        {
+          "pair": "seg(192-193) vs seg(195-196)",
+          "centerline_dist_mm": 21.08,
+          "gap_at_10mm_od_mm": 11.08,
+          "gap_at_12_5mm_od_mm": 8.58
+        },
+        {
+          "pair": "seg(191-192) vs seg(196-197)",
+          "centerline_dist_mm": 21.17,
+          "gap_at_10mm_od_mm": 11.17,
+          "gap_at_12_5mm_od_mm": 8.67
+        },
+        {
+          "pair": "seg(192-193) vs seg(196-197)",
+          "centerline_dist_mm": 21.17,
+          "gap_at_10mm_od_mm": 11.17,
+          "gap_at_12_5mm_od_mm": 8.67
+        },
+        {
+          "pair": "seg(204-205) vs seg(209-210)",
+          "centerline_dist_mm": 21.4,
+          "gap_at_10mm_od_mm": 11.4,
+          "gap_at_12_5mm_od_mm": 8.9
+        }
+      ]
+    },
+    "near_turn_segments_sep_eq_2": {
+      "note": "Segments separated by 1 intervening 20 mm residue segment (tight local U-turns/helix turns).",
+      "min_centerline_dist_mm": 19.79,
+      "pair": "seg(222-223) vs seg(224-225)",
+      "surface_gap_at_10mm_od_mm": 9.79,
+      "surface_gap_at_12_5mm_od_mm": 7.29
+    },
+    "filleted_R8mm_continuous_curve_nonlocal_sep_ge_45mm": {
+      "min_centerline_dist_mm": 21.62,
+      "surface_gap_at_10mm_od_mm": 11.62,
+      "surface_gap_at_12_5mm_od_mm": 9.12
+    },
+    "length_matched_1980mm_curve_nonlocal_sep_ge_45mm": {
+      "min_centerline_dist_mm": 21.04,
+      "surface_gap_at_10mm_od_mm": 11.04,
+      "surface_gap_at_12_5mm_od_mm": 8.54
+    },
+    "interpolating_spline_curve_nonlocal_sep_ge_45mm": {
+      "min_centerline_dist_mm": 20.26,
+      "surface_gap_at_10mm_od_mm": 10.26,
+      "surface_gap_at_12_5mm_od_mm": 7.76
+    }
+  },
   "helix_187_196_chirality_check": {
     "ca_dihedrals_pdb_deg": [
       57.28,
@@ -77,7 +274,7 @@
       32.71,
       10.4
     ],
-    "handedness": "right-handed (all CA-CA-CA-CA dihedrals positive, ~+45 to +55 deg)"
+    "handedness": "right-handed (all CA-CA-CA-CA dihedrals positive)"
   },
   "secondary_structure_segments": [
     {

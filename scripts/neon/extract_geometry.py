@@ -3,6 +3,13 @@
 target structure (PDB 3UBE, chain A, author residues 153-252) into the shared
 physical manufacturing coordinate system (mm).
 
+Reproducibly verifies:
+  - Chain A author residues 153-252 (all 812 heavy atoms) vs optional 3UBE-edited.pdb
+  - Chain M sialic-acid analog (all 57 heavy atoms) vs optional 3UBE-edited.pdb
+  - Deposited HELIX/SHEET secondary-structure assignments on 153-252 vs optional 3UBE-edited.pdb
+  - Continuous rounded-bend (C1 fillet) and interpolating cubic-spline backbone arc lengths
+  - Continuous swept-backbone segment-to-segment and filleted-curve clearances at 8-12.5 mm OD
+
 Outputs:
   - data/neon/residues.csv
   - data/neon/coordinate_transform.json
@@ -22,6 +29,7 @@ from typing import Any
 
 import gemmi
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 SCALE_MM_PER_ANGSTROM = 20.0 / 3.8  # 5.263157894736842 mm/A
 NOMINAL_STEP_MM = 20.0
@@ -32,7 +40,6 @@ TARGET_CHAIN = "A"
 
 # Rule 3.Part I.d chemical property classification (2027 Div C Rules Manual, p. C48)
 AA_INFO: dict[str, tuple[str, str, str]] = {
-    # 3-letter: (1-letter, property_class, rule_color)
     "ALA": ("A", "hydrophobic", "yellow"),
     "VAL": ("V", "hydrophobic", "yellow"),
     "ILE": ("I", "hydrophobic", "yellow"),
@@ -41,7 +48,7 @@ AA_INFO: dict[str, tuple[str, str, str]] = {
     "PHE": ("F", "hydrophobic", "yellow"),
     "TRP": ("W", "hydrophobic", "yellow"),
     "PRO": ("P", "hydrophobic", "yellow"),
-    "GLY": ("G", "hydrophobic", "yellow"),  # Note: Glycine often classed hydrophobic/neutral; flagged in spec
+    "GLY": ("G", "hydrophobic", "yellow"),
     "SER": ("S", "hydrophilic", "white"),
     "THR": ("T", "hydrophilic", "white"),
     "ASN": ("N", "hydrophilic", "white"),
@@ -67,7 +74,6 @@ def extract_secondary_structure(st: gemmi.Structure, chain: str) -> dict[int, tu
         for st_idx, strand in enumerate(s.strands, start=1):
             if strand.start.chain_name == chain and strand.end.chain_name == chain:
                 for r in range(strand.start.res_id.seqid.num, strand.end.res_id.seqid.num + 1):
-                    # Preserve earlier sheet tag if shared by sheet G and H (e.g. 175-184)
                     if r not in ss:
                         ss[r] = ("E", f"SHEET_{s.name}_{st_idx}")
                     else:
@@ -78,13 +84,7 @@ def extract_secondary_structure(st: gemmi.Structure, chain: str) -> dict[int, tu
 
 
 def compute_pca_frame(ca_pdb: np.ndarray, res_nums: list[int]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Build a deterministic right-handed rigid transform from PDB Å to physical mm.
-
-    +X: 1st principal axis oriented toward residue 190 (190-helix / sialic acid pocket).
-    +Y: 2nd principal axis oriented toward residue 220 (220-loop).
-    +Z: X x Y (det(R) = +1, preserves chirality / right-handed alpha helix).
-    Origin in mm: shifted so physical bounding box minimum is (0, 0, 0).
-    """
+    """Build a deterministic right-handed rigid transform from PDB A to physical mm."""
     centroid = ca_pdb.mean(axis=0)
     centered = ca_pdb - centroid
     _, _, vt = np.linalg.svd(centered, full_matrices=False)
@@ -100,22 +100,20 @@ def compute_pca_frame(ca_pdb: np.ndarray, res_nums: list[int]) -> tuple[np.ndarr
     if float(np.dot(centered[idx_220], y_axis)) < 0:
         y_axis = -y_axis
 
-    # Re-orthogonalize and enforce strict right-handedness
     x_axis = x_axis / np.linalg.norm(x_axis)
     y_axis = y_axis - np.dot(y_axis, x_axis) * x_axis
     y_axis = y_axis / np.linalg.norm(y_axis)
     z_axis = np.cross(x_axis, y_axis)
     z_axis = z_axis / np.linalg.norm(z_axis)
 
-    R = np.vstack([x_axis, y_axis, z_axis])  # rows are new basis vectors in PDB coords
+    R = np.vstack([x_axis, y_axis, z_axis])
     det_r = float(np.linalg.det(R))
     if abs(det_r - 1.0) > 1e-12:
         raise RuntimeError(f"Rotation matrix determinant is not +1: {det_r}")
 
     ca_rot_mm = SCALE_MM_PER_ANGSTROM * (centered @ R.T)
     min_corner = ca_rot_mm.min(axis=0)
-    t_mm = -min_corner  # translation after scaling & rotating centered coords
-    # Combined affine offset: p_mm = s * (R @ p_pdb) + b_mm
+    t_mm = -min_corner
     b_mm = t_mm - SCALE_MM_PER_ANGSTROM * (R @ centroid)
     return R, centroid, b_mm
 
@@ -135,9 +133,7 @@ def dihedral_deg(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray, p3: np.ndarray)
     b1 = b1 / np.linalg.norm(b1)
     v = b0 - np.dot(b0, b1) * b1
     w = b2 - np.dot(b2, b1) * b1
-    x = np.dot(v, w)
-    y = np.dot(np.cross(b1, v), w)
-    return math.degrees(math.atan2(y, x))
+    return math.degrees(math.atan2(np.dot(np.cross(b1, v), w), np.dot(v, w)))
 
 
 def circumradius(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray) -> float:
@@ -148,6 +144,291 @@ def circumradius(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray) -> float:
     if cross_norm < 1e-9:
         return float("inf")
     return (a * b * c) / (2.0 * cross_norm)
+
+
+def seg_to_seg_distance(p1: np.ndarray, q1: np.ndarray, p2: np.ndarray, q2: np.ndarray) -> float:
+    """Exact minimum Euclidean distance between two 3D line segments [p1,q1] and [p2,q2]."""
+    d1 = q1 - p1
+    d2 = q2 - p2
+    r = p1 - p2
+    a = float(np.dot(d1, d1))
+    e = float(np.dot(d2, d2))
+    f = float(np.dot(d2, r))
+    eps = 1e-12
+    if a <= eps and e <= eps:
+        return float(np.linalg.norm(p1 - p2))
+    if a <= eps:
+        s = 0.0
+        t = float(np.clip(f / e, 0.0, 1.0))
+    else:
+        c = float(np.dot(d1, r))
+        if e <= eps:
+            t = 0.0
+            s = float(np.clip(-c / a, 0.0, 1.0))
+        else:
+            b = float(np.dot(d1, d2))
+            denom = a * e - b * b
+            if denom != 0.0:
+                s = float(np.clip((b * f - c * e) / denom, 0.0, 1.0))
+            else:
+                s = 0.0
+            t = (b * s + f) / e
+            if t < 0.0:
+                t = 0.0
+                s = float(np.clip(-c / a, 0.0, 1.0))
+            elif t > 1.0:
+                t = 1.0
+                s = float(np.clip((b - c) / a, 0.0, 1.0))
+    c1 = p1 + s * d1
+    c2 = p2 + t * d2
+    return float(np.linalg.norm(c1 - c2))
+
+
+def analyze_filleted_backbone(pts: np.ndarray, bend_radius_mm: float, samples_per_arc: int = 8) -> dict[str, Any]:
+    """Compute exact C1 circular-arc corner-filleted centerline for a target bend radius."""
+    n = len(pts)
+    seg_vecs = np.diff(pts, axis=0)
+    seg_lens = np.linalg.norm(seg_vecs, axis=1)
+    seg_dirs = seg_vecs / seg_lens[:, None]
+
+    # Tangent trim distance at each interior vertex i=1..n-2
+    trim = np.zeros(n, dtype=float)
+    r_eff = np.zeros(n, dtype=float)
+    theta = np.zeros(n, dtype=float)
+    vertex_dev = np.zeros(n, dtype=float)
+    for i in range(1, n - 1):
+        cos_th = float(np.clip(np.dot(seg_dirs[i - 1], seg_dirs[i]), -1.0, 1.0))
+        th = math.acos(cos_th)  # exterior turning angle in [0, pi]
+        theta[i] = th
+        if th < 1e-6:
+            continue
+        tan_half = math.tan(0.5 * th)
+        max_trim = 0.45 * min(seg_lens[i - 1], seg_lens[i])
+        t_req = bend_radius_mm * tan_half
+        t_use = min(t_req, max_trim)
+        r_use = t_use / tan_half
+        trim[i] = t_use
+        r_eff[i] = r_use
+        # Radial distance from sharp CA vertex to midpoint of circular fillet arc
+        vertex_dev[i] = r_use * (1.0 / math.cos(0.5 * th) - 1.0)
+
+    # Build sampled C1 curve and exact analytical arc length
+    curve_pts = [pts[0]]
+    arc_len = 0.0
+    for i in range(n - 1):
+        p_start = pts[i] + trim[i] * seg_dirs[i]
+        p_end = pts[i + 1] - trim[i + 1] * seg_dirs[i]
+        straight_len = float(np.linalg.norm(p_end - p_start))
+        arc_len += straight_len
+        if i == 0:
+            curve_pts.append(p_end)
+        else:
+            curve_pts.append(p_start)
+            curve_pts.append(p_end)
+
+        # Add circular fillet arc at vertex i+1
+        if i + 1 < n - 1 and theta[i + 1] > 1e-6 and r_eff[i + 1] > 1e-6:
+            j = i + 1
+            th = theta[j]
+            arc_len += r_eff[j] * th
+            # Arc center lies along interior angle bisector
+            u_in = -seg_dirs[j - 1]
+            u_out = seg_dirs[j]
+            bis = u_in + u_out
+            bis = bis / np.linalg.norm(bis)
+            center = pts[j] + (r_eff[j] / math.cos(0.5 * th)) * bis
+            p_a = pts[j] - trim[j] * seg_dirs[j - 1]
+            p_b = pts[j] + trim[j] * seg_dirs[j]
+            va = p_a - center
+            vb = p_b - center
+            # Orthonormal basis in fillet plane
+            e1 = va / np.linalg.norm(va)
+            vb_perp = vb - np.dot(vb, e1) * e1
+            e2 = vb_perp / np.linalg.norm(vb_perp)
+            for k in range(1, samples_per_arc):
+                ang = th * (k / samples_per_arc)
+                curve_pts.append(center + r_eff[j] * (math.cos(ang) * e1 + math.sin(ang) * e2))
+
+    curve_pts.append(pts[-1])
+    curve = np.vstack(curve_pts)
+    poly_len = float(seg_lens.sum())
+    return {
+        "target_bend_radius_mm": bend_radius_mm,
+        "effective_radius_min_mm": round(float(r_eff[1:-1].min()), 2),
+        "clamped_vertex_count": int(np.sum(r_eff[1:-1] < bend_radius_mm - 1e-4)),
+        "continuous_arc_length_mm": round(arc_len, 2),
+        "delta_vs_polygonal_chord_mm": round(arc_len - poly_len, 2),
+        "delta_vs_1980mm_nominal_mm": round(arc_len - 1980.0, 2),
+        "vertex_deviation_rms_mm": round(float(np.sqrt(np.mean(vertex_dev[1:-1] ** 2))), 2),
+        "vertex_deviation_max_mm": round(float(vertex_dev.max()), 2),
+        "curve_points": curve,
+    }
+
+
+def analyze_interpolating_spline(pts: np.ndarray) -> tuple[dict[str, Any], np.ndarray]:
+    """Cubic spline passing strictly through all 100 CA points (upper-bound smooth path length)."""
+    seg_lens = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+    s_param = np.concatenate([[0.0], np.cumsum(seg_lens)])
+    cs = CubicSpline(s_param, pts, bc_type="natural")
+    s_dense = np.linspace(0.0, s_param[-1], 4000)
+    dense_pts = cs(s_dense)
+    spline_len = float(np.sum(np.linalg.norm(np.diff(dense_pts, axis=0), axis=1)))
+    poly_len = float(seg_lens.sum())
+    return (
+        {
+            "spline_arc_length_mm": round(spline_len, 2),
+            "delta_vs_polygonal_chord_mm": round(spline_len - poly_len, 2),
+            "delta_vs_1980mm_nominal_mm": round(spline_len - 1980.0, 2),
+            "max_ca_vertex_error_mm": 0.0,
+        },
+        dense_pts,
+    )
+
+
+def resample_polyline_uniform(curve: np.ndarray, n_samples: int = 1981) -> np.ndarray:
+    """Resample a 3D curve to n_samples uniformly spaced in normalized arc length [0, 1]."""
+    ds = np.linalg.norm(np.diff(curve, axis=0), axis=1)
+    cum = np.concatenate([[0.0], np.cumsum(ds)])
+    u_target = np.linspace(0.0, cum[-1], n_samples)
+    return np.column_stack([np.interp(u_target, cum, curve[:, k]) for k in range(3)])
+
+
+def solve_length_matched_curve(
+    pts: np.ndarray, filleted_curve: np.ndarray, spline_curve: np.ndarray, target_len_mm: float = 1980.0
+) -> tuple[dict[str, Any], np.ndarray]:
+    """Solve convex blend alpha in [0, 1] between inscribed R=8mm fillet and cubic spline
+    such that continuous arc length equals target_len_mm (1980.00 mm = exact 20 mm residue marks).
+    """
+    n_u = 1981  # 1.0 mm nominal step along 1980 mm
+    f_u = resample_polyline_uniform(filleted_curve, n_u)
+    s_u = resample_polyline_uniform(spline_curve, n_u)
+
+    def curve_len(alpha: float) -> tuple[float, np.ndarray]:
+        c = (1.0 - alpha) * f_u + alpha * s_u
+        L = float(np.sum(np.linalg.norm(np.diff(c, axis=0), axis=1)))
+        return L, c
+
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        L_mid, _ = curve_len(mid)
+        if L_mid < target_len_mm:
+            lo = mid
+        else:
+            hi = mid
+    alpha = 0.5 * (lo + hi)
+    L_opt, c_opt = curve_len(alpha)
+
+    # Arc-length coordinate along length-matched curve
+    ds = np.linalg.norm(np.diff(c_opt, axis=0), axis=1)
+    cum_s = np.concatenate([[0.0], np.cumsum(ds)])
+
+    # Evaluate exact residue-mark alignment: at exact stock tick s_mark = 20*i mm on the rod,
+    # how far is the rod centerline from the ideal PDB CA[i] point?
+    mark_s = np.array([20.0 * i for i in range(len(pts))], dtype=float)
+    rod_at_marks = np.column_stack([np.interp(mark_s, cum_s, c_opt[:, k]) for k in range(3)])
+    mark_3d_err = np.linalg.norm(rod_at_marks - pts, axis=1)
+
+    # Also evaluate nearest-point radial deviation from each CA vertex to the continuous curve
+    d_mat = np.linalg.norm(pts[:, None, :] - c_opt[None, :, :], axis=-1)
+    nearest_idx = np.argmin(d_mat, axis=1)
+    radial_dev = d_mat[np.arange(len(pts)), nearest_idx]
+    along_s_drift = cum_s[nearest_idx] - mark_s
+
+    return (
+        {
+            "target_arc_length_mm": target_len_mm,
+            "achieved_arc_length_mm": round(L_opt, 3),
+            "blend_alpha_between_R8_fillet_and_spline": round(alpha, 4),
+            "radial_deviation_from_ca_rms_mm": round(float(np.sqrt(np.mean(radial_dev ** 2))), 2),
+            "radial_deviation_from_ca_max_mm": round(float(radial_dev.max()), 2),
+            "mark_position_3d_error_rms_mm": round(float(np.sqrt(np.mean(mark_3d_err ** 2))), 2),
+            "mark_position_3d_error_max_mm": round(float(mark_3d_err.max()), 2),
+            "along_arc_mark_drift_max_abs_mm": round(float(np.max(np.abs(along_s_drift))), 2),
+        },
+        c_opt,
+    )
+
+
+def min_nonlocal_curve_dist(curve: np.ndarray, min_arc_sep_mm: float = 45.0, step_mm: float = 2.0) -> float:
+    ds = np.linalg.norm(np.diff(curve, axis=0), axis=1)
+    cum_s = np.concatenate([[0.0], np.cumsum(ds)])
+    s_u = np.arange(0.0, cum_s[-1], step_mm)
+    u_pts = np.column_stack([np.interp(s_u, cum_s, curve[:, k]) for k in range(3)])
+    dmat = np.linalg.norm(u_pts[:, None, :] - u_pts[None, :, :], axis=-1)
+    mask = np.abs(s_u[:, None] - s_u[None, :]) >= min_arc_sep_mm
+    return float(dmat[mask].min())
+
+
+def analyze_swept_clearance(
+    pts: np.ndarray,
+    res_nums: list[int],
+    filleted_curve: np.ndarray,
+    matched_curve: np.ndarray,
+    spline_curve: np.ndarray,
+) -> dict[str, Any]:
+    """Continuous segment-to-segment and smooth-curve swept tube clearances."""
+    n_seg = len(pts) - 1
+    seg_pairs_ge3 = []
+    seg_pairs_eq2 = []
+    for i in range(n_seg):
+        for j in range(i + 2, n_seg):
+            d = seg_to_seg_distance(pts[i], pts[i + 1], pts[j], pts[j + 1])
+            rec = (d, res_nums[i], res_nums[i + 1], res_nums[j], res_nums[j + 1], j - i)
+            if j - i >= 3:
+                seg_pairs_ge3.append(rec)
+            else:
+                seg_pairs_eq2.append(rec)
+    seg_pairs_ge3.sort(key=lambda x: x[0])
+    seg_pairs_eq2.sort(key=lambda x: x[0])
+
+    d_fillet = min_nonlocal_curve_dist(filleted_curve, 45.0, 2.0)
+    d_matched = min_nonlocal_curve_dist(matched_curve, 45.0, 2.0)
+    d_spline = min_nonlocal_curve_dist(spline_curve, 45.0, 2.0)
+
+    worst3 = seg_pairs_ge3[0]
+    worst2 = seg_pairs_eq2[0]
+    return {
+        "non_adjacent_segments_sep_ge_3": {
+            "min_centerline_dist_mm": round(worst3[0], 2),
+            "pair": f"seg({worst3[1]}-{worst3[2]}) vs seg({worst3[3]}-{worst3[4]})",
+            "seq_sep_segments": worst3[5],
+            "surface_gap_at_8mm_od_mm": round(worst3[0] - 8.0, 2),
+            "surface_gap_at_10mm_od_mm": round(worst3[0] - 10.0, 2),
+            "surface_gap_at_12_5mm_od_mm": round(worst3[0] - 12.5, 2),
+            "top_5_closest": [
+                {
+                    "pair": f"seg({r[1]}-{r[2]}) vs seg({r[3]}-{r[4]})",
+                    "centerline_dist_mm": round(r[0], 2),
+                    "gap_at_10mm_od_mm": round(r[0] - 10.0, 2),
+                    "gap_at_12_5mm_od_mm": round(r[0] - 12.5, 2),
+                }
+                for r in seg_pairs_ge3[:5]
+            ],
+        },
+        "near_turn_segments_sep_eq_2": {
+            "note": "Segments separated by 1 intervening 20 mm residue segment (tight local U-turns/helix turns).",
+            "min_centerline_dist_mm": round(worst2[0], 2),
+            "pair": f"seg({worst2[1]}-{worst2[2]}) vs seg({worst2[3]}-{worst2[4]})",
+            "surface_gap_at_10mm_od_mm": round(worst2[0] - 10.0, 2),
+            "surface_gap_at_12_5mm_od_mm": round(worst2[0] - 12.5, 2),
+        },
+        "filleted_R8mm_continuous_curve_nonlocal_sep_ge_45mm": {
+            "min_centerline_dist_mm": round(d_fillet, 2),
+            "surface_gap_at_10mm_od_mm": round(d_fillet - 10.0, 2),
+            "surface_gap_at_12_5mm_od_mm": round(d_fillet - 12.5, 2),
+        },
+        "length_matched_1980mm_curve_nonlocal_sep_ge_45mm": {
+            "min_centerline_dist_mm": round(d_matched, 2),
+            "surface_gap_at_10mm_od_mm": round(d_matched - 10.0, 2),
+            "surface_gap_at_12_5mm_od_mm": round(d_matched - 12.5, 2),
+        },
+        "interpolating_spline_curve_nonlocal_sep_ge_45mm": {
+            "min_centerline_dist_mm": round(d_spline, 2),
+            "surface_gap_at_10mm_od_mm": round(d_spline - 10.0, 2),
+            "surface_gap_at_12_5mm_od_mm": round(d_spline - 12.5, 2),
+        },
+    }
 
 
 def main() -> None:
@@ -202,12 +483,13 @@ def main() -> None:
     if res_nums != list(range(START_RES, END_RES + 1)):
         raise RuntimeError("Residue numbering is not contiguous 153..252")
 
-    # Optional direct check against local 3UBE-edited.pdb
+    # Full reproducible verification against local 3UBE-edited.pdb (Chain A 153-252, Chain M, and HELIX/SHEET)
     edited_check: dict[str, Any] = {"performed": False}
     if args.edited_pdb and args.edited_pdb.exists():
         st_ed = gemmi.read_structure(str(args.edited_pdb))
         max_ca_diff = 0.0
         max_all_diff = 0.0
+        n_chain_a_atoms = 0
         for res_cif in chain:
             if res_cif.entity_type == gemmi.EntityType.Polymer and START_RES <= res_cif.seqid.num <= END_RES:
                 res_ed = st_ed[0][TARGET_CHAIN][str(res_cif.seqid)][0]
@@ -219,22 +501,63 @@ def main() -> None:
                     max_all_diff = max(max_all_diff, d)
                     if a.name == "CA":
                         max_ca_diff = max(max_ca_diff, d)
+                    n_chain_a_atoms += 1
+
+        # Compare Chain M ligand atoms
+        max_lig_diff = 0.0
+        n_lig_atoms = 0
+        for r_cif, r_ed in zip(st[0]["M"], st_ed[0]["M"]):
+            assert r_cif.name == r_ed.name and len(r_cif) == len(r_ed)
+            for a1 in r_cif:
+                a2 = r_ed.find_atom(a1.name, a1.altloc)
+                assert a2 is not None
+                max_lig_diff = max(max_lig_diff, a1.pos.dist(a2.pos))
+                n_lig_atoms += 1
+
+        # Compare secondary structure codes on Chain A 153-252
+        ss_ed = extract_secondary_structure(st_ed, TARGET_CHAIN)
+        ss_mismatches = [
+            rn for rn in res_nums if ss_map.get(rn, ("C", "COIL"))[0] != ss_ed.get(rn, ("C", "COIL"))[0]
+        ]
+
+        # Compare SSBOND inter-chain disulfides involving Chain A 153-252 (CYS 205 & CYS 220)
+        def get_disulfides_on_A_fragment(struct: gemmi.Structure) -> list[tuple[str, int, str, int]]:
+            out = []
+            for conn in struct.connections:
+                if conn.type == gemmi.ConnectionType.Disulf:
+                    p1, p2 = conn.partner1, conn.partner2
+                    pair = sorted([(p1.chain_name, p1.res_id.seqid.num), (p2.chain_name, p2.res_id.seqid.num)])
+                    if any(ch == TARGET_CHAIN and START_RES <= rn <= END_RES for ch, rn in pair):
+                        out.append((pair[0][0], pair[0][1], pair[1][0], pair[1][1]))
+            return sorted(out)
+
+        ssb_cif = get_disulfides_on_A_fragment(st)
+        ssb_ed = get_disulfides_on_A_fragment(st_ed)
+
         edited_check = {
             "performed": True,
+            "chain_A_153_252_atom_count": n_chain_a_atoms,
             "max_ca_diff_A": max_ca_diff,
             "max_all_atom_diff_A": max_all_diff,
+            "chain_M_ligand_atom_count": n_lig_atoms,
+            "chain_M_max_atom_diff_A": max_lig_diff,
+            "secondary_structure_mismatch_count": len(ss_mismatches),
+            "secondary_structure_exact_match": len(ss_mismatches) == 0,
+            "fragment_disulfides_cif": ssb_cif,
+            "fragment_disulfides_edited": ssb_ed,
+            "fragment_disulfides_exact_match": ssb_cif == ssb_ed,
+            "edited_pdb_chains": [c.name for c in st_ed[0]],
+            "public_cif_chains": [c.name for c in st[0]],
         }
 
     ca_pdb = np.vstack(ca_pdb_list)
     R, centroid_pdb, b_mm = compute_pca_frame(ca_pdb, res_nums)
     ca_mm = transform_points(ca_pdb, R, b_mm)
 
-    # Verify invertibility & handedness
     ca_roundtrip = inverse_transform_points(ca_mm, R, b_mm)
     roundtrip_err_A = float(np.max(np.linalg.norm(ca_roundtrip - ca_pdb, axis=1)))
     assert roundtrip_err_A < 1e-11, f"Roundtrip error too high: {roundtrip_err_A}"
 
-    # Verify right-handed alpha helix (187-196) signed CA-CA-CA-CA dihedrals (+40 to +70 deg for right-handed alpha helix)
     h_start_idx = res_nums.index(187)
     h_end_idx = res_nums.index(196)
     helix_dihedrals_pdb = [
@@ -247,14 +570,12 @@ def main() -> None:
     ]
     assert all(d > 0 for d in helix_dihedrals_mm), f"Helix dihedrals not right-handed: {helix_dihedrals_mm}"
 
-    # Segment lengths, cumulative arc lengths, bend angles, circumradii
     seg_vecs_A = np.diff(ca_pdb, axis=0)
     seg_lens_A = np.linalg.norm(seg_vecs_A, axis=1)
     seg_lens_mm = seg_lens_A * SCALE_MM_PER_ANGSTROM
 
     cum_phys_mm = np.concatenate([[0.0], np.cumsum(seg_lens_mm)])
     linear_mark_mm = np.array([10.0 + NOMINAL_STEP_MM * i for i in range(100)], dtype=float)
-    # Material distance from first CA center (10 mm mark)
     cum_material_from_153_mm = linear_mark_mm - 10.0
     cum_drift_mm = cum_phys_mm - cum_material_from_153_mm
 
@@ -288,7 +609,19 @@ def main() -> None:
         r["turn_angle_deg"] = round(float(bend_angles_deg[i]), 2) if bend_angles_deg[i] is not None else ""
         r["circumradius_mm"] = round(float(local_radii_mm[i]), 2) if local_radii_mm[i] is not None else ""
 
-    # Closest non-adjacent C-alpha pairs (|i-j| >= 3)
+    # Continuous rounded-bend path length & swept-backbone clearance analyses
+    fillet_cases = []
+    fillet_R8_curve = None
+    for rb in (6.0, 8.0, 10.0, 12.0):
+        res_f = analyze_filleted_backbone(ca_mm, rb)
+        if abs(rb - 8.0) < 1e-6:
+            fillet_R8_curve = res_f["curve_points"]
+        fillet_cases.append({k: v for k, v in res_f.items() if k != "curve_points"})
+    spline_stats, spline_curve = analyze_interpolating_spline(ca_mm)
+    length_matched_stats, matched_curve = solve_length_matched_curve(ca_mm, fillet_R8_curve, spline_curve, 1980.0)
+    swept_clearance = analyze_swept_clearance(ca_mm, res_nums, fillet_R8_curve, matched_curve, spline_curve)
+
+    # Closest non-adjacent discrete CA pairs
     non_adj_pairs = []
     for i in range(100):
         for j in range(i + 3, 100):
@@ -296,7 +629,6 @@ def main() -> None:
             non_adj_pairs.append((d_mm, res_nums[i], res_nums[j], residues[i]["res_name"], residues[j]["res_name"]))
     non_adj_pairs.sort(key=lambda x: x[0])
 
-    # Key geometric landmarks (purely geometric / sponsor-referenced)
     def dist_res(r1: int, r2: int) -> dict[str, Any]:
         i1, i2 = res_nums.index(r1), res_nums.index(r2)
         d_mm = float(np.linalg.norm(ca_mm[i1] - ca_mm[i2]))
@@ -308,21 +640,20 @@ def main() -> None:
         }
 
     landmarks = [
-        dist_res(153, 252),  # N-terminus to C-terminus
-        dist_res(187, 196),  # 190-helix length (CA187 to CA196)
-        dist_res(153, 190),  # N-terminus to 190-helix center
-        dist_res(153, 220),  # N-terminus to Cys220 / 220-loop
-        dist_res(190, 220),  # 190-helix to 220-loop (binding pocket width)
-        dist_res(205, 220),  # Cys205 to Cys220 (trimer disulfide sites on monomer A)
-        dist_res(164, 169),  # Strand J1 length
-        dist_res(175, 184),  # Long beta strand G3/H3 length
-        dist_res(229, 237),  # Beta strand H4 length
-        dist_res(242, 247),  # Beta strand J2 length
-        dist_res(169, 220),  # Beta turn end to 220-loop apex
-        dist_res(175, 220),  # Long-axis span across fold
+        dist_res(153, 252),
+        dist_res(187, 196),
+        dist_res(153, 190),
+        dist_res(153, 220),
+        dist_res(190, 220),
+        dist_res(205, 220),
+        dist_res(164, 169),
+        dist_res(175, 184),
+        dist_res(229, 237),
+        dist_res(242, 247),
+        dist_res(169, 220),
+        dist_res(175, 220),
     ]
 
-    # Extract Chain M oligosaccharide (sialic acid analog LSTc) in physical mm
     lig_atoms = []
     for res in st[0]["M"]:
         for a in res:
@@ -342,7 +673,6 @@ def main() -> None:
     lig_pts_mm = np.array([a["phys_mm"] for a in lig_atoms])
     sia_pts_mm = np.array([a["phys_mm"] for a in lig_atoms if a["res_name"] == "SIA"])
 
-    # Extract CYS 205 and CYS 220 sidechain heavy atoms (CA, CB, SG) in physical mm
     cys_data = {}
     for target_num in (205, 220):
         r_obj = chain[str(target_num)][0]
@@ -357,15 +687,12 @@ def main() -> None:
             }
         cys_data[f"CYS{target_num}"] = atoms
 
-    # Bounding boxes
     bb_min = ca_mm.min(axis=0)
     bb_max = ca_mm.max(axis=0)
     bb_ext = bb_max - bb_min
-
     all_pts_with_lig = np.vstack([ca_mm, lig_pts_mm])
     bb_with_lig_ext = all_pts_with_lig.max(axis=0) - all_pts_with_lig.min(axis=0)
 
-    # Secondary structure segments summary
     ss_segments = []
     cur_code = residues[0]["ss_code"]
     seg_start = residues[0]["author_seq_num"]
@@ -390,12 +717,10 @@ def main() -> None:
         }
     )
 
-    # Write outputs
     args.out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = args.out_dir / "residues.csv"
-    fieldnames = list(residues[0].keys())
     with csv_path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=list(residues[0].keys()))
         w.writeheader()
         w.writerows(residues)
 
@@ -432,6 +757,14 @@ def main() -> None:
 
     metrics_doc = {
         "edited_pdb_comparison": edited_check,
+        "numbering_reconciliation": {
+            "author_153_res_name": residues[0]["res_name"],
+            "author_153_label_seq_id": residues[0]["label_seq_id"],
+            "author_154_res_name": residues[1]["res_name"],
+            "author_154_label_seq_id": residues[1]["label_seq_id"],
+            "author_252_res_name": residues[-1]["res_name"],
+            "author_252_label_seq_id": residues[-1]["label_seq_id"],
+        },
         "ca_bounding_box_mm": {
             "min": [round(float(v), 3) for v in bb_min],
             "max": [round(float(v), 3) for v in bb_max],
@@ -459,10 +792,16 @@ def main() -> None:
             "nominal_stock_length_mm": STOCK_LENGTH_MM,
             "end_allowances_mm": [10.0, 10.0],
         },
+        "continuous_rounded_backbone_analysis": {
+            "corner_filleted_C1_cases": fillet_cases,
+            "length_matched_1980mm_smooth_curve": length_matched_stats,
+            "interpolating_cubic_spline": spline_stats,
+        },
+        "swept_backbone_clearance": swept_clearance,
         "helix_187_196_chirality_check": {
             "ca_dihedrals_pdb_deg": [round(d, 2) for d in helix_dihedrals_pdb],
             "ca_dihedrals_phys_mm_deg": [round(d, 2) for d in helix_dihedrals_mm],
-            "handedness": "right-handed (all CA-CA-CA-CA dihedrals positive, ~+45 to +55 deg)",
+            "handedness": "right-handed (all CA-CA-CA-CA dihedrals positive)",
         },
         "secondary_structure_segments": ss_segments,
         "secondary_structure_counts": {
@@ -505,11 +844,17 @@ def main() -> None:
     (args.out_dir / "ligand_chain_m.json").write_text(json.dumps(lig_atoms, indent=2) + "\n")
     (args.out_dir / "trimer_cysteines.json").write_text(json.dumps(cys_data, indent=2) + "\n")
 
-    print(f"Wrote {csv_path}, coordinate_transform.json, geometry_metrics.json, ligand_chain_m.json, trimer_cysteines.json")
-    print("CA bounding box (mm):", metrics_doc["ca_bounding_box_mm"]["extents_xyz"])
-    print("Segment stats (mm):", metrics_doc["segment_length_stats"])
-    print("Closest non-adjacent CA pair (mm):", metrics_doc["closest_non_adjacent_ca_pairs_mm"][0])
-    print("Tightest turn circumradius (mm):", metrics_doc["tightest_local_turns"][0])
+    print("Numbering reconciliation:", metrics_doc["numbering_reconciliation"])
+    print("Edited PDB check:", edited_check)
+    print("Filleted C1 lengths:", [(c["target_bend_radius_mm"], c["continuous_arc_length_mm"], c["delta_vs_1980mm_nominal_mm"], c["vertex_deviation_rms_mm"]) for c in fillet_cases])
+    print("Length-matched 1980mm curve:", length_matched_stats)
+    print("Interpolating spline:", spline_stats)
+    print("Swept clearance (sep>=3):", swept_clearance["non_adjacent_segments_sep_ge_3"]["min_centerline_dist_mm"], swept_clearance["non_adjacent_segments_sep_ge_3"]["pair"])
+    print("Swept clearance (sep==2):", swept_clearance["near_turn_segments_sep_eq_2"]["min_centerline_dist_mm"], swept_clearance["near_turn_segments_sep_eq_2"]["pair"])
+    print("Swept clearance (R8 / 1980mm / spline):",
+          swept_clearance["filleted_R8mm_continuous_curve_nonlocal_sep_ge_45mm"]["min_centerline_dist_mm"],
+          swept_clearance["length_matched_1980mm_curve_nonlocal_sep_ge_45mm"]["min_centerline_dist_mm"],
+          swept_clearance["interpolating_spline_curve_nonlocal_sep_ge_45mm"]["min_centerline_dist_mm"])
 
 
 if __name__ == "__main__":

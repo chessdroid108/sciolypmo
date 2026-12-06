@@ -18,7 +18,7 @@
 
 ## 2. Python Isolated Environment & Geometry Stack
 
-Dependencies are pinned in [pyproject.toml](file:///Users/thefermentedone/sciolypmo/pyproject.toml) and locked in [uv.lock](file:///Users/thefermentedone/sciolypmo/uv.lock).
+Dependencies are pinned in [pyproject.toml](../../pyproject.toml) and locked in [uv.lock](../../uv.lock).
 
 - **Structural biology / PDB & mmCIF parsing:** `gemmi==0.7.5`, `biopython==1.88`
 - **Numerical & geometric computation:** `numpy==2.5.5`, `scipy==1.18.1`, `shapely==2.2.0`, `networkx==3.7`
@@ -64,7 +64,7 @@ No Bambu Lab cloud login, printer LAN IP, or account credentials are used or sto
 
 ## 4. Non-Redistributable Sources & Local Retrieval Instructions
 
-Public PDB structure data (`data/neon/raw/3UBE.cif`, RCSB PDB CC0 / public domain coordinate data) is stored in this repository with provenance in [SOURCE_PROVENANCE.json](file:///Users/thefermentedone/sciolypmo/data/neon/SOURCE_PROVENANCE.json).
+Public PDB structure data (`data/neon/raw/3UBE.cif`, RCSB PDB CC0 / public domain coordinate data) is stored in this repository with provenance in [SOURCE_PROVENANCE.json](../../data/neon/SOURCE_PROVENANCE.json).
 
 The following copyrighted / sponsor-hosted files are **NOT committed** to this public repository. To reproduce local verification audits, retrieve them into an untracked scratch directory (e.g., `scratch/sources/`):
 
