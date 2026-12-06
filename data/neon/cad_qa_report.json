@@ -1,0 +1,863 @@
+{
+  "total_stl_files": 45,
+  "passed": 45,
+  "failed": 0,
+  "all_passed": true,
+  "files": [
+    {
+      "file": "exports/neon/aid_fit_coupons/aid_fit_coupon_10mm.stl",
+      "category": "construction_aid",
+      "triangles": 17860,
+      "extents_xyz_mm": [
+        96.0,
+        30.2,
+        13.77
+      ],
+      "volume_cm3": 14.382,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_fit_coupons/aid_fit_coupon_12mm.stl",
+      "category": "construction_aid",
+      "triangles": 17492,
+      "extents_xyz_mm": [
+        104.0,
+        31.88,
+        14.67
+      ],
+      "volume_cm3": 16.034,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_fit_coupons/aid_fit_coupon_8mm.stl",
+      "category": "construction_aid",
+      "triangles": 19294,
+      "extents_xyz_mm": [
+        88.0,
+        28.5,
+        12.87
+      ],
+      "volume_cm3": 12.749,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_fit_coupons/aid_fit_coupons_all_plate.stl",
+      "category": "construction_aid",
+      "triangles": 54646,
+      "extents_xyz_mm": [
+        104.0,
+        112.5,
+        14.67
+      ],
+      "volume_cm3": 43.165,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 3,
+      "expected_shells": 3,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/aid_helix_mandrel_187_196_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 35482,
+      "extents_xyz_mm": [
+        34.29,
+        34.28,
+        84.96
+      ],
+      "volume_cm3": 14.12,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/aid_jig_base_left.stl",
+      "category": "construction_aid",
+      "triangles": 16714,
+      "extents_xyz_mm": [
+        132.0,
+        162.0,
+        7.7
+      ],
+      "volume_cm3": 94.068,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/aid_jig_base_right.stl",
+      "category": "construction_aid",
+      "triangles": 19334,
+      "extents_xyz_mm": [
+        122.0,
+        162.0,
+        7.7
+      ],
+      "volume_cm3": 114.586,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/aid_jig_towers_all_20_plate_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 27520,
+      "extents_xyz_mm": [
+        154.54,
+        121.74,
+        115.87
+      ],
+      "volume_cm3": 84.829,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 20,
+      "expected_shells": 20,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T01_R156_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        17.52,
+        12.76,
+        104.21
+      ],
+      "volume_cm3": 6.142,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T02_R165_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        14.69,
+        18.6,
+        70.03
+      ],
+      "volume_cm3": 4.425,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T03_R174_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        18.13,
+        19.74,
+        97.99
+      ],
+      "volume_cm3": 5.83,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T04_R181_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        12.71,
+        17.5,
+        81.62
+      ],
+      "volume_cm3": 5.007,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T05_R187_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        18.36,
+        14.22,
+        60.58
+      ],
+      "volume_cm3": 3.95,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T06_R191_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        18.72,
+        14.93,
+        69.03
+      ],
+      "volume_cm3": 4.375,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T07_R196_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        19.39,
+        16.52,
+        74.72
+      ],
+      "volume_cm3": 4.661,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T08_R200_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        15.73,
+        19.09,
+        39.4
+      ],
+      "volume_cm3": 2.886,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T09_R205_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        12.4,
+        17.04,
+        38.99
+      ],
+      "volume_cm3": 2.866,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T10_R209_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        14.82,
+        18.67,
+        31.02
+      ],
+      "volume_cm3": 2.465,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T11_R213_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        12.4,
+        17.08,
+        31.37
+      ],
+      "volume_cm3": 2.482,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T12_R217_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        16.15,
+        19.26,
+        42.23
+      ],
+      "volume_cm3": 3.028,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T13_R220_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        17.71,
+        13.07,
+        56.66
+      ],
+      "volume_cm3": 3.753,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T14_R224_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        19.63,
+        18.98,
+        115.87
+      ],
+      "volume_cm3": 6.728,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T15_R228_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        13.55,
+        17.99,
+        76.22
+      ],
+      "volume_cm3": 4.736,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T16_R232_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        12.4,
+        17.3,
+        74.97
+      ],
+      "volume_cm3": 4.673,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T17_R236_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        18.15,
+        19.75,
+        70.19
+      ],
+      "volume_cm3": 4.433,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T18_R240_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        19.65,
+        18.91,
+        73.77
+      ],
+      "volume_cm3": 4.613,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T19_R244_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        15.94,
+        19.17,
+        60.79
+      ],
+      "volume_cm3": 3.961,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_folding_jig/towers/aid_jig_tower_T20_R248_OD10mm.stl",
+      "category": "construction_aid",
+      "triangles": 1376,
+      "extents_xyz_mm": [
+        14.13,
+        18.31,
+        57.9
+      ],
+      "volume_cm3": 3.815,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_low_filament_backup/aid_backup_landmark_gauges.stl",
+      "category": "construction_aid",
+      "triangles": 51196,
+      "extents_xyz_mm": [
+        166.6,
+        86.0,
+        5.2
+      ],
+      "volume_cm3": 22.671,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 4,
+      "expected_shells": 4,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_low_filament_backup/aid_backup_marking_comb_200mm.stl",
+      "category": "construction_aid",
+      "triangles": 42180,
+      "extents_xyz_mm": [
+        204.0,
+        24.0,
+        10.7
+      ],
+      "volume_cm3": 30.685,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/aid_reference_skeleton/aid_ref_skeleton_1to1_NOT_FOR_IMPOUND.stl",
+      "category": "construction_aid",
+      "triangles": 37218,
+      "extents_xyz_mm": [
+        234.81,
+        156.61,
+        104.56
+      ],
+      "volume_cm3": 38.475,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F02_endcap_N_blue_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 2568,
+      "extents_xyz_mm": [
+        14.65,
+        14.65,
+        19.5
+      ],
+      "volume_cm3": 1.966,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F03_endcap_C_red_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 4870,
+      "extents_xyz_mm": [
+        14.65,
+        14.65,
+        19.5
+      ],
+      "volume_cm3": 1.967,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F04_ca_property_band_plain_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 776,
+      "extents_xyz_mm": [
+        13.46,
+        14.65,
+        5.5
+      ],
+      "volume_cm3": 0.368,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F04_ca_property_clip_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 728,
+      "extents_xyz_mm": [
+        19.36,
+        14.65,
+        5.5
+      ],
+      "volume_cm3": 0.579,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F04_ca_property_clips_6pack_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 4368,
+      "extents_xyz_mm": [
+        75.36,
+        38.65,
+        5.5
+      ],
+      "volume_cm3": 3.474,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 6,
+      "expected_shells": 6,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F04_universal_sidechain_peg_blank.stl",
+      "category": "submitted_model_addition",
+      "triangles": 2490,
+      "extents_xyz_mm": [
+        24.7,
+        6.4,
+        5.0
+      ],
+      "volume_cm3": 0.355,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F05_sialic_acid_SIA4_only.stl",
+      "category": "submitted_model_addition",
+      "triangles": 9626,
+      "extents_xyz_mm": [
+        57.81,
+        53.09,
+        21.99
+      ],
+      "volume_cm3": 1.543,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F05_sialic_acid_chainM_full.stl",
+      "category": "submitted_model_addition",
+      "triangles": 27682,
+      "extents_xyz_mm": [
+        86.78,
+        71.73,
+        56.52
+      ],
+      "volume_cm3": 4.095,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F06_cys205_sidechain_peg.stl",
+      "category": "submitted_model_addition",
+      "triangles": 3534,
+      "extents_xyz_mm": [
+        21.49,
+        14.88,
+        5.6
+      ],
+      "volume_cm3": 0.463,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F06_cys220_sidechain_peg.stl",
+      "category": "submitted_model_addition",
+      "triangles": 3504,
+      "extents_xyz_mm": [
+        20.92,
+        15.08,
+        5.6
+      ],
+      "volume_cm3": 0.462,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F06_cysteine_pair_205_220_plate.stl",
+      "category": "submitted_model_addition",
+      "triangles": 7038,
+      "extents_xyz_mm": [
+        21.49,
+        39.08,
+        5.6
+      ],
+      "volume_cm3": 0.925,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 2,
+      "expected_shells": 2,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F07_landmark_tags_pair_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 22266,
+      "extents_xyz_mm": [
+        41.74,
+        40.45,
+        6.0
+      ],
+      "volume_cm3": 2.189,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 2,
+      "expected_shells": 2,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F07_tag_190_helix_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 8822,
+      "extents_xyz_mm": [
+        41.74,
+        14.45,
+        6.0
+      ],
+      "volume_cm3": 1.095,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    },
+    {
+      "file": "exports/neon/model_additions/model_F07_tag_220_loop_OD10mm.stl",
+      "category": "submitted_model_addition",
+      "triangles": 13444,
+      "extents_xyz_mm": [
+        41.74,
+        14.45,
+        6.0
+      ],
+      "volume_cm3": 1.095,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "non_manifold_edges": 0,
+      "connected_shells": 1,
+      "expected_shells": 1,
+      "shell_count_ok": true,
+      "fits_p1s_build_plate": true,
+      "qa_pass": true
+    }
+  ]
+}
