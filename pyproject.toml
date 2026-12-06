@@ -1,0 +1,28 @@
+[project]
+name = "sciolypmo-neon"
+version = "0.1.0"
+description = "2027 Science Olympiad Division C Protein Modeling (3UBE chain A 153-252) geometric reference, educational display specification, and FDM manufacturing aids."
+readme = "NEON_HANDOFF.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "biopython==1.88",
+    "build123d==0.14.0",
+    "cryptography==51.0.1",
+    "gemmi==0.7.5",
+    "lxml==6.2.1",
+    "manifold3d==3.5.5",
+    "matplotlib==3.11.2",
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "pypdf==7.2.0",
+    "pytest==9.2.0",
+    "scipy==1.18.1",
+    "shapely==2.2.0",
+    "trimesh==5.2.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/neon"]
+pythonpath = ["."]

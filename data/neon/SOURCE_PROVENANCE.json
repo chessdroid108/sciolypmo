@@ -1,0 +1,73 @@
+{
+  "audit_timestamp_utc": "2026-12-06T00:05:00Z",
+  "public_files_stored_in_repo": [
+    {
+      "local_path": "data/neon/raw/3UBE.cif",
+      "source_url": "https://files.rcsb.org/download/3UBE.cif",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/3UBE",
+      "http_last_modified": "Mon, 22 Sep 2025 00:38:58 GMT",
+      "sha256": "51c2e5c65c1de951b7a4e55b63e8d299b82564cd6c01fd283a7d842283c7d016",
+      "license_note": "RCSB PDB coordinate data is dedicated to the public domain under CC0 1.0 Universal; attributed to Xu et al. (2012), PDB ID 3UBE."
+    }
+  ],
+  "external_sources_audited_not_redistributed": [
+    {
+      "id": "R1_R2",
+      "description": "2027 Science Olympiad Division C Rules Manual (General Rules C1; Protein Modeling C C48-C49)",
+      "url": "https://www.soinc.org/sites/default/files/uploaded_files/Science_Olympiad_Div_C_Rules_2027_for_Web_Secured.pdf",
+      "http_last_modified": "Mon, 07 Sep 2026 19:23:54 GMT",
+      "sha256_local_scratch": "ba00fce45e68a9fda2fb117e661f198bbbb6d463e7d4e4e2594bd2aa5bf262e1",
+      "redistribution": "Prohibited (copyright Science Olympiad, Inc.); not stored in repo."
+    },
+    {
+      "id": "R3",
+      "description": "2027 Science Olympiad Official Rules Clarifications (book export HTML)",
+      "url": "https://www.soinc.org/book/export/html/222",
+      "sha256_local_scratch": "60d1246cf66ca0ff6e5cfe9023a7eb704a475ad4a477f2c5c34c3a4bb64d7c18",
+      "redistribution": "Linked only; not stored in repo."
+    },
+    {
+      "id": "R4",
+      "description": "2027 Science Olympiad Official Rules Corrections",
+      "url": "https://www.soinc.org/events/rules-corrections",
+      "redistribution": "Linked only; not stored in repo."
+    },
+    {
+      "id": "R5",
+      "description": "Science Olympiad Building and Tools Policy for Constructed Devices",
+      "url": "https://www.soinc.org/building-and-tools-policy",
+      "redistribution": "Linked only; not stored in repo."
+    },
+    {
+      "id": "S1_S2",
+      "description": "3D Molecular Designs Science Olympiad Protein Modeling Event & Modules 1-3",
+      "urls": [
+        "https://learn.3dmoleculardesigns.com/science-olympiad-protein-modeling-event",
+        "https://learn.3dmoleculardesigns.com/science-olympiad-student-team-training-resources-about",
+        "https://learn.3dmoleculardesigns.com/science-olympiad-student-team-training-resources-module-1",
+        "https://learn.3dmoleculardesigns.com/science-olympiad-student-team-training-resources-module-2",
+        "https://learn.3dmoleculardesigns.com/science-olympiad-student-team-training-resources-module-3",
+        "https://learn.3dmoleculardesigns.com/science-olympiad-supervisor-resources"
+      ],
+      "redistribution": "Proprietary sponsor pages/figures; linked only, not stored in repo."
+    },
+    {
+      "id": "S3_EDITED_PDB",
+      "description": "Official JUDE Prebuild modified structure file (3UBE-edited.pdb)",
+      "landing_url": "https://learn.3dmoleculardesigns.com/2026-27-prebuild",
+      "iframe_url": "https://custom.3dmoleculardesigns.com/scienceolympiad/soJude/prebuild.html",
+      "pdb_url": "https://custom.3dmoleculardesigns.com/scienceolympiad/soJude/universalAssets/jmol/pdb/3UBE-edited.pdb",
+      "sha256_local_scratch": "0548a1e121805bd42c16a7f86ed52fbaa6a37a0b1b8aeb02116a2a4fb1989aea",
+      "comparison_vs_public_3UBE_cif": {
+        "chain_A_153_252_residue_count": 100,
+        "chain_A_153_252_heavy_atom_count": 812,
+        "chain_A_153_252_max_coordinate_diff_angstrom": 0.0,
+        "chain_M_ligand_atom_count": 57,
+        "chain_M_max_coordinate_diff_angstrom": 0.0,
+        "secondary_structure_records_match": true,
+        "structural_edit_summary": "Removes second crystallographic trimer (chains G-L and oligosaccharides P-R); retains single trimer (chains A-F) and oligosaccharides (chains M-O)."
+      },
+      "redistribution": "Sponsor-hosted file; verified locally in scratch, retrieval instructions documented in docs/neon/ENVIRONMENT.md."
+    }
+  ]
+}

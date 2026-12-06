@@ -1,0 +1,21 @@
+# Python / virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local non-redistributable caches and temporary slicer outputs
+.cache/
+scratch/
+slicer_datadir/
+*.gcode
+*.gcode.3mf
+*Secured*.pdf
