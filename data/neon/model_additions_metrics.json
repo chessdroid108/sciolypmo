@@ -1,0 +1,90 @@
+{
+  "configured_backbone_od_mm": 10.0,
+  "approved_features_exported": [
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "pending_student_review_not_exported": [
+    "F08",
+    "F09",
+    "F10"
+  ],
+  "F05_chainM_full": {
+    "mode": "ChainM_full_GAL1_NAG2_GAL3_SIA4",
+    "atom_count": 57,
+    "bond_count": 60,
+    "stick_diameter_mm": 2.9,
+    "atom_diameter_mm": 4.4,
+    "min_ca_to_ligand_atom_mm": 23.13,
+    "surface_clearance_vs_10mm_od_backbone_mm": 15.93,
+    "surface_clearance_vs_12_5mm_od_backbone_mm": 14.68,
+    "anchors": [
+      {
+        "role": "helix190_anchor",
+        "backbone_residue": 193,
+        "ligand_atom": "GAL1:C1",
+        "ca_to_atom_dist_mm": 27.74,
+        "strut_length_mm": 20.24
+      },
+      {
+        "role": "loop220_anchor",
+        "backbone_residue": 228,
+        "ligand_atom": "SIA4:O9",
+        "ca_to_atom_dist_mm": 23.13,
+        "strut_length_mm": 15.63
+      }
+    ],
+    "print_bbox_mm": [
+      86.78,
+      71.73,
+      56.52
+    ],
+    "is_watertight": true
+  },
+  "F05_SIA4_only": {
+    "mode": "SIA4_only",
+    "atom_count": 20,
+    "bond_count": 20,
+    "stick_diameter_mm": 2.9,
+    "atom_diameter_mm": 4.4,
+    "min_ca_to_ligand_atom_mm": 23.13,
+    "surface_clearance_vs_10mm_od_backbone_mm": 15.93,
+    "surface_clearance_vs_12_5mm_od_backbone_mm": 14.68,
+    "anchors": [
+      {
+        "role": "helix190_anchor",
+        "backbone_residue": 194,
+        "ligand_atom": "SIA4:O10",
+        "ca_to_atom_dist_mm": 31.98,
+        "strut_length_mm": 24.48
+      },
+      {
+        "role": "loop220_anchor",
+        "backbone_residue": 228,
+        "ligand_atom": "SIA4:O9",
+        "ca_to_atom_dist_mm": 23.13,
+        "strut_length_mm": 15.63
+      }
+    ],
+    "print_bbox_mm": [
+      57.81,
+      53.09,
+      21.99
+    ],
+    "is_watertight": true
+  },
+  "F06_cysteines": {
+    "CYS205": {
+      "ca_cb_mm": 8.11,
+      "cb_sg_mm": 9.59
+    },
+    "CYS220": {
+      "ca_cb_mm": 8.07,
+      "cb_sg_mm": 9.55
+    }
+  }
+}
