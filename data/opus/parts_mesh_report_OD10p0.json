@@ -1,0 +1,332 @@
+{
+  "hardware/F02_endcap_N_blue_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1558,
+    "volume_cm3": 1.591,
+    "extents_mm": [
+      13.95,
+      13.95,
+      16.98
+    ],
+    "pla_mass_g_solid": 1.97
+  },
+  "hardware/F03_endcap_C_red_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1654,
+    "volume_cm3": 1.587,
+    "extents_mm": [
+      13.95,
+      13.95,
+      16.98
+    ],
+    "pla_mass_g_solid": 1.97
+  },
+  "hardware/F04_property_collar_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 754,
+    "volume_cm3": 0.19,
+    "extents_mm": [
+      11.62,
+      13.0,
+      4.0
+    ],
+    "pla_mass_g_solid": 0.24
+  },
+  "hardware/USC_universal_socket_collar_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1042,
+    "volume_cm3": 0.576,
+    "extents_mm": [
+      18.12,
+      13.0,
+      7.5
+    ],
+    "pla_mass_g_solid": 0.71
+  },
+  "display/F05_sugar_chainM_full_green_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -6,
+    "bodies": 1,
+    "triangles": 25286,
+    "volume_cm3": 6.503,
+    "extents_mm": [
+      64.81,
+      78.0,
+      63.58
+    ],
+    "pla_mass_g_solid": 8.06
+  },
+  "display/F05_sugar_SIA4_only_green_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 0,
+    "bodies": 1,
+    "triangles": 9552,
+    "volume_cm3": 2.528,
+    "extents_mm": [
+      44.32,
+      48.31,
+      62.2
+    ],
+    "pla_mass_g_solid": 3.13
+  },
+  "display/F06_CYS205_sidechain_gray_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1346,
+    "volume_cm3": 0.225,
+    "extents_mm": [
+      5.96,
+      9.1,
+      15.0
+    ],
+    "pla_mass_g_solid": 0.28
+  },
+  "display/F06_CYS220_sidechain_gray_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1340,
+    "volume_cm3": 0.224,
+    "extents_mm": [
+      8.95,
+      5.97,
+      15.12
+    ],
+    "pla_mass_g_solid": 0.28
+  },
+  "display/F07_tag_190_HELIX_black": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 438,
+    "volume_cm3": 0.959,
+    "extents_mm": [
+      39.6,
+      11.0,
+      4.0
+    ],
+    "pla_mass_g_solid": 1.19
+  },
+  "display/F07_tag_220_LOOP_black": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 438,
+    "volume_cm3": 0.959,
+    "extents_mm": [
+      39.6,
+      11.0,
+      4.0
+    ],
+    "pla_mass_g_solid": 1.19
+  },
+  "coupons/coupon_bore_gauge_D8": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -8,
+    "bodies": 1,
+    "triangles": 2804,
+    "volume_cm3": 8.359,
+    "extents_mm": [
+      79.0,
+      21.0,
+      6.0
+    ],
+    "pla_mass_g_solid": 10.37
+  },
+  "coupons/coupon_saddle_D8": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 2824,
+    "volume_cm3": 6.037,
+    "extents_mm": [
+      72.0,
+      18.0,
+      24.59
+    ],
+    "pla_mass_g_solid": 7.49
+  },
+  "coupons/coupon_clip_D8": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 6,
+    "bodies": 3,
+    "triangles": 2906,
+    "volume_cm3": 0.503,
+    "extents_mm": [
+      44.0,
+      12.03,
+      4.0
+    ],
+    "pla_mass_g_solid": 0.62
+  },
+  "coupons/coupon_bore_gauge_D10": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -8,
+    "bodies": 1,
+    "triangles": 2804,
+    "volume_cm3": 9.821,
+    "extents_mm": [
+      89.0,
+      23.0,
+      6.0
+    ],
+    "pla_mass_g_solid": 12.18
+  },
+  "coupons/coupon_saddle_D10": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 2864,
+    "volume_cm3": 7.172,
+    "extents_mm": [
+      80.0,
+      20.0,
+      25.89
+    ],
+    "pla_mass_g_solid": 8.89
+  },
+  "coupons/coupon_clip_D10": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 6,
+    "bodies": 3,
+    "triangles": 2860,
+    "volume_cm3": 0.599,
+    "extents_mm": [
+      49.66,
+      14.03,
+      4.0
+    ],
+    "pla_mass_g_solid": 0.74
+  },
+  "coupons/coupon_bore_gauge_D12": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": -8,
+    "bodies": 1,
+    "triangles": 2804,
+    "volume_cm3": 11.334,
+    "extents_mm": [
+      99.0,
+      25.0,
+      6.0
+    ],
+    "pla_mass_g_solid": 14.05
+  },
+  "coupons/coupon_saddle_D12": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 2860,
+    "volume_cm3": 8.443,
+    "extents_mm": [
+      88.0,
+      22.0,
+      27.19
+    ],
+    "pla_mass_g_solid": 10.47
+  },
+  "coupons/coupon_clip_D12": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 6,
+    "bodies": 3,
+    "triangles": 2824,
+    "volume_cm3": 0.695,
+    "extents_mm": [
+      55.3,
+      16.02,
+      4.0
+    ],
+    "pla_mass_g_solid": 0.86
+  },
+  "coupons/coupon_socket_peg": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 4,
+    "bodies": 2,
+    "triangles": 962,
+    "volume_cm3": 3.53,
+    "extents_mm": [
+      45.0,
+      18.0,
+      10.0
+    ],
+    "pla_mass_g_solid": 4.38
+  },
+  "coupons/coupon_bend_radius_gauge": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 6894,
+    "volume_cm3": 37.39,
+    "extents_mm": [
+      220.0,
+      55.0,
+      16.0
+    ],
+    "pla_mass_g_solid": 46.36
+  },
+  "aids/marking_comb_OD10p0": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "euler_number": 2,
+    "bodies": 1,
+    "triangles": 1768,
+    "volume_cm3": 17.996,
+    "extents_mm": [
+      206.0,
+      16.35,
+      8.18
+    ],
+    "pla_mass_g_solid": 22.31
+  }
+}

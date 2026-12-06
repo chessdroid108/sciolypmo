@@ -1,0 +1,128 @@
+{
+  "backbone_od_mm": 10.0,
+  "socket_mouth_radius_mm": 13.0,
+  "F05_chainM_full": {
+    "tethers": [
+      {
+        "atom": "GAL1:C6",
+        "collar_stock_mark_mm": 736.5,
+        "between_residues": [
+          189,
+          190
+        ],
+        "tether_length_mm": 21.7,
+        "tether_clearance_to_rod_mm": 18.1,
+        "socket_direction_shared_frame": [
+          0.543,
+          -0.446,
+          0.712
+        ]
+      },
+      {
+        "atom": "SIA4:O1B",
+        "collar_stock_mark_mm": 1464.0,
+        "between_residues": [
+          225,
+          226
+        ],
+        "tether_length_mm": 18.0,
+        "tether_clearance_to_rod_mm": 21.1,
+        "socket_direction_shared_frame": [
+          -0.308,
+          -0.783,
+          0.54
+        ]
+      }
+    ],
+    "residual_overhang_area_mm2": 779.7,
+    "atoms": 57
+  },
+  "F05_SIA4_only": {
+    "tethers": [
+      {
+        "atom": "SIA4:O1A",
+        "collar_stock_mark_mm": 1460.0,
+        "between_residues": [
+          225,
+          226
+        ],
+        "tether_length_mm": 24.2,
+        "tether_clearance_to_rod_mm": 20.7,
+        "socket_direction_shared_frame": [
+          -0.24,
+          -0.701,
+          0.671
+        ]
+      },
+      {
+        "atom": "SIA4:O9",
+        "collar_stock_mark_mm": 655.5,
+        "between_residues": [
+          185,
+          186
+        ],
+        "tether_length_mm": 9.5,
+        "tether_clearance_to_rod_mm": 13.1,
+        "socket_direction_shared_frame": [
+          -0.089,
+          0.148,
+          0.985
+        ]
+      }
+    ],
+    "residual_overhang_area_mm2": 250.5,
+    "atoms": 20
+  },
+  "F06_CYS205": {
+    "residue": "CYS205",
+    "collar_stock_mark_mm": 1050.0,
+    "socket_direction_shared_frame": [
+      0.034,
+      -0.57,
+      -0.821
+    ],
+    "CA_CB_angle_to_rod_tangent_deg": 88.8,
+    "print_overhang_deg_peg": 31.6,
+    "print_overhang_deg_bond": 31.6,
+    "note": "CB ball offset outward by the collar+boss (true CA-CB = 8.0 mm < rod radius + collar); CB-SG bond true length and direction."
+  },
+  "F06_CYS220": {
+    "residue": "CYS220",
+    "collar_stock_mark_mm": 1350.0,
+    "socket_direction_shared_frame": [
+      -0.977,
+      -0.184,
+      -0.112
+    ],
+    "CA_CB_angle_to_rod_tangent_deg": 77.7,
+    "print_overhang_deg_peg": 29.8,
+    "print_overhang_deg_bond": 29.8,
+    "note": "CB ball offset outward by the collar+boss (true CA-CB = 8.0 mm < rod radius + collar); CB-SG bond true length and direction."
+  },
+  "F07_190_HELIX": {
+    "collar_stock_mark_mm": 780.0,
+    "between_residues": [
+      191,
+      192
+    ],
+    "recommended_flag_direction_shared_frame": [
+      0.372,
+      -0.02,
+      -0.928
+    ],
+    "flag_clearance_mm": 14.2
+  },
+  "F07_220_LOOP": {
+    "collar_stock_mark_mm": 1380.0,
+    "between_residues": [
+      221,
+      222
+    ],
+    "recommended_flag_direction_shared_frame": [
+      0.924,
+      0.349,
+      0.158
+    ],
+    "flag_clearance_mm": 16.5
+  }
+}

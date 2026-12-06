@@ -1,0 +1,32 @@
+{
+ "F05 GAL1:C6": {
+  "point_toward_residue": 158,
+  "angle_error_deg": 63.9,
+  "distance_mm": 82.6
+ },
+ "F05 SIA4:O1B": {
+  "point_toward_residue": 157,
+  "angle_error_deg": 26.0,
+  "distance_mm": 122.8
+ },
+ "F06_CYS205": {
+  "point_toward_residue": 210,
+  "angle_error_deg": 73.4,
+  "distance_mm": 22.0
+ },
+ "F06_CYS220": {
+  "point_toward_residue": 208,
+  "angle_error_deg": 5.0,
+  "distance_mm": 175.1
+ },
+ "F07_190_HELIX": {
+  "point_toward_residue": 198,
+  "angle_error_deg": 40.4,
+  "distance_mm": 28.2
+ },
+ "F07_220_LOOP": {
+  "point_toward_residue": 225,
+  "angle_error_deg": 95.2,
+  "distance_mm": 38.1
+ }
+}
