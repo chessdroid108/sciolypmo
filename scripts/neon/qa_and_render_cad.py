@@ -35,12 +35,29 @@ RENDER_DIR = Path("renders/neon")
 
 EXPECTED_MULTI_SHELLS: dict[str, int] = {
     "aid_fit_coupons_all_plate.stl": 3,
-    "aid_jig_towers_all_20_plate_OD10mm.stl": 20,
     "aid_backup_landmark_gauges.stl": 4,
-    "model_F04_ca_property_clips_6pack_OD10mm.stl": 6,
     "model_F06_cysteine_pair_205_220_plate.stl": 2,
-    "model_F07_landmark_tags_pair_OD10mm.stl": 2,
+    "model_E_pegs_assortment_10pc_plate.stl": 10,
+    "model_E_noncovalent_markers_10pc_plate.stl": 10,
 }
+
+EXPECTED_MULTI_SHELL_PREFIXES: tuple[tuple[str, int], ...] = (
+    ("aid_jig_towers_all_20_plate_", 20),
+    ("model_F04_ca_property_clips_8pack_with_tight_", 8),
+    ("model_F04_ca_property_clips_6pack_", 6),
+    ("model_F04_ca_property_clips_4pack_", 4),
+    ("model_F07_landmark_tags_pair_", 2),
+    ("model_E_collars_4pack_", 4),
+)
+
+
+def expected_shell_count(filename: str) -> int:
+    if filename in EXPECTED_MULTI_SHELLS:
+        return EXPECTED_MULTI_SHELLS[filename]
+    for pref, cnt in EXPECTED_MULTI_SHELL_PREFIXES:
+        if filename.startswith(pref):
+            return cnt
+    return 1
 
 
 def inspect_stl(path: Path) -> dict[str, Any]:
@@ -54,7 +71,7 @@ def inspect_stl(path: Path) -> dict[str, Any]:
 
     bodies = mesh.split(only_watertight=False)
     n_bodies = len(bodies)
-    expected = EXPECTED_MULTI_SHELLS.get(path.name, 1)
+    expected = expected_shell_count(path.name)
     shell_ok = (n_bodies == expected)
 
     # P1S build-volume check (256 x 256 x 256 mm, leaving margin for exclusion zone & brim)
@@ -175,18 +192,20 @@ def make_jig_assembly_render():
 
 
 def make_parts_gallery():
+    jm = json.loads((DATA_DIR / "jig_design_metrics.json").read_text())
+    od_tag = jm.get("od_tag", "OD10mm")
     gallery = [
-        (EXPORT_DIR / "aid_fit_coupons/aid_fit_coupon_10mm.stl", "Aid: Fit Coupon (10 mm OD)", "#64748b"),
+        (EXPORT_DIR / "aid_fit_coupons/aid_fit_coupon_12mm.stl", "Aid: Fit Coupon (12 mm OD)", "#64748b"),
         (EXPORT_DIR / "aid_folding_jig/aid_jig_base_left.stl", "Aid: Open-Truss Base-L", "#94a3b8"),
         (EXPORT_DIR / "aid_folding_jig/aid_jig_base_right.stl", "Aid: Open-Truss Base-R", "#94a3b8"),
-        (EXPORT_DIR / "aid_folding_jig/towers/aid_jig_tower_T13_R220_OD10mm.stl", "Aid: Open-Saddle Tower T13", "#ea580c"),
-        (EXPORT_DIR / "aid_folding_jig/aid_helix_mandrel_187_196_OD10mm.stl", "Aid: 190-Helix Mandrel (RH)", "#dc2626"),
-        (EXPORT_DIR / "aid_fit_coupons/aid_bend_radius_gauge_compact.stl", "Aid: Bend-Radius Gauge (R5–R10)", "#0ea5e9"),
-        (EXPORT_DIR / "model_additions/model_F02_endcap_N_blue_OD10mm.stl", "Model F02: Blue N-Cap", "#2563eb"),
-        (EXPORT_DIR / "model_additions/model_F04_ca_property_clip_OD10mm.stl", "Model F04: CA Clip (PETG/PLA)", "#eab308"),
+        (EXPORT_DIR / f"aid_folding_jig/towers/aid_jig_tower_T13_R220_{od_tag}.stl", f"Aid: Open-Saddle Tower T13 ({od_tag})", "#ea580c"),
+        (EXPORT_DIR / f"aid_folding_jig/aid_helix_mandrel_187_196_{od_tag}.stl", f"Aid: 190-Helix Mandrel ({od_tag})", "#dc2626"),
+        (EXPORT_DIR / "aid_fit_coupons/aid_fit_coupon_PETG_micro_10p4_to_11p3.stl", "Aid: PETG Micro-Fit (10.4–11.3 mm)", "#0ea5e9"),
+        (EXPORT_DIR / f"model_additions/model_F02_endcap_N_blue_{od_tag}.stl", f"Model F02: Blue N-Cap ({od_tag})", "#2563eb"),
+        (EXPORT_DIR / f"model_additions/model_F04_ca_property_clip_{od_tag}.stl", f"Model F04: Chamfered PETG Clip ({od_tag})", "#eab308"),
         (EXPORT_DIR / "model_additions/model_F05_sialic_acid_chainM_full.stl", "Model F05: Sialic Acid (Chain M)", "#16a34a"),
         (EXPORT_DIR / "model_additions/model_F06_cys205_sidechain_peg.stl", "Model F06: CYS 205 Peg", "#22c55e"),
-        (EXPORT_DIR / "model_additions/model_F07_tag_190_helix_OD10mm.stl", "Model F07: 190-HELIX Tag", "#334155"),
+        (EXPORT_DIR / f"model_additions/model_F07_tag_190_helix_{od_tag}.stl", f"Model F07: 190-HELIX PETG Tag ({od_tag})", "#334155"),
         (EXPORT_DIR / "aid_low_filament_backup/aid_backup_marking_comb_200mm.stl", "Aid: 200 mm Marking Comb", "#475569"),
     ]
     fig = plt.figure(figsize=(16, 10.5), dpi=180)

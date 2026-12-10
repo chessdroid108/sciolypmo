@@ -1,8 +1,12 @@
 {
-  "configured_backbone_od_mm": 10.0,
-  "clip_clearance_mm": 0.25,
-  "endcap_clearance_mm": 0.25,
-  "od_tag": "OD10mm",
+  "configured_backbone_od_mm": 11.8,
+  "clip_clearance_mm": -1.0,
+  "clip_actual_bore_mm": 10.8,
+  "clip_tight_backup_bore_mm": 10.5,
+  "endcap_clearance_mm": 0.4,
+  "endcap_main_bore_mm": 12.2,
+  "endcap_rib_inscribed_dia_mm": 11.5,
+  "od_tag": "OD11p8mm",
   "approved_features_exported": [
     "F02",
     "F03",

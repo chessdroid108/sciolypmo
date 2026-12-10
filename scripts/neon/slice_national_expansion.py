@@ -63,14 +63,14 @@ def main() -> None:
     markers_stl = str(EXP_STL_DIR / "model_E_noncovalent_markers_10pc_plate.stl")
 
     expansion_specs = [
-        (f"E01_collars_4pack_hydrophobic_yellow_{od_tag}_PLA", [collar_stl], "pla", "proc_nosup", "Expansion",
-         f"4x Yellow hydrophobic C-alpha collars ({od_tag}; fallback: White PLA + yellow marker)"),
-        (f"E02_collars_4pack_hydrophilic_white_{od_tag}_PLA", [collar_stl], "pla", "proc_nosup", "Expansion",
-         f"4x White hydrophilic C-alpha collars ({od_tag}, available White PLA)"),
-        (f"E03_collars_4pack_acidic_red_{od_tag}_PLA", [collar_stl], "pla", "proc_nosup", "Expansion",
-         f"4x Red acidic C-alpha collars ({od_tag}, available Red PLA)"),
-        (f"E04_collars_4pack_basic_blue_{od_tag}_PLA", [collar_stl], "pla", "proc_nosup", "Expansion",
-         f"4x Blue basic C-alpha collars ({od_tag}, available Blue PLA)"),
+        (f"E01_collars_4pack_hydrophobic_yellow_{od_tag}_PETG", [collar_stl], "petg", "proc_nosup", "Expansion",
+         f"4x Yellow hydrophobic chamfered PETG collars ({od_tag}; fallback: Gray/White PETG + yellow marker)"),
+        (f"E02_collars_4pack_hydrophilic_white_{od_tag}_PETG", [collar_stl], "petg", "proc_nosup", "Expansion",
+         f"4x White hydrophilic chamfered PETG collars ({od_tag}; fallback: Gray PETG + white marker)"),
+        (f"E03_collars_4pack_acidic_red_{od_tag}_PETG", [collar_stl], "petg", "proc_nosup", "Expansion",
+         f"4x Red acidic chamfered PETG collars ({od_tag}; fallback: Gray PETG + red marker)"),
+        (f"E04_collars_4pack_basic_blue_{od_tag}_PETG", [collar_stl], "petg", "proc_nosup", "Expansion",
+         f"4x Blue basic chamfered PETG collars ({od_tag}; fallback: Gray PETG + blue marker)"),
         ("E05_generic_sidechain_pegs_10pc_PLA", [pegs_stl], "pla", "proc_nosup", "Expansion",
          "10x generic hex-plug sidechain pegs (2x short/med/long/hydrophobic + 1x '+' + 1x '-'; OD-independent)"),
         ("E06_noncovalent_markers_10pc_PLA", [markers_stl], "pla", "proc_nosup", "Expansion",

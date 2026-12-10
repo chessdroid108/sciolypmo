@@ -25,16 +25,16 @@ All 6 plates sliced offline in `BambuStudio-02.09.02.62` (`Bambu Lab P1S 0.4 noz
 
 | Plate File (`NATIONAL_EXPANSION/`) | OD-Dep? | Material & Color (Fallback) | Measured Time | Measured Mass | Qty & Contents |
 |---|---|---|---:|---:|---|
-| `E01_collars_4pack_hydrophobic_yellow_OD10mm_PLA.3mf` | Yes | **Yellow PLA** *(fallback: White + yellow marker)* | `6.8 min` | `2.80 g` | `4×` hydrophobic C-alpha snap collars (`3.25 mm` hex socket) |
-| `E02_collars_4pack_hydrophilic_white_OD10mm_PLA.3mf` | Yes | **White PLA** | `6.8 min` | `2.80 g` | `4×` hydrophilic C-alpha snap collars |
-| `E03_collars_4pack_acidic_red_OD10mm_PLA.3mf` | Yes | **Red PLA** | `6.8 min` | `2.80 g` | `4×` acidic C-alpha snap collars |
-| `E04_collars_4pack_basic_blue_OD10mm_PLA.3mf` | Yes | **Blue PLA** | `6.8 min` | `2.80 g` | `4×` basic C-alpha snap collars |
+| `E01_collars_4pack_hydrophobic_yellow_OD11p8mm_PETG.3mf` | Yes | **Yellow PETG** *(fallback: Gray/White PETG + yellow marker)* | `7.9 min` | `2.75 g` | `4×` hydrophobic chamfered PETG C-alpha snap collars (`10.80 mm` bore, `3.25 mm` hex socket) |
+| `E02_collars_4pack_hydrophilic_white_OD11p8mm_PETG.3mf` | Yes | **White PETG** *(fallback: Gray PETG + white marker)* | `7.9 min` | `2.75 g` | `4×` hydrophilic chamfered PETG C-alpha snap collars (`10.80 mm` bore) |
+| `E03_collars_4pack_acidic_red_OD11p8mm_PETG.3mf` | Yes | **Red PETG** *(fallback: Gray PETG + red marker)* | `7.9 min` | `2.75 g` | `4×` acidic chamfered PETG C-alpha snap collars (`10.80 mm` bore) |
+| `E04_collars_4pack_basic_blue_OD11p8mm_PETG.3mf` | Yes | **Blue PETG** *(fallback: Gray PETG + blue marker)* | `7.9 min` | `2.75 g` | `4×` basic chamfered PETG C-alpha snap collars (`10.80 mm` bore) |
 | `E05_generic_sidechain_pegs_10pc_PLA.3mf` | **No** | White/Gray PLA *(paint-marker accent optional)* | `12.1 min` | `3.75 g` | `10×` pegs: `2×` short (`10 mm`), `2×` med (`16 mm`), `2×` long (`22 mm`), `2×` hydrophobic hex (`14 mm`), `1×` `+` (`16 mm`), `1×` `−` (`16 mm`) |
 | `E06_noncovalent_markers_10pc_PLA.3mf` | **No** | White PLA *(contrast marker accent optional)* | `9.4 min` | `1.93 g` | `10×` one-end markers: `4×` H-bond (`• • •`), `3×` salt-bridge (`◆ ◆ ◆`), `3×` hydrophobic halos |
 
-- **Total Print Burden (All 6 Expansion Plates):** **`48.7 minutes` (`0.81 hr`), `16.88 g` PLA** (`12/12` STLs verified watertight, `0` non-manifold edges).
-  - **OD-Independent (`E05–E06`, printable anytime):** `21.5 min`, `5.68 g`.
-  - **OD-Dependent Collars (`E01–E04`, print only colors needed after Tuesday OD check):** `27.2 min`, `11.20 g` (`6.8 min / 2.80 g` per color).
+- **Total Print Burden (All 6 Individual Expansion Plates, Calibrated `OD 11.8 mm`):** **`53.1 minutes` (`0.89 hr`), `16.68 g`** (`5.68 g` PLA + `11.00 g` PETG; `12/12` STLs verified watertight, `0` non-manifold edges). *(Consolidated onto 2 plates `O2` + `O3` inside [../DEV_OPTIONAL_ADDONS_P1S_AMS.3mf](../DEV_OPTIONAL_ADDONS_P1S_AMS.3mf): `54.9 min`, `17.29 g` including AMS swap flush.)*
+  - **OD-Independent (`E05–E06`, printable anytime):** `21.5 min`, `5.68 g` PLA.
+  - **OD-Dependent Collars (`E01–E04`, switched from PLA → PETG after physical PLA rotation test):** `31.6 min`, `11.00 g` PETG (`7.9 min / 2.75 g` per color).
 - **Tuesday OD Rebuild (Optional):** Pass `--include-expansion` to `scripts/neon/rebuild_for_material.py` to rebuild `E01–E04` collars alongside Queue B for the measured diameter.
 
 ---

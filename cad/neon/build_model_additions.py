@@ -78,25 +78,38 @@ def manifold_to_trimesh(m: manifold3d.Manifold) -> trimesh.Trimesh:
     )
 
 
-def build_endcap(backbone_od: float, label: str, clearance: float = 0.25) -> bd.Part:
-    """Slip-on domed terminal endcap with 3 internal longitudinal grip ribs (zero adhesive)."""
+def build_endcap(backbone_od: float, label: str, clearance: float = 0.40) -> bd.Part:
+    """Slip-on domed terminal endcap with 3 gentle internal grip ribs and an anti-peel
+    chamfered entry cone for silicone-taped stock (zero adhesive).
+    """
     r_in = (backbone_od + clearance) / 2.0
     wall = 2.2
     r_out = r_in + wall
     sleeve_h = 15.0
     dome_h = 4.5
+    total_h = sleeve_h + dome_h
 
     with bd.BuildPart() as p:
-        bd.Cylinder(radius=r_out, height=sleeve_h + dome_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        bd.Cylinder(radius=r_out, height=total_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
         bd.chamfer(p.edges().filter_by(bd.GeomType.CIRCLE).sort_by(bd.Axis.Z)[0], length=2.2)
         with bd.Locations((0.0, 0.0, dome_h)):
             bd.Cylinder(radius=r_in, height=sleeve_h + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+        # Gentle 0.35 mm radial grip ribs (inscribed dia = d_in - 0.70 mm) stop 2.5 mm below mouth
         for k in range(3):
             ang = math.radians(120.0 * k)
-            rx = (r_in - 0.05) * math.cos(ang)
-            ry = (r_in - 0.05) * math.sin(ang)
+            rx = r_in * math.cos(ang)
+            ry = r_in * math.sin(ang)
             with bd.Locations((rx, ry, dome_h + 1.2)):
-                bd.Cylinder(radius=0.60, height=sleeve_h - 2.4, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+                bd.Cylinder(radius=0.35, height=sleeve_h - 3.7, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        # Smooth 1.8 mm internal entry flare cone at open mouth so self-fusing silicone tape never peels
+        with bd.Locations((0.0, 0.0, total_h - 1.8)):
+            bd.Cone(
+                bottom_radius=r_in,
+                top_radius=r_in + 1.15,
+                height=1.9,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
         with bd.Locations((0.0, 0.0, -0.1)):
             with bd.BuildSketch() as sk:
                 bd.Text(label, font_size=6.5)
@@ -104,14 +117,41 @@ def build_endcap(backbone_od: float, label: str, clearance: float = 0.25) -> bd.
     return p.part
 
 
-def build_ca_property_clip(backbone_od: float, clearance: float = 0.25, with_socket: bool = True) -> bd.Part:
-    """Low-profile snap-on C-alpha property collar (5.5 mm axial width, 3.25 mm hex peg socket)."""
+def _subtract_chamfered_snap_mouth(d_in: float, r_out: float, height: float) -> None:
+    """Subtract open C-clip throat plus a flared 45-deg anti-scratch entry funnel on the -X jaw tips.
+    Eliminates sharp 90-deg inner corners that scratch soft silicone tape during snap-on.
+    """
+    r_in = d_in / 2.0
+    mouth_w = d_in * 0.80
+    # 1. Straight throat slot
+    with bd.Locations((-(r_out * 0.85), 0.0, -1.0)):
+        bd.Box(r_out * 1.4, mouth_w, height + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+    # 2. Flared V-funnel lead-in bevel across outer jaw wall (smooth ramp from throat to outer edge)
+    x_inner = -(r_in * 0.62)
+    x_outer = -(r_out + 1.2)
+    w_inner = mouth_w * 0.50
+    w_outer = d_in * 0.60
+    with bd.Locations((0.0, 0.0, -1.0)):
+        with bd.BuildSketch() as sk_flare:
+            bd.Polygon(
+                (x_inner, -w_inner),
+                (x_outer, -w_outer),
+                (x_outer, w_outer),
+                (x_inner, w_inner),
+                align=None,
+            )
+        bd.extrude(sk_flare.sketch, amount=height + 2.0, mode=bd.Mode.SUBTRACT)
+
+
+def build_ca_property_clip(backbone_od: float, clearance: float = -1.00, with_socket: bool = True) -> bd.Part:
+    """Low-profile snap-on C-alpha property collar (5.5 mm axial width, 3.25 mm hex peg socket,
+    anti-scratch chamfered lead-in jaw mouth for silicone-taped stock; print in PETG).
+    """
     d_in = backbone_od + clearance
     r_in = d_in / 2.0
     wall = 2.2
     r_out = r_in + wall
     width = 5.5
-    mouth_w = d_in * 0.78
 
     with bd.BuildPart() as p:
         bd.Cylinder(radius=r_out, height=width, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
@@ -119,8 +159,7 @@ def build_ca_property_clip(backbone_od: float, clearance: float = 0.25, with_soc
             with bd.Locations((r_out + 2.2, 0.0, 0.0)):
                 bd.Box(7.4, 7.6, width, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
         bd.Cylinder(radius=r_in, height=width + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-        with bd.Locations((-(r_out * 0.85), 0.0, -1.0)):
-            bd.Box(r_out * 1.4, mouth_w, width + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+        _subtract_chamfered_snap_mouth(d_in, r_out, width)
         if with_socket:
             # Horizontal 3.25 mm hex socket cut from X = r_out+0.5 out through +X face of boss (5.4 mm deep!)
             with bd.BuildSketch(bd.Plane.YZ.offset(r_out + 0.5)) as sk:
@@ -130,8 +169,10 @@ def build_ca_property_clip(backbone_od: float, clearance: float = 0.25, with_soc
     return p.part
 
 
-def build_landmark_tag(backbone_od: float, text_label: str, clearance: float = 0.25) -> bd.Part:
-    """F07: Compact embossed clip-on structural landmark tag ('190-HELIX' or '220-LOOP')."""
+def build_landmark_tag(backbone_od: float, text_label: str, clearance: float = -1.00) -> bd.Part:
+    """F07: Compact embossed clip-on structural landmark tag ('190-HELIX' or '220-LOOP')
+    with anti-scratch chamfered snap mouth (print in PETG for anti-rotation grip).
+    """
     d_in = backbone_od + clearance
     r_in = d_in / 2.0
     wall = 2.1
@@ -146,8 +187,7 @@ def build_landmark_tag(backbone_od: float, text_label: str, clearance: float = 0
         with bd.Locations((r_out + flag_len / 2.0 - 2.0, 0.0, 0.0)):
             bd.Box(flag_len + 1.0, flag_w, flag_t, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
         bd.Cylinder(radius=r_in, height=clip_h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
-        with bd.Locations((-(r_out * 0.85), 0.0, -1.0)):
-            bd.Box(r_out * 1.4, d_in * 0.78, clip_h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+        _subtract_chamfered_snap_mouth(d_in, r_out, clip_h)
         add_fused_text(text_label, r_out + flag_len / 2.0 - 0.8, 0.0, flag_t, 4.5, raise_h=0.8)
     return p.part
 
@@ -354,10 +394,13 @@ def main() -> None:
     bd.export_stl(c_cap, str(exp_dir / f"model_F03_endcap_C_red_{od_tag}.stl"))
     bd.export_step(c_cap, str(exp_dir / f"model_F03_endcap_C_red_{od_tag}.step"))
 
-    # 2. F04: Generic C-alpha chemical-property snap collars (OD-dependent)
+    # 2. F04: Generic C-alpha chemical-property snap collars (OD-dependent, PETG)
     clip_single = build_ca_property_clip(od, clearance=args.clip_clearance, with_socket=True)
     bd.export_stl(clip_single, str(exp_dir / f"model_F04_ca_property_clip_{od_tag}.stl"))
     bd.export_step(clip_single, str(exp_dir / f"model_F04_ca_property_clip_{od_tag}.step"))
+
+    # 6-pack primary clips (10.80 mm actual bore at OD=11.8, clr=-1.00) + 2 extra-tight backups (-0.30 mm tighter -> 10.50 mm)
+    clip_tight = build_ca_property_clip(od, clearance=args.clip_clearance - 0.30, with_socket=True)
     clips_6 = bd.Compound(
         children=[
             clip_single.moved(bd.Location(((k % 3) * 28.0, (k // 3) * 24.0, 0.0)))
@@ -365,6 +408,21 @@ def main() -> None:
         ]
     )
     bd.export_stl(clips_6, str(exp_dir / f"model_F04_ca_property_clips_6pack_{od_tag}.stl"))
+
+    # 8-pack Gray PETG F04 clip batch (6x primary bore + 2x extra-tight -0.30mm backups for thin tape valleys)
+    clips_8_list = [clip_single.moved(bd.Location(((k % 4) * 28.0, (k // 4) * 24.0, 0.0))) for k in range(6)]
+    clips_8_list.append(clip_tight.moved(bd.Location((2 * 28.0, 24.0, 0.0))))
+    clips_8_list.append(clip_tight.moved(bd.Location((3 * 28.0, 24.0, 0.0))))
+    bd.export_stl(bd.Compound(children=clips_8_list), str(exp_dir / f"model_F04_ca_property_clips_8pack_with_tight_{od_tag}.stl"))
+
+    # 4-pack F06 CYS C-alpha property collars (2 needed for CYS 205/220 + 2 spares; PETG)
+    clips_4 = bd.Compound(
+        children=[
+            clip_single.moved(bd.Location(((k % 2) * 28.0, (k // 2) * 24.0, 0.0)))
+            for k in range(4)
+        ]
+    )
+    bd.export_stl(clips_4, str(exp_dir / f"model_F04_ca_property_clips_4pack_{od_tag}.stl"))
 
     band_plain = build_ca_property_clip(od, clearance=args.clip_clearance, with_socket=False)
     bd.export_stl(band_plain, str(exp_dir / f"model_F04_ca_property_band_plain_{od_tag}.stl"))
@@ -416,7 +474,11 @@ def main() -> None:
     meta = {
         "configured_backbone_od_mm": od,
         "clip_clearance_mm": args.clip_clearance,
+        "clip_actual_bore_mm": round(od + args.clip_clearance, 2),
+        "clip_tight_backup_bore_mm": round(od + args.clip_clearance - 0.30, 2),
         "endcap_clearance_mm": args.endcap_clearance,
+        "endcap_main_bore_mm": round(od + args.endcap_clearance, 2),
+        "endcap_rib_inscribed_dia_mm": round(od + args.endcap_clearance - 0.70, 2),
         "od_tag": od_tag,
         "approved_features_exported": ["F02", "F03", "F04", "F05", "F06", "F07"],
         "pending_student_review_not_exported": ["F08", "F09", "F10"],

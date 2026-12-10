@@ -1,9 +1,11 @@
 # Production Print Manifest — StuySO Wednesday Assembly Package
 
-**Printer Profile:** Bambu Lab P1S, assumed `0.4 mm` nozzle, `Textured PEI Plate`, `0.20mm Standard @BBL X1C`  
-**Slicer:** Offline `BambuStudio-02.09.02.62` (all times and gram weights below are **actual measured slicer outputs** from `data/neon/production_slicer_report.json`)  
-**Provisional Configuration:** `10.0 mm` OD (`--saddle-clearance 0.40`, `--clip-clearance 0.25`, `--endcap-clearance 0.25`, `--mandrel-springback 0.90`) — **NOT physically confirmed; run [REBUILD.md](REBUILD.md) after Tuesday Tests T1–T6.**
+**Printer Profile:** Bambu Lab P1S, assumed `0.4 mm` nozzle, `Textured PEI Plate`, `0.20mm Standard @BBL X1C` + **AMS 2 Pro**  
+**Slicer:** Offline `BambuStudio-02.09.02.62` (all times and gram weights below are **actual measured slicer outputs** from `data/neon/production_slicer_report.json` and `data/neon/dev_consolidated_slicer_report.json`)  
+**Physically Calibrated Configuration:** **`11.8 mm` bent OD** (straight wrapped `11.3–11.9 mm`, negligible springback; `--saddle-clearance 0.35` → `12.15 mm` bore, `--clip-clearance -1.00` → `10.80 mm` chamfered PETG bore + `10.50 mm` backups, `--endcap-clearance 0.40` → `12.20 mm` main bore / `11.50 mm` gentle ribs, `--mandrel-springback 0.98`).  
 
+> **For Dev (Single-Project Multi-Plate Delivery):** All remaining required prints (excluding the 5 already-printed construction plates `A01–A05`) are consolidated into **[DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf](DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf)** (`4` plates, **`4.90 hr`**, **`95.27 g`**) with optional pre-check & expansion plates in **[DEV_OPTIONAL_ADDONS_P1S_AMS.3mf](DEV_OPTIONAL_ADDONS_P1S_AMS.3mf)** — see **[DEV_PRINT_MANIFEST.md](DEV_PRINT_MANIFEST.md)** for full AMS slot mapping, print order, and mechanical fit review.
+>
 > **Rule Reminder:** Only the hand-folded flexible gray backbone (`F01`, NOT printed) and `model_*` items (`F02–F07` + any student-approved `F08–F10`) are impounded. Never impound `aid_*` construction aids.
 
 ---
@@ -24,19 +26,19 @@
 
 ---
 
-## Queue B — `PRINT_AFTER_MEASUREMENT/` (Rebuild & Print Tuesday AFTER Tests T1–T6)
+## Queue B — `PRINT_AFTER_MEASUREMENT/` (Calibrated Individual Plates for `OD 11.8 mm`)
 
-**Total Queue B (7 plates, provisional `10.0 mm` OD):** **`3.90 hours` (`233.8 min`)**, **`81.20 g`** (`77.11 g` PLA + `4.09 g` PETG; `66.14 g` aids + `15.06 g` model additions). Zero supports on all 7 plates!
+**Total Queue B (7 individual plates, calibrated `11.8 mm` bent OD):** **`4.03 hours` (`241.8 min`)**, **`83.72 g`** (`73.20 g` PLA + `10.52 g` PETG; `68.14 g` aids + `15.58 g` model additions). Zero supports on all 7 plates! *(All 7 Queue B parts + remaining Queue A model plates `A06–A07` are consolidated into 4 AMS plates in [DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf](DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf).)*
 
 | Order | Plate File (`PRINT_AFTER_MEASUREMENT/`) | Material & Color (Fallback) | Supports | Time | Mass | Layers | Qty & Contents |
 |---:|---|---|---|---:|---:|---:|---|
-| 8 | `B01_jig_towers_20_OD10mm_PLA.3mf` | Gray PLA | None | `154.6 min` | `55.39 g` | 531 | `20` full-fixture-verified removable open-saddle towers (`T01–T20`) w/ `1.2 mm` CA V-notches |
-| 9 | `B02_helix_mandrel_OD10mm_PLA.3mf` | White/Gray PLA | None | `36.5 min` | `10.75 g` | 425 | `1` right-handed `190-Helix` winding mandrel (`THR 187–GLN 196`) |
-| 10 | `B03_model_F02_endcap_N_blue_OD10mm_PLA.3mf` | **Blue PLA** | None | `8.2 min` | `2.19 g` | 97 | `1` **Model `F02`** Blue N-terminus endcap (`TRP 153`) |
-| 11 | `B04_model_F03_endcap_C_red_OD10mm_PLA.3mf` | **Red PLA** | None | `8.2 min` | `2.19 g` | 97 | `1` **Model `F03`** Red C-terminus endcap (`VAL 252`) |
-| 12 | `B05_model_F04_clips_6pack_OD10mm_PETG.3mf` | **Gray PETG** | None | `10.4 min` | `4.09 g` | 28 | `6` **Model `F04`** flexible snap clips (`2` for `F05` sugar tethers + `4` spares) |
-| 13 | `B06_model_F04_clips_6pack_OD10mm_PLA.3mf` | **Green PLA** *(fallback: White PLA + green marker)* | None | `9.9 min` | `4.15 g` | 28 | `6` **Model `F04`** C-alpha property collars (`2` green for `CYS 205/220` + `4` spares for `F08–F10`) |
-| 14 | `B07_model_F07_landmark_tags_OD10mm_PLA.3mf` | **Black PLA** *(+ white marker/swap on letters)* | None | `6.0 min` | `2.44 g` | 30 | `2` **Model `F07`** embossed clip tags (`190-HELIX`, `220-LOOP`) |
+| 8 | `B01_jig_towers_20_OD11p8mm_PLA.3mf` | Gray PLA | None | `159.4 min` | `57.07 g` | 531 | `20` full-fixture-verified removable open-saddle towers (`T01–T20`, exact `12.15 mm` bore matching preferred `D12 +0.15 mm` coupon) |
+| 9 | `B02_helix_mandrel_OD11p8mm_PLA.3mf` | White/Gray PLA | None | `36.7 min` | `11.07 g` | 425 | `1` right-handed `190-Helix` winding mandrel (`THR 187–GLN 196`, `0.98` negligible-springback core `r = 6.78 mm`) |
+| 10 | `B03_model_F02_endcap_N_blue_OD11p8mm_PLA.3mf` | **Blue PLA** | None | `8.4 min` | `2.53 g` | 97 | `1` **Model `F02`** Blue N-terminus endcap (`TRP 153`, `12.20 mm` bore / `11.50 mm` gentle ribs + anti-peel flare) |
+| 11 | `B04_model_F03_endcap_C_red_OD11p8mm_PLA.3mf` | **Red PLA** | None | `8.4 min` | `2.53 g` | 97 | `1` **Model `F03`** Red C-terminus endcap (`VAL 252`, `12.20 mm` bore / `11.50 mm` gentle ribs + anti-peel flare) |
+| 12 | `B05_model_F04_clips_8pack_OD11p8mm_PETG.3mf` | **Gray PETG** | None | `13.2 min` | `5.37 g` | 28 | `8` **Model `F04`** chamfered flexible PETG snap clips (`6×` `10.80 mm` primary + `2×` `10.50 mm` extra-tight backups) |
+| 13 | `B06_model_F04_cys_collars_4pack_OD11p8mm_PETG.3mf` | **Green PETG** *(fallback: Gray PETG + green marker)* | None | `7.9 min` | `2.75 g` | 28 | `4` **Model `F04`** chamfered PETG C-alpha collars (`2` for `CYS 205/220` + `2` spares; switched from PLA → PETG after PLA rotation test) |
+| 14 | `B07_model_F07_landmark_tags_OD11p8mm_PETG.3mf` | **Black PETG** *(fallback: Gray PETG + marker)* | None | `7.8 min` | `2.40 g` | 30 | `2` **Model `F07`** chamfered PETG embossed clip tags (`190-HELIX`, `220-LOOP`; switched from PLA → PETG for anti-rotation grip) |
 
 ---
 
@@ -44,10 +46,10 @@
 
 | Scope | Plates | Measured P1S Time | Measured Filament |
 |---|---:|---:|---:|
-| **Queue A (`PRINT_FIRST/`, Sun–Mon)** | `7` | **`6.97 hr` (`418.4 min`)** | **`216.35 g`** |
-| **Queue B (`PRINT_AFTER_MEASUREMENT/`, Tue)** | `7` | **`3.90 hr` (`233.8 min`)** | **`81.20 g`** |
-| **Total Critical Path (Queue A + Queue B)** | **`14`** | **`10.87 hr`** | **`297.55 g`** |
-| *Of which stays on submitted competition model (`F02–F07`)* | *7 plates* | *`1.73 hr`* | *`25.73 g`* |
+| **Queue A (`PRINT_FIRST/`, `A01–A05` printed, `A06–A07` remaining)** | `7` | **`6.97 hr` (`418.4 min`)** | **`216.35 g`** |
+| **Queue B (`PRINT_AFTER_MEASUREMENT/`, Calibrated `OD 11.8 mm`)** | `7` | **`4.03 hr` (`241.8 min`)** | **`83.72 g`** |
+| **Total Critical Path (All 14 Individual Plates)** | **`14`** | **`11.00 hr`** | **`300.07 g`** |
+| **Remaining for Dev (`DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf`, Excludes `A01–A05`)** | **`4`** | **`4.90 hr` (`294.0 min`)** | **`95.27 g`** |
 
 ---
 

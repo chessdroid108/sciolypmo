@@ -4,7 +4,7 @@
 **Time needed:** ~20 minutes.  
 **Tools:** Digital calipers, `PRINT_FIRST/A01_fit_coupons_and_bend_gauge_PLA.3mf` (printed), `PRINT_FIRST/A02_fit_coupon_clips_PETG.3mf` (printed), `PRINT_FIRST/A07_model_F06_cysteines_and_peg_PLA.3mf` (printed — use the universal peg blank to test the hex socket!).
 
-> **Important:** All CAD numbers in this package are numerically validated only. **No physical material testing has occurred yet.** Do not print Queue B until Tests T1–T6 are recorded below.
+> **Status:** Physical Tests **T1–T4 completed** on aluminum armature wire inside `10 mm` silicone tubing wrapped with gray self-fusing silicone tape (`11.3–11.9 mm` straight OD, `~11.8 mm` bent OD, negligible springback). Queue B and Dev's consolidated `.3mf` have been rebuilt for `OD11p8mm` (`--backbone-od 11.8 --saddle-clearance 0.35 --clip-clearance -1.00 --endcap-clearance 0.40 --mandrel-springback 0.98`). **Open physical checks still pending:** optional `O1` PETG micro-fit strip (`10.4–11.3 mm` chamfered), T5 closed-sleeve endcap push-on force, and T6 `3.25 mm` hex-socket peg fit once `P3` prints. See [DEV_PRINT_MANIFEST.md](DEV_PRINT_MANIFEST.md).
 
 ---
 

@@ -54,9 +54,9 @@ Plug in the remaining upper-layer towers (`Z ≥ 55 mm`) into their keyed socket
 
 ## Step 4 — Zero-Trap Extraction & Independent 1:1 Inspection (~20 min)
 
-1. **Extraction (Verified Numerically at `10.0 mm` OD — Pull-Down Backup Included):**
-   - At `≤ 10.5 mm` OD, all 20 towers are verified collision-free for a **direct straight-up (`+Z`) lift**: hold the folded model at 3–4 spread points and lift evenly straight up off all 20 open saddles without twisting.
-   - **If using thicker `11.5–12.5 mm` OD stock** (or if any springy turn catches), lift the baseboard slightly off the table and **slide towers `T01`, `T15`, `T07`, `T09` straight downward out of their open through-sockets first** — then lift the model straight up effortlessly.
+1. **Extraction (Verified Numerically at Calibrated `11.8 mm` Bent OD):**
+   - All 20 `OD11p8mm` towers (`12.15 mm` saddle bores) clear the assembled backbone (`+2.23 mm` min gap @ `11.8 mm` OD; `+1.88 mm` @ `12.5 mm` max OD; `4.21 mm` min tower-to-tower gap).
+   - Because the wider `12.15 mm` saddle heads overhang 5 stations slightly during straight vertical lift at `11.8 mm` OD, **lift the baseboard slightly off the table and slide towers `T01`, `T03`, `T07`, `T09`, and `T15` straight downward out of their open through-sockets first** — then hold the folded model at 3–4 spread points and lift straight up (`+Z`) cleanly with zero snagging.
    - Set **ALL** jig baseboards, towers, mandrel, comb, and gauges completely aside (**NEVER impound construction aids!**).
 2. **Independent 1:1 Paper & Caliper Inspection (BEFORE Attachments):**
    - Place the extracted fold directly on Page 1 (**TOP XY**) of `INSPECTION/template_1to1_letter_3pages.pdf`, then compare side-by-side against Page 2 (**XZ**) and Page 3 (**YZ**) to catch any springback.
@@ -71,12 +71,12 @@ All submitted-model hardware shares one unified **`3.25 mm` hexagonal anti-rotat
 
 | Feature | Parts Used | Exact Backbone Position | Orientation / Color Notes |
 |---|---|---|---|
-| **F02 N-Cap** | `B03` Blue PLA cap | Slide over `0–10 mm` (`TRP 153`) end | Push firmly onto internal grip ribs |
-| **F03 C-Cap** | `B04` Red PLA cap | Slide over `1990–2000 mm` (`VAL 252`) end | Push firmly onto internal grip ribs |
-| **F06 Trimer Cysteines** | `2×` green `B06` collars + `A07` `CYS205`/`CYS220` pegs | `CYS 205` (`1050 mm`) & `CYS 220` (`1350 mm`) | Green C-alpha collar (or white PLA + green marker); yellow marker on domed `SG` sulfur heads; point pegs outward along monomer exterior |
-| **F05 Sialic Acid Sugar** | `2×` gray PETG `B05` clips + `A06` Chain M | `SER 193` (`810 mm`, 190-helix) & `GLY 228` (`1510 mm`, 220-loop) | Green PLA (or white + green marker). Engage both hex struts into loose PETG clips first, snap `SER 193` clip onto helix, swing sugar into pocket, then snap `GLY 228` clip onto loop. Confirm `~15 mm` clear gap around backbone. |
-| **F07 Landmark Tags** | `B07` Black PLA tags | `190-HELIX` near `190–191` (`750–770 mm`); `220-LOOP` near `222–223` (`1390–1410 mm`) | Highlight raised `0.8 mm` letters with white paint marker (or layer swap); angle outward for clean readability |
-| **F08–F10 (Pending Student Review)** | Additional color-coded `B06`/`B05` collars + student-approved pegs | Approved C-alpha marks | **Zero-rebuild upgrade:** snap directly onto already-folded backbone on Thu/Fri once students select StuySO National-level interacting sidechains (`4–8` recommended) |
+| **F02 N-Cap** | `B03` Blue PLA cap (`P3`) | Slide over `0–10 mm` (`TRP 153`) end | `12.20 mm` main bore / `11.50 mm` gentle grip ribs + anti-peel flare. If cut end is near `11.3 mm`, add one half-turn of gray silicone tape on the last `15 mm` for snug zero-glue hold. |
+| **F03 C-Cap** | `B04` Red PLA cap (`P3`) | Slide over `1990–2000 mm` (`VAL 252`) end | Same gentle grip-rib fit as `F02` (zero adhesive). |
+| **F06 Trimer Cysteines** | `2×` green **PETG** `B06` collars (`P4`) + `A07` `CYS205`/`CYS220` pegs (`P3`) | `CYS 205` (`1050 mm`) & `CYS 220` (`1350 mm`) | Green PETG collar *(or Gray PETG + green paint marker — PETG required for anti-rotation grip on silicone tape)*; yellow marker on domed `SG` sulfur heads; point pegs outward along monomer exterior. |
+| **F05 Sialic Acid Sugar** | `2×` gray **PETG** `B05` clips (`P4`) + `A06` Chain M (`P2`) | `SER 193` (`810 mm`, 190-helix) & `GLY 228` (`1510 mm`, 220-loop) | Green PLA (or white + green marker). Engage both hex struts into loose chamfered PETG clips first (`10.80 mm` primary, or `10.50 mm` tight backup on thin tape spots; trim `~1 mm` off strut tips if desired for `11.8 mm` seating), snap `SER 193` clip onto helix, swing sugar into pocket, then snap `GLY 228` clip onto loop. Confirm `~15 mm` clear gap around backbone. |
+| **F07 Landmark Tags** | `B07` **PETG** tags (`P4`) | `190-HELIX` near `190–191` (`750–770 mm`); `220-LOOP` near `222–223` (`1390–1410 mm`) | Black PETG *(or Gray PETG + black/white paint marker on raised `0.8 mm` letters — PETG prevents tag spin during judge handling)*; angle outward for clean readability. |
+| **F08–F10 (Pending Student Review)** | Additional color-coded **PETG** `E01–E04` collars (`O3`) + student-approved pegs (`O2`) | Approved C-alpha marks | **Zero-rebuild upgrade:** snap directly onto already-folded backbone on Thu/Fri once students select StuySO National-level interacting sidechains (`4–8` recommended). |
 
 ---
 

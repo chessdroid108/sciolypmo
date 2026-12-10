@@ -1,8 +1,8 @@
 {
-  "configured_backbone_od_mm": 10.0,
-  "saddle_clearance_mm": 0.4,
-  "mandrel_springback_factor": 0.9,
-  "od_tag": "OD10mm",
+  "configured_backbone_od_mm": 11.8,
+  "saddle_clearance_mm": 0.35,
+  "mandrel_springback_factor": 0.98,
+  "od_tag": "OD11p8mm",
   "z_lift_above_baseboard_mm": 15.0,
   "baseboard_thickness_mm": 7.0,
   "split_x_mm": 116.0,

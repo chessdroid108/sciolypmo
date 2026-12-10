@@ -148,6 +148,45 @@ def build_fit_coupon_petg_clips() -> bd.Part:
     return p.part
 
 
+def build_petg_clip_micro_calibration(bores_mm: tuple[float, ...] = (10.4, 10.7, 11.0, 11.3)) -> bd.Part:
+    """Compact 9-minute PETG clip bore calibration strip spanning the untested 10.4-11.3 mm
+    window with anti-scratch flared lead-in mouths (for silicone-taped 11.3-11.9 mm stock).
+    """
+    h = 5.5
+    pitch = 22.0
+    bar_w = 10.0
+    bar_len = pitch * len(bores_mm) + 6.0
+
+    with bd.BuildPart() as p:
+        bd.Box(bar_len, bar_w, h, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN))
+        for i, d in enumerate(bores_mm):
+            r = d / 2.0
+            r_out = r + 2.2
+            cx = 3.0 + (i + 0.5) * pitch
+            cy = bar_w + r_out - 1.8
+            with bd.Locations((cx, cy, 0.0)):
+                bd.Cylinder(radius=r_out, height=h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+                bd.Cylinder(radius=r, height=h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+            mouth_w = d * 0.80
+            with bd.Locations((cx, cy + r_out * 0.85, -1.0)):
+                bd.Box(mouth_w, r_out * 1.4, h + 2.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN), mode=bd.Mode.SUBTRACT)
+            # Flared anti-scratch lead-in bevel at +Y jaw opening
+            y_in = cy + r * 0.62
+            y_out = cy + r_out + 1.2
+            with bd.Locations((0.0, 0.0, -1.0)):
+                with bd.BuildSketch() as sk_f:
+                    bd.Polygon(
+                        (cx - mouth_w * 0.50, y_in),
+                        (cx - d * 0.60, y_out),
+                        (cx + d * 0.60, y_out),
+                        (cx + mouth_w * 0.50, y_in),
+                        align=None,
+                    )
+                bd.extrude(sk_f.sketch, amount=h + 2.0, mode=bd.Mode.SUBTRACT)
+            add_fused_text(f"{d:.1f}", cx, bar_w / 2.0, h, 3.8, raise_h=0.6)
+    return p.part
+
+
 def build_bend_radius_gauge_compact() -> bd.Part:
     """Compact Bend-Radius & Springback Testing Gauge (Ri = 5.0, 6.5, 7.5, 8.5, 10.0 mm).
 
@@ -614,6 +653,13 @@ def main() -> None:
     mandrel = build_helix_mandrel(backbone_od=od, springback_scale=args.mandrel_springback)
     bd.export_stl(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_{od_tag}.stl"))
     bd.export_step(mandrel, str(jig_dir / f"aid_helix_mandrel_187_196_{od_tag}.step"))
+
+    # Optional 9-minute PETG clip micro-calibration strip (10.4 / 10.7 / 11.0 / 11.3 mm chamfered bores)
+    fc_dir = exp_dir / "aid_fit_coupons"
+    fc_dir.mkdir(parents=True, exist_ok=True)
+    micro_petg = build_petg_clip_micro_calibration((10.4, 10.7, 11.0, 11.3))
+    bd.export_stl(micro_petg, str(fc_dir / "aid_fit_coupon_PETG_micro_10p4_to_11p3.stl"))
+    bd.export_step(micro_petg, str(fc_dir / "aid_fit_coupon_PETG_micro_10p4_to_11p3.step"))
 
     jig_meta = {
         "configured_backbone_od_mm": od,

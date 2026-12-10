@@ -1,0 +1,541 @@
+{
+  "slicer_version": "BambuStudio-02.09.02.62",
+  "printer_profile": "Bambu Lab P1S 0.4 nozzle + AMS 2 Pro (Textured PEI Plate, 0.20mm Standard)",
+  "calibrated_material_parameters": {
+    "backbone_material": "Aluminum armature wire inside 10mm silicone tubing + gray self-fusing silicone tape",
+    "measured_straight_od_mm": [
+      11.3,
+      11.9
+    ],
+    "measured_bent_od_mm": 11.8,
+    "springback": "Negligible (mandrel_springback=0.98 -> r_core=6.78mm)",
+    "configured_backbone_od_mm": 11.8,
+    "od_tag": "OD11p8mm",
+    "saddle_bore_mm": 12.15,
+    "saddle_clearance_mm": 0.35,
+    "clip_primary_bore_mm": 10.8,
+    "clip_tight_backup_bore_mm": 10.5,
+    "clip_material": "PETG HF (PLA snap clips excluded due to physical rotation failure)",
+    "endcap_main_bore_mm": 12.2,
+    "endcap_rib_inscribed_dia_mm": 11.5
+  },
+  "excluded_already_printed_plates": [
+    "A01_fit_coupons_and_bend_gauge_PLA.3mf",
+    "A02_fit_coupon_clips_PETG.3mf",
+    "A03_marking_comb_and_landmark_gauges_PLA.3mf",
+    "A04_jig_base_left_PLA.3mf",
+    "A05_jig_base_right_PLA.3mf"
+  ],
+  "required_consolidated_project": {
+    "project_3mf": "production/DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf",
+    "file_size_kb": 1713.8,
+    "plate_count": 4,
+    "total_minutes": 294.0,
+    "total_hours": 4.9,
+    "total_filament_g": 95.27,
+    "pla_filament_g": 84.69,
+    "petg_filament_g": 10.58,
+    "ams_slot_palette": [
+      {
+        "slot": 1,
+        "material": "PLA",
+        "color_name": "Gray PLA (Construction Aid)",
+        "color_hex": "#8E9089"
+      },
+      {
+        "slot": 2,
+        "material": "PLA",
+        "color_name": "Green PLA (or White+green marker)",
+        "color_hex": "#00AE42"
+      },
+      {
+        "slot": 3,
+        "material": "PLA",
+        "color_name": "White PLA (+ yellow marker on SG tips)",
+        "color_hex": "#FFFFFF"
+      },
+      {
+        "slot": 4,
+        "material": "PLA",
+        "color_name": "Blue PLA (Required N-term F02)",
+        "color_hex": "#0A2989"
+      },
+      {
+        "slot": 5,
+        "material": "PLA",
+        "color_name": "Red PLA (Required C-term F03)",
+        "color_hex": "#C12E1F"
+      },
+      {
+        "slot": 6,
+        "material": "PETG",
+        "color_name": "Gray PETG (F04 snap clips)",
+        "color_hex": "#7D7D7D"
+      },
+      {
+        "slot": 7,
+        "material": "PETG",
+        "color_name": "Green PETG (or Gray PETG+green marker)",
+        "color_hex": "#00AE42"
+      },
+      {
+        "slot": 8,
+        "material": "PETG",
+        "color_name": "Black PETG (or Gray PETG+marker)",
+        "color_hex": "#161616"
+      }
+    ],
+    "plates": [
+      {
+        "plate_id": 1,
+        "plate_name": "P1 REQUIRED - B01+B02 Towers (20x) + Helix Mandrel (OD11p8mm) - Gray PLA",
+        "category": "REQUIRED",
+        "material_family": "PLA",
+        "print_sequence": "by layer",
+        "bed_temp_c": 55,
+        "support_used": false,
+        "layer_count": 521,
+        "prediction_seconds": 10988,
+        "prediction_minutes": 183.1,
+        "estimated_time_str": "3h 3m 8s",
+        "filament_used_m": 22.45,
+        "filament_used_g": 68.05,
+        "filament_used_g_crosscheck": 68.04,
+        "ams_slots_used": [
+          {
+            "slot": 1,
+            "material": "PLA",
+            "color_name": "Gray PLA (Construction Aid)",
+            "color_hex": "#8E9089"
+          }
+        ],
+        "objects": [
+          {
+            "name": "B01_aid_jig_towers_20x_OD11p8mm",
+            "source_stl": "exports/neon/aid_folding_jig/aid_jig_towers_all_20_plate_OD11p8mm.stl",
+            "ams_slot": 1,
+            "color": "Gray PLA (Construction Aid)",
+            "material": "PLA",
+            "tree_support": false
+          },
+          {
+            "name": "B02_aid_helix_mandrel_190_OD11p8mm",
+            "source_stl": "exports/neon/aid_folding_jig/aid_helix_mandrel_187_196_OD11p8mm.stl",
+            "ams_slot": 1,
+            "color": "Gray PLA (Construction Aid)",
+            "material": "PLA",
+            "tree_support": false
+          }
+        ]
+      },
+      {
+        "plate_id": 2,
+        "plate_name": "P2 REQUIRED - A06 F05 Sialic Acid Chain M - Green PLA (Tree Supports)",
+        "category": "REQUIRED",
+        "material_family": "PLA",
+        "print_sequence": "by layer",
+        "bed_temp_c": 55,
+        "support_used": true,
+        "layer_count": 282,
+        "prediction_seconds": 3414,
+        "prediction_minutes": 56.9,
+        "estimated_time_str": "56m 54s",
+        "filament_used_m": 3.24,
+        "filament_used_g": 9.81,
+        "filament_used_g_crosscheck": 9.82,
+        "ams_slots_used": [
+          {
+            "slot": 2,
+            "material": "PLA",
+            "color_name": "Green PLA (or White+green marker)",
+            "color_hex": "#00AE42"
+          }
+        ],
+        "objects": [
+          {
+            "name": "A06_model_F05_sialic_acid_chainM_full",
+            "source_stl": "exports/neon/model_additions/model_F05_sialic_acid_chainM_full.stl",
+            "ams_slot": 2,
+            "color": "Green PLA (or White+green marker)",
+            "material": "PLA",
+            "tree_support": true
+          }
+        ]
+      },
+      {
+        "plate_id": 3,
+        "plate_name": "P3 REQUIRED - A07 F06 Pegs (White) + B03 N-Cap (Blue) + B04 C-Cap (Red) - PLA",
+        "category": "REQUIRED",
+        "material_family": "PLA",
+        "print_sequence": "by object",
+        "bed_temp_c": 55,
+        "support_used": false,
+        "layer_count": 249,
+        "prediction_seconds": 1441,
+        "prediction_minutes": 24.0,
+        "estimated_time_str": "24m 1s",
+        "filament_used_m": 2.26,
+        "filament_used_g": 6.83,
+        "filament_used_g_crosscheck": 6.85,
+        "ams_slots_used": [
+          {
+            "slot": 3,
+            "material": "PLA",
+            "color_name": "White PLA (+ yellow marker on SG tips)",
+            "color_hex": "#FFFFFF"
+          },
+          {
+            "slot": 4,
+            "material": "PLA",
+            "color_name": "Blue PLA (Required N-term F02)",
+            "color_hex": "#0A2989"
+          },
+          {
+            "slot": 5,
+            "material": "PLA",
+            "color_name": "Red PLA (Required C-term F03)",
+            "color_hex": "#C12E1F"
+          }
+        ],
+        "objects": [
+          {
+            "name": "A07a_model_F06_cys205_cys220_pegs",
+            "source_stl": "exports/neon/model_additions/model_F06_cysteine_pair_205_220_plate.stl",
+            "ams_slot": 3,
+            "color": "White PLA (+ yellow marker on SG tips)",
+            "material": "PLA",
+            "tree_support": false
+          },
+          {
+            "name": "A07b_model_F04_universal_peg_blank",
+            "source_stl": "exports/neon/model_additions/model_F04_universal_sidechain_peg_blank.stl",
+            "ams_slot": 3,
+            "color": "White PLA (+ yellow marker on SG tips)",
+            "material": "PLA",
+            "tree_support": false
+          },
+          {
+            "name": "B03_model_F02_endcap_N_blue_OD11p8mm",
+            "source_stl": "exports/neon/model_additions/model_F02_endcap_N_blue_OD11p8mm.stl",
+            "ams_slot": 4,
+            "color": "Blue PLA (Required N-term F02)",
+            "material": "PLA",
+            "tree_support": false
+          },
+          {
+            "name": "B04_model_F03_endcap_C_red_OD11p8mm",
+            "source_stl": "exports/neon/model_additions/model_F03_endcap_C_red_OD11p8mm.stl",
+            "ams_slot": 5,
+            "color": "Red PLA (Required C-term F03)",
+            "material": "PLA",
+            "tree_support": false
+          }
+        ]
+      },
+      {
+        "plate_id": 4,
+        "plate_name": "P4 REQUIRED - B05 Clips (Gray) + B06 CYS Collars (Green) + B07 Tags (Black) - PETG",
+        "category": "REQUIRED",
+        "material_family": "PETG",
+        "print_sequence": "by object",
+        "bed_temp_c": 70,
+        "support_used": false,
+        "layer_count": 84,
+        "prediction_seconds": 1802,
+        "prediction_minutes": 30.0,
+        "estimated_time_str": "30m 2s",
+        "filament_used_m": 3.46,
+        "filament_used_g": 10.58,
+        "filament_used_g_crosscheck": 10.65,
+        "ams_slots_used": [
+          {
+            "slot": 6,
+            "material": "PETG",
+            "color_name": "Gray PETG (F04 snap clips)",
+            "color_hex": "#7D7D7D"
+          },
+          {
+            "slot": 7,
+            "material": "PETG",
+            "color_name": "Green PETG (or Gray PETG+green marker)",
+            "color_hex": "#00AE42"
+          },
+          {
+            "slot": 8,
+            "material": "PETG",
+            "color_name": "Black PETG (or Gray PETG+marker)",
+            "color_hex": "#161616"
+          }
+        ],
+        "objects": [
+          {
+            "name": "B05_model_F04_clips_6x10p8_2x10p5_OD11p8mm",
+            "source_stl": "exports/neon/model_additions/model_F04_ca_property_clips_8pack_with_tight_OD11p8mm.stl",
+            "ams_slot": 6,
+            "color": "Gray PETG (F04 snap clips)",
+            "material": "PETG",
+            "tree_support": false
+          },
+          {
+            "name": "B06_model_F04_cys_collars_4x_OD11p8mm",
+            "source_stl": "exports/neon/model_additions/model_F04_ca_property_clips_4pack_OD11p8mm.stl",
+            "ams_slot": 7,
+            "color": "Green PETG (or Gray PETG+green marker)",
+            "material": "PETG",
+            "tree_support": false
+          },
+          {
+            "name": "B07_model_F07_landmark_tags_pair_OD11p8mm",
+            "source_stl": "exports/neon/model_additions/model_F07_landmark_tags_pair_OD11p8mm.stl",
+            "ams_slot": 8,
+            "color": "Black PETG (or Gray PETG+marker)",
+            "material": "PETG",
+            "tree_support": false
+          }
+        ]
+      }
+    ]
+  },
+  "optional_addons_project": {
+    "project_3mf": "production/DEV_OPTIONAL_ADDONS_P1S_AMS.3mf",
+    "file_size_kb": 851.2,
+    "plate_count": 4,
+    "total_minutes": 84.4,
+    "total_hours": 1.41,
+    "total_filament_g": 25.48,
+    "pla_filament_g": 8.99,
+    "petg_filament_g": 16.49,
+    "ams_slot_palette": [
+      {
+        "slot": 1,
+        "material": "PETG",
+        "color_name": "Gray PETG (Pre-Check Strip)",
+        "color_hex": "#7D7D7D"
+      },
+      {
+        "slot": 2,
+        "material": "PLA",
+        "color_name": "White PLA (E05 Pegs + E06 Markers)",
+        "color_hex": "#FFFFFF"
+      },
+      {
+        "slot": 3,
+        "material": "PETG",
+        "color_name": "Yellow PETG (E01 Hydrophobic / or Gray+marker)",
+        "color_hex": "#F4EE2A"
+      },
+      {
+        "slot": 4,
+        "material": "PETG",
+        "color_name": "White PETG (E02 Hydrophilic / or Gray+marker)",
+        "color_hex": "#FFFFFF"
+      },
+      {
+        "slot": 5,
+        "material": "PETG",
+        "color_name": "Red PETG (E03 Acidic / or Gray+marker)",
+        "color_hex": "#C12E1F"
+      },
+      {
+        "slot": 6,
+        "material": "PETG",
+        "color_name": "Blue PETG (E04 Basic / or Gray+marker)",
+        "color_hex": "#0A2989"
+      },
+      {
+        "slot": 7,
+        "material": "PLA",
+        "color_name": "Green PLA (OPT02 SIA4 Alt / or White+marker)",
+        "color_hex": "#00AE42"
+      }
+    ],
+    "plates": [
+      {
+        "plate_id": 1,
+        "plate_name": "O1 OPTIONAL PRE-CHECK - C01 PETG Clip Fit Strip (10.4-11.3mm) - Gray PETG",
+        "category": "OPTIONAL",
+        "material_family": "PETG",
+        "print_sequence": "by layer",
+        "bed_temp_c": 70,
+        "support_used": false,
+        "layer_count": 30,
+        "prediction_seconds": 590,
+        "prediction_minutes": 9.8,
+        "estimated_time_str": "9m 50s",
+        "filament_used_m": 1.59,
+        "filament_used_g": 4.88,
+        "filament_used_g_crosscheck": 4.9,
+        "ams_slots_used": [
+          {
+            "slot": 1,
+            "material": "PETG",
+            "color_name": "Gray PETG (Pre-Check Strip)",
+            "color_hex": "#7D7D7D"
+          }
+        ],
+        "objects": [
+          {
+            "name": "C01_aid_PETG_clip_micro_10p4_to_11p3",
+            "source_stl": "exports/neon/aid_fit_coupons/aid_fit_coupon_PETG_micro_10p4_to_11p3.stl",
+            "ams_slot": 1,
+            "color": "Gray PETG (Pre-Check Strip)",
+            "material": "PETG",
+            "tree_support": false
+          }
+        ]
+      },
+      {
+        "plate_id": 2,
+        "plate_name": "O2 OPTIONAL NATIONAL - E05 Sidechain Pegs (10x) + E06 Markers (10x) - White PLA",
+        "category": "OPTIONAL",
+        "material_family": "PLA",
+        "print_sequence": "by layer",
+        "bed_temp_c": 55,
+        "support_used": false,
+        "layer_count": 25,
+        "prediction_seconds": 1255,
+        "prediction_minutes": 20.9,
+        "estimated_time_str": "20m 55s",
+        "filament_used_m": 1.84,
+        "filament_used_g": 5.68,
+        "filament_used_g_crosscheck": 5.58,
+        "ams_slots_used": [
+          {
+            "slot": 2,
+            "material": "PLA",
+            "color_name": "White PLA (E05 Pegs + E06 Markers)",
+            "color_hex": "#FFFFFF"
+          }
+        ],
+        "objects": [
+          {
+            "name": "E05_model_generic_sidechain_pegs_10pc",
+            "source_stl": "exports/neon/national_expansion/model_E_pegs_assortment_10pc_plate.stl",
+            "ams_slot": 2,
+            "color": "White PLA (E05 Pegs + E06 Markers)",
+            "material": "PLA",
+            "tree_support": false
+          },
+          {
+            "name": "E06_model_noncovalent_markers_10pc",
+            "source_stl": "exports/neon/national_expansion/model_E_noncovalent_markers_10pc_plate.stl",
+            "ams_slot": 2,
+            "color": "White PLA (E05 Pegs + E06 Markers)",
+            "material": "PLA",
+            "tree_support": false
+          }
+        ]
+      },
+      {
+        "plate_id": 3,
+        "plate_name": "O3 OPTIONAL NATIONAL - E01-E04 Property Collars (Y-W-R-B, OD11p8mm) - PETG",
+        "category": "OPTIONAL",
+        "material_family": "PETG",
+        "print_sequence": "by object",
+        "bed_temp_c": 70,
+        "support_used": false,
+        "layer_count": 108,
+        "prediction_seconds": 2041,
+        "prediction_minutes": 34.0,
+        "estimated_time_str": "34m 1s",
+        "filament_used_m": 3.77,
+        "filament_used_g": 11.61,
+        "filament_used_g_crosscheck": 11.61,
+        "ams_slots_used": [
+          {
+            "slot": 3,
+            "material": "PETG",
+            "color_name": "Yellow PETG (E01 Hydrophobic / or Gray+marker)",
+            "color_hex": "#F4EE2A"
+          },
+          {
+            "slot": 4,
+            "material": "PETG",
+            "color_name": "White PETG (E02 Hydrophilic / or Gray+marker)",
+            "color_hex": "#FFFFFF"
+          },
+          {
+            "slot": 5,
+            "material": "PETG",
+            "color_name": "Red PETG (E03 Acidic / or Gray+marker)",
+            "color_hex": "#C12E1F"
+          },
+          {
+            "slot": 6,
+            "material": "PETG",
+            "color_name": "Blue PETG (E04 Basic / or Gray+marker)",
+            "color_hex": "#0A2989"
+          }
+        ],
+        "objects": [
+          {
+            "name": "E01_collars_4x_hydrophobic_yellow_OD11p8mm",
+            "source_stl": "exports/neon/national_expansion/model_E_collars_4pack_OD11p8mm.stl",
+            "ams_slot": 3,
+            "color": "Yellow PETG (E01 Hydrophobic / or Gray+marker)",
+            "material": "PETG",
+            "tree_support": false
+          },
+          {
+            "name": "E02_collars_4x_hydrophilic_white_OD11p8mm",
+            "source_stl": "exports/neon/national_expansion/model_E_collars_4pack_OD11p8mm.stl",
+            "ams_slot": 4,
+            "color": "White PETG (E02 Hydrophilic / or Gray+marker)",
+            "material": "PETG",
+            "tree_support": false
+          },
+          {
+            "name": "E03_collars_4x_acidic_red_OD11p8mm",
+            "source_stl": "exports/neon/national_expansion/model_E_collars_4pack_OD11p8mm.stl",
+            "ams_slot": 5,
+            "color": "Red PETG (E03 Acidic / or Gray+marker)",
+            "material": "PETG",
+            "tree_support": false
+          },
+          {
+            "name": "E04_collars_4x_basic_blue_OD11p8mm",
+            "source_stl": "exports/neon/national_expansion/model_E_collars_4pack_OD11p8mm.stl",
+            "ams_slot": 6,
+            "color": "Blue PETG (E04 Basic / or Gray+marker)",
+            "material": "PETG",
+            "tree_support": false
+          }
+        ]
+      },
+      {
+        "plate_id": 4,
+        "plate_name": "O4 OPTIONAL ALT - OPT02 F05 Compact SIA4 Only - Green PLA (Tree Supports)",
+        "category": "OPTIONAL",
+        "material_family": "PLA",
+        "print_sequence": "by layer",
+        "bed_temp_c": 55,
+        "support_used": true,
+        "layer_count": 110,
+        "prediction_seconds": 1183,
+        "prediction_minutes": 19.7,
+        "estimated_time_str": "19m 43s",
+        "filament_used_m": 1.07,
+        "filament_used_g": 3.31,
+        "filament_used_g_crosscheck": 3.24,
+        "ams_slots_used": [
+          {
+            "slot": 7,
+            "material": "PLA",
+            "color_name": "Green PLA (OPT02 SIA4 Alt / or White+marker)",
+            "color_hex": "#00AE42"
+          }
+        ],
+        "objects": [
+          {
+            "name": "OPT02_model_F05_sialic_acid_SIA4_only",
+            "source_stl": "exports/neon/model_additions/model_F05_sialic_acid_SIA4_only.stl",
+            "ams_slot": 7,
+            "color": "Green PLA (OPT02 SIA4 Alt / or White+marker)",
+            "material": "PLA",
+            "tree_support": true
+          }
+        ]
+      }
+    ]
+  }
+}

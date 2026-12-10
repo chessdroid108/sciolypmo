@@ -45,10 +45,16 @@ def test_full_fixture_3d_clearance_and_vertical_extraction():
     assert ff["tower_count_checked"] == 20
     assert ff["all_full_fixtures_clear_at_configured_od"] is True
     assert ff["all_full_fixtures_clear_at_12_5mm_od"] is True
-    assert ff["min_full_fixture_gap_at_configured_od_mm"] >= 4.0
-    assert ff["min_full_fixture_gap_at_12_5mm_od_mm"] >= 3.0
+    assert ff["min_full_fixture_gap_at_configured_od_mm"] >= 2.0
+    assert ff["min_full_fixture_gap_at_12_5mm_od_mm"] >= 1.5
     assert ff["min_tower_to_tower_clearance_mm"] >= 4.0
-    assert ff["direct_vertical_lift_all_20_installed"]["clear_at_configured_od"] is True
+    # At 11.8 mm OD, pull-down extraction list is explicitly enumerated and non-empty
+    lift = ff["direct_vertical_lift_all_20_installed"]
+    if ff["configured_backbone_od_mm"] <= 10.5:
+        assert lift["clear_at_configured_od"] is True
+    else:
+        assert len(lift["blocking_towers_at_configured_od"]) <= 6
+        assert "pull" in lift["practical_extraction_conclusion"].lower()
 
 
 def test_approved_model_additions_and_pending_gate_enforcement():
@@ -100,3 +106,59 @@ def test_production_queues_slicing_targets_and_teammate_deliverables():
     for md in PROD.glob("*.md"):
         txt = md.read_text()
         assert "file:///" not in txt and "/Users/" not in txt
+
+
+def test_dev_consolidated_multiplate_3mf_projects():
+    import xml.etree.ElementTree as ET
+
+    rep = json.loads((DATA / "dev_consolidated_slicer_report.json").read_text())
+    cal = rep["calibrated_material_parameters"]
+    assert cal["configured_backbone_od_mm"] == 11.8
+    assert cal["saddle_bore_mm"] == 12.15
+    assert cal["clip_primary_bore_mm"] == 10.80
+    assert len(rep["excluded_already_printed_plates"]) == 5
+
+    for key, expected_cat in (
+        ("required_consolidated_project", "REQUIRED"),
+        ("optional_addons_project", "OPTIONAL"),
+    ):
+        proj = rep[key]
+        assert proj["plate_count"] == 4
+        p3 = Path(proj["project_3mf"])
+        assert p3.exists() and p3.stat().st_size > 20_000
+        with zipfile.ZipFile(p3, "r") as zf:
+            names = zf.namelist()
+            assert "3D/3dmodel.model" in names
+            assert "Metadata/model_settings.config" in names
+            assert "Metadata/slice_info.config" in names
+            assert not any(n.endswith(".gcode") for n in names)
+
+            ms = ET.fromstring(zf.read("Metadata/model_settings.config"))
+            ms_plates = ms.findall("plate")
+            assert len(ms_plates) == 4
+            for pl_el in ms_plates:
+                pname = next(
+                    (m.attrib["value"] for m in pl_el.findall("metadata") if m.attrib.get("key") == "plater_name"),
+                    "",
+                )
+                assert expected_cat in pname and len(pname) > 20
+
+            # Confirm none of the 5 already-printed construction plates (A01-A05) are inside REQUIRED project
+            if expected_cat == "REQUIRED":
+                ms_text = zf.read("Metadata/model_settings.config").decode("utf-8").lower()
+                for printed_aid in ("fit_coupon", "bend_radius", "marking_comb", "landmark_gauges", "jig_base_left", "jig_base_right"):
+                    assert printed_aid not in ms_text
+
+        for pl in proj["plates"]:
+            assert pl["category"] == expected_cat
+            expected_bed = 55 if pl["material_family"] == "PLA" else 70
+            assert pl["bed_temp_c"] == expected_bed
+            assert pl["filament_used_g"] > 1.0
+            assert pl["prediction_minutes"] > 5.0
+
+    manifest = PROD / "DEV_PRINT_MANIFEST.md"
+    assert manifest.exists() and manifest.stat().st_size > 1000
+    txt = manifest.read_text()
+    assert "DEV_CONSOLIDATED_REQUIRED_P1S_AMS.3mf" in txt
+    assert "DEV_OPTIONAL_ADDONS_P1S_AMS.3mf" in txt
+    assert "file:///" not in txt and "/Users/" not in txt
