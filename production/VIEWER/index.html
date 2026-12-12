@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3UBE (153–252) Assembly &amp; Inspection Viewer — Protein Modeling C</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Compact Toolbar -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-badge">3UBE · A:153–252</span>
+        <span class="brand-title">Assembly &amp; Inspection Viewer</span>
+        <span class="brand-meta" id="meta-od">OD 11.8 mm · StuySO</span>
+      </div>
+
+      <div class="toolbar-group" aria-label="Camera views">
+        <button class="btn active" data-view="persp" title="Perspective 3D (Key 1)">3D</button>
+        <button class="btn" data-view="top" title="Orthographic Top XY — Template Page 1 (Key 2)">Top XY</button>
+        <button class="btn" data-view="front" title="Orthographic Front XZ — Template Page 2 (Key 3)">Front XZ</button>
+        <button class="btn" data-view="side" title="Orthographic Side YZ — Template Page 3 (Key 4)">Side YZ</button>
+        <button class="btn" id="btn-fit" title="Reset &amp; Fit View (Key R)">Fit</button>
+      </div>
+
+      <div class="toolbar-group" aria-label="Quick visibility modes">
+        <button class="btn btn-preset active" data-preset="full">Full Assembly</button>
+        <button class="btn btn-preset btn-model" data-preset="model">Submitted Model Only</button>
+        <button class="btn btn-preset btn-aid" data-preset="jig">Jig + Backbone</button>
+        <button class="btn btn-preset btn-warn" data-preset="extract">Pull-Down 5 Towers</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn" id="btn-labels" title="Cycle 3D labels (Key L)">Labels: Selected</button>
+        <button class="btn" id="btn-sidebar" title="Toggle side panel">Panel</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="workspace">
+      <!-- 3D Canvas Container -->
+      <section id="viewport-wrap">
+        <canvas id="canvas3d"></canvas>
+        <div id="labels-layer"></div>
+
+        <!-- Subtle Mode Banner -->
+        <div id="hud-top-left">
+          <span class="pill pill-cam" id="hud-cam">Perspective</span>
+          <span class="pill pill-model" id="hud-impound-banner" style="display:none;">SUBMITTED MODEL VIEW — ZERO AIDS</span>
+          <span class="pill pill-warn" id="hud-extract-banner" style="display:none;">PULL DOWN FIRST: T01, T03, T07, T09, T15</span>
+        </div>
+
+        <!-- Axis & Scale Cue -->
+        <div id="hud-axes" title="World frame: Z-up, 1 unit = 1 mm">
+          <span class="ax ax-x">X</span>
+          <span class="ax ax-y">Y</span>
+          <span class="ax ax-z">Z↑</span>
+          <span class="ax-scale">1:1 mm</span>
+        </div>
+
+        <!-- Selected Part Inspector Card (Bottom-Left) -->
+        <aside id="part-card" class="hidden">
+          <div class="part-card-head">
+            <div>
+              <span class="part-kind-pill" id="pc-kind">MODEL</span>
+              <span class="part-code" id="pc-code">F05</span>
+            </div>
+            <button class="icon-btn" id="pc-close" title="Deselect (Esc)">✕</button>
+          </div>
+          <div class="part-card-name" id="pc-name">Component Name</div>
+          <div class="part-card-grid">
+            <div><span class="k">Plate</span><span class="v" id="pc-plate">—</span></div>
+            <div><span class="k">Stock Mark</span><span class="v" id="pc-mark">—</span></div>
+            <div class="span2"><span class="k">Material / Fit</span><span class="v" id="pc-mat">—</span></div>
+          </div>
+          <p class="part-card-notes" id="pc-notes"></p>
+          <div class="part-card-actions">
+            <button class="btn btn-sm" id="pc-focus">Focus</button>
+            <button class="btn btn-sm" id="pc-hide">Hide Part</button>
+            <button class="btn btn-sm" id="pc-solo">Isolate</button>
+          </div>
+        </aside>
+
+        <!-- Exploded Mechanical Interface Bar (Bottom-Center) -->
+        <div id="explode-bar">
+          <span class="explode-title">Explode</span>
+          <div class="explode-modes" role="group" aria-label="Explode interface">
+            <button class="chip active" data-explode="all">All</button>
+            <button class="chip" data-explode="f05">F05 ↔ Clips</button>
+            <button class="chip" data-explode="f06">F06 ↔ Collars</button>
+            <button class="chip" data-explode="endcaps">F02/F03 Caps</button>
+            <button class="chip" data-explode="f07">F07 Tags</button>
+            <button class="chip" data-explode="jig">Jig Extract</button>
+          </div>
+          <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="Explode factor" />
+          <span id="explode-val">0%</span>
+          <button class="btn btn-sm" id="btn-explode-toggle" title="Toggle 0% / 100% (Key E)">Split</button>
+        </div>
+      </section>
+
+      <!-- Compact Right Sidebar -->
+      <aside id="sidebar">
+        <nav class="tabs">
+          <button class="tab active" data-tab="parts">Parts &amp; Layers</button>
+          <button class="tab" data-tab="assembly">Assembly <span class="tab-count" id="chk-badge">0/15</span></button>
+          <button class="tab" data-tab="inspect">Inspect</button>
+        </nav>
+
+        <!-- TAB 1: Parts & Layers -->
+        <div class="tab-pane active" id="pane-parts">
+          <div class="section">
+            <div class="section-head model-head">
+              <span>SUBMITTED MODEL</span>
+              <span class="tag tag-model">IMPOUND</span>
+            </div>
+            <label class="toggle-row"><input type="checkbox" data-layer="backbone" checked /> <span class="dot" style="background:#9ca3af"></span> F01 Gray Backbone (11.8 mm OD)</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="model_endcaps" checked /> <span class="dot" style="background:#2563eb"></span> F02 Blue N-Cap &amp; F03 Red C-Cap</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="model_f05" checked /> <span class="dot" style="background:#16a34a"></span> F05 Sialic Acid + 2× PETG Clips</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="model_f06" checked /> <span class="dot" style="background:#facc15"></span> F06 CYS 205/220 + Green Collars</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="model_f07" checked /> <span class="dot" style="background:#334155"></span> F07 Landmark Tags (190 / 220)</label>
+          </div>
+
+          <div class="section">
+            <div class="section-head aid-head">
+              <span>TEMPORARY TOOLS</span>
+              <span class="tag tag-aid">NEVER IMPOUND</span>
+            </div>
+            <label class="toggle-row"><input type="checkbox" data-layer="jig_base" checked /> <span class="dot" style="background:#64748b"></span> Baseboards (BASE-L &amp; BASE-R)</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="jig_lower" checked /> <span class="dot" style="background:#3b82f6"></span> Stage 1 Lower Towers (10 Blue)</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="jig_upper" checked /> <span class="dot" style="background:#f97316"></span> Stage 2 Upper Towers (10 Orange)</label>
+            <label class="toggle-row"><input type="checkbox" data-layer="jig_mandrel" /> <span class="dot" style="background:#a855f7"></span> 190-Helix Winding Mandrel (B02)</label>
+            <label class="toggle-row"><input type="checkbox" id="chk-ghost-jig" /> <span class="dot" style="background:#94a3b8;opacity:.45"></span> Translucent Jig (X-Ray)</label>
+            <label class="toggle-row"><input type="checkbox" id="chk-pulldown" /> <span class="dot" style="background:#f59e0b"></span> Highlight 5 Pull-Down Towers</label>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span>INSPECTION OVERLAYS</span></div>
+            <label class="toggle-row"><input type="checkbox" id="chk-ticks" checked /> C-alpha Residue Ticks (20 mm pitch)</label>
+            <label class="toggle-row"><input type="checkbox" id="chk-landmarks" /> 12 Caliper Landmark Lines</label>
+            <label class="toggle-row"><input type="checkbox" id="chk-grid" checked /> Baseboard Reference Grid (20 mm)</label>
+          </div>
+
+          <div class="section parts-list-section">
+            <div class="section-head">
+              <span>PRINTED HARDWARE (<span id="part-count">0</span>)</span>
+              <button class="link-btn" id="btn-show-all-parts">Show All</button>
+            </div>
+            <input type="search" id="part-search" placeholder="Filter part, residue, tower (e.g. T14, CYS, F05)..." />
+            <div id="parts-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Assembly & Persistent Checklist -->
+        <div class="tab-pane" id="pane-assembly">
+          <div class="checklist-header">
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Assembly Progress</span>
+                <strong id="progress-text">0 / 15</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+            <button class="btn btn-sm" id="btn-reset-checklist" title="Clear saved checklist">Reset</button>
+          </div>
+          <div id="assembly-steps"></div>
+        </div>
+
+        <!-- TAB 3: Inspection References -->
+        <div class="tab-pane" id="pane-inspect">
+          <div class="section">
+            <div class="section-head">
+              <span>12 CALIPER LANDMARK CHECKS</span>
+              <button class="link-btn" id="btn-toggle-lm-lines">Show Lines</button>
+            </div>
+            <div class="mini-table-wrap">
+              <table class="mini-table" id="landmarks-table">
+                <thead>
+                  <tr><th>Span</th><th>Target</th><th>Tol</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span>20 JIG STATIONS (MARKING TABLE)</span></div>
+            <div class="mini-table-wrap">
+              <table class="mini-table" id="stations-table">
+                <thead>
+                  <tr><th>Tower</th><th>Res</th><th>Mark</th><th>Stage</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head"><span>PRINTABLE 1:1 TEMPLATES &amp; DOCS</span></div>
+            <div class="ref-links">
+              <a href="../INSPECTION/template_1to1_letter_3pages.pdf" target="_blank">1:1 Letter PDF (XY / XZ / YZ)</a>
+              <a href="../INSPECTION/template_1to1_tabloid_3pages.pdf" target="_blank">1:1 Tabloid PDF</a>
+              <a href="../INSPECTION/ruler_folding_map.png" target="_blank">Ruler Folding Map</a>
+              <a href="../INSPECTION/enlarged_turns_and_landmarks.png" target="_blank">Enlarged Turns &amp; 190-Helix</a>
+              <a href="../INSPECTION/orthogonal_views.png" target="_blank">Orthogonal Views</a>
+              <a href="../DEV_PRINT_MANIFEST.md" target="_blank">Dev Print Manifest</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 100% Offline Vendored Three.js + Classic OrbitControls + Embedded Read-Only CAD Data -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="scene_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
